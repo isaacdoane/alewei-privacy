@@ -17,10 +17,19 @@
     <a href="/alewei-privacy/support/">Support</a>
     <a href="/alewei-privacy/impressum/">Impressum</a>
   <a href="/alewei-privacy/en/" lang="en" hreflang="en">English</a><a href="/alewei-privacy/terms/">Nutzungsbedingungen</a></nav>
-</header><p class="release-note">Alewei 1.0.0 ist im Chrome Web Store verfügbar.</p>
+</header><p class="release-note">Alewei 1.0.1 ist im Chrome Web Store verfügbar.</p>
 
 <h1>Entscheide schneller, ob sich ein YouTube-Video lohnt.</h1>
 <p class="lede">Öffne ein öffentliches YouTube-Video und klicke in der Chrome-Symbolleiste auf Alewei. Nach deiner Zustimmung analysiert Alewei das Video und erstellt eine deutsche oder englische Zusammenfassung in der Seitenleiste.</p>
+<p><a href="https://chromewebstore.google.com/detail/nlhgibipneaniabibnnodmfmklbljdec?utm_source=alewei-website&amp;utm_medium=referral&amp;utm_campaign=home-de">Alewei kostenlos im Chrome Web Store installieren</a>.</p>
+<h2>Eine Zeitmarke ausprobieren</h2>
+<p>Stell dir einen Vortrag über Lernnotizen vor. Seine Kernaussage könnte lauten „Prüfe mit einer Frage, woran du dich erinnerst.“ Öffne die Zeitmarke, um die zugehörige Passage zu lesen.</p>
+<details><summary>12:40 · Das eigene Wissen vor dem Nachlesen testen</summary>
+<p>„Ich klappe meine Notizen zu und schreibe eine Frage zum Thema auf. Wenn ich sie in eigenen Worten beantworten kann, mache ich weiter.“</p></details>
+<p class="meta">Illustration mit erfundenem Transkript. In der Erweiterung springt ein Klick auf eine Zeitmarke zur entsprechenden Stelle auf YouTube.</p>
+<h2>Mit einem langen Video ausprobieren</h2>
+<p>Für öffentliche Videos von 45 bis 100 Minuten kannst du das vollständige YouTube-Transkript mit Zeitmarken selbst einfügen. Auf deinen Klick erstellt Anthropic die Zusammenfassung über Aleweis kostenlosen Zugang, solange gemeinsames Guthaben verfügbar ist. <a href="/alewei-privacy/support/#transkript-einfuegen">So geht’s</a>.</p>
+
 
 <h2>Was du bekommst</h2>
 <ul>
@@ -31,8 +40,7 @@
   <li>eine Empfehlung: ganz ansehen, einen Abschnitt ansehen oder überspringen</li>
 </ul>
 
-<h2>Alewei für Chrome</h2>
-<p><a href="https://chromewebstore.google.com/detail/nlhgibipneaniabibnnodmfmklbljdec">Alewei kostenlos im Chrome Web Store installieren</a>.</p>
+
 
 <h2>Kosten</h2>
 <p>Alewei ist kostenlos und enthält keine Abonnements, keine In-App-Käufe und
@@ -44,7 +52,7 @@ hinterlegt werden; dann rechnet Anthropic die Nutzung direkt mit dem Nutzer ab.<
 <h2>So läuft die automatische Analyse ab</h2>
 <p>Der Worker sendet die Video-ID an die YouTube Data API und erhält Titel, Kanal, Laufzeit und Angaben zur Öffentlichkeit sowie zum Live-Status. Verarbeitet werden bestätigte öffentliche Videos bis 100 Minuten. An Google Gemini geht anschließend die aus der ID erzeugte öffentliche Video-URL. Gemini erstellt daraus ein Zeitstempel-Transkript. Im bereitgestellten Zugang sendet der Worker die für die Zusammenfassung nötigen Informationen an Anthropic. Mit eigenem Anthropic-Schlüssel übernimmt die Erweiterung diesen Schritt direkt.</p>
 
-<p><strong>Transkript einfügen ab Version 1.0.1.</strong> Für öffentliche Videos von 45 bis 100 Minuten kannst du das vollständige YouTube-Transkript mit Zeitmarken selbst einfügen. Auf deinen Klick erstellt Anthropic die Zusammenfassung über Aleweis kostenlosen Zugang. <a href="/alewei-privacy/support/#transkript-einfuegen">So geht’s</a>.</p>
+
 <h2>Eigener Anthropic-Schlüssel</h2>
 <p>Mit einem eigenen Anthropic-API-Schlüssel sendet die Erweiterung das von Gemini erstellte Zeitstempel-Transkript und die für die Zusammenfassung nötigen Daten direkt an Anthropic. Der Schlüssel wird nur in deinem Chrome-Profil gespeichert und an Anthropic gesendet. Anthropic kann deine Nutzung nach deinem Tarif abrechnen. Die Videoanalyse über Gemini nutzt weiterhin das bereitgestellte Guthaben von Alewei.</p>
 
