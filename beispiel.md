@@ -1,0 +1,11 @@
+# Hat Baxter Persse genug für den Rückflug verdient?
+
+Bei 58:30 sagt Persse, dass sein Verdienst für den Flug zurück nach Australien reicht.
+
+[Millionaire Starts from Scratch to Prove It’s Not Luck](https://www.youtube.com/watch?v=6bCn0RlW7PI) · Baxter Persse · 1:04:33
+
+- [0:14 · Das Ziel für die Challenge](https://www.youtube.com/watch?v=6bCn0RlW7PI&t=14s)
+- [21:33 · Das Risiko beim Handel](https://www.youtube.com/watch?v=6bCn0RlW7PI&t=1293s)
+- [58:30 · Das Geld für den Rückflug](https://www.youtube.com/watch?v=6bCn0RlW7PI&t=3510s)
+
+Auszug aus einer Alewei-Zusammenfassung, für dieses Beispiel gekürzt und umformuliert.
