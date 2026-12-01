@@ -133,3 +133,8 @@ footer a { color: var(--muted); }
 .clipboard-help textarea { box-sizing: border-box; width: 100%; font: inherit; resize: vertical; }
 .clipboard-help button { font: inherit; cursor: pointer; padding: .35rem .7rem; margin-top: .35rem; }
 .clipboard-help [role="status"]:empty { margin: 0; }
+
+.mobile-desktop-option { display: none; }
+@media (max-width: 650px), (max-width: 900px) and (hover: none) {
+  .mobile-desktop-option { display: block; }
+}
