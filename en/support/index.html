@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Support — Alewei</title><meta name="description" content="Get help starting Alewei in desktop Chrome, using shared AI credit and pasting a YouTube transcript."><meta property="og:type" content="website">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Copy a YouTube transcript and separate timestamps | Alewei</title><meta name="description" content="Copy a YouTube transcript with timestamps, separate the times from words joined to them, and use the original video to check a claim in desktop Chrome."><meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Alewei help – Paste a YouTube transcript">
 <meta property="og:description" content="Learn how to paste your own full, timestamped transcript for a public YouTube video lasting 45–100 minutes and check the summary against the original.">
@@ -18,8 +18,10 @@
   <li>Stay in that video tab and open Alewei from the Chrome toolbar. Below “Summarize now”, find “Paste a YouTube transcript · 45 to 100 minutes”. Expand it if needed and paste the text.</li>
   <li>Check your selection and click “Send transcript and summarize”. This gives your consent to processing. Alewei’s Cloudflare Worker checks the video with YouTube and sends the transcript to Anthropic. This uses Alewei’s free quota. <a href="/alewei-privacy/en/privacy/#paste-transcript">How pasted transcripts are processed</a>.</li>
 </ol>
+<h3 id="joined-timestamps">YouTube joined the timestamps and words when I copied the transcript</h3>
+<p>When you copy from “Show transcript”, the written-out duration can end up right next to the spoken words. The helper turns <code>0:044 secondsAn example sentence</code> into <code>[0:04] An example sentence</code>. It keeps the timestamp with the text. Choose a public YouTube video lasting 45 to 100 minutes and copy all entries with their timestamps.</p>
 <details class="clipboard-help" id="copy-help" hidden>
-  <summary>Did YouTube join timestamps and words together?</summary>
+  <summary>Open the copy helper</summary>
   <p>Separate the timestamps for Alewei. The text you paste stays in this tab.</p>
   <label for="clipboard-input">Full transcript copied from YouTube</label>
   <textarea id="clipboard-input" rows="4" spellcheck="false" autocomplete="off" translate="no"></textarea>
