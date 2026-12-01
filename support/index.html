@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support — Alewei</title>
-<meta name="description" content="Hilfe zum Einstieg mit Alewei in Chrome am Computer, zum gemeinsamen KI-Guthaben und zum Einfügen eines YouTube-Transkripts.">
+<title>YouTube-Transkript kopieren und Zeitmarken trennen | Alewei</title>
+<meta name="description" content="Hilfe für Chrome am Computer. Kopiere ein YouTube-Transkript mit Zeitmarken, trenne zusammengeklebte Uhrzeiten und prüfe eine Aussage im Original.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Alewei-Hilfe – ein YouTube-Transkript einfügen">
@@ -51,8 +51,10 @@ vertraulichen Videoinhalte mit.</p>
   <li>Bleibe im Tab mit diesem Video und öffne Alewei über die Chrome-Symbolleiste. Unter „Jetzt zusammenfassen“ findest du „YouTube-Transkript einfügen · 45 bis 100 Minuten“. Klappe diesen Bereich bei Bedarf auf und füge den Text ein.</li>
   <li>Prüfe deine Auswahl und klicke auf „Transkript senden und zusammenfassen“. Damit stimmst du der Verarbeitung zu. Aleweis Cloudflare-Worker prüft das Video bei YouTube und sendet das Transkript an Anthropic. Du nutzt dafür Aleweis kostenloses Kontingent. <a href="/alewei-privacy/privacy/#transkript-einfuegen">Datenverarbeitung beim Einfügen</a>.</li>
 </ol>
+<h4 id="zeitmarken-beim-kopieren">YouTube klebt Zeitmarken und Text beim Kopieren zusammen</h4>
+<p>Beim Kopieren aus „Transkript anzeigen“ steht manchmal die ausgeschriebene Dauer direkt im Text. Die Kopierhilfe macht aus <code>0:044 SekundenEin Beispielsatz</code> eine Zeile wie <code>[0:04] Ein Beispielsatz</code>. Die numerische Zeitmarke bleibt beim Text. Wähle auf YouTube ein öffentliches Video von 45 bis 100 Minuten und kopiere alle Abschnitte mit Zeitmarken.</p>
 <details class="clipboard-help" id="kopierhilfe" hidden>
-  <summary>YouTube hat Zeitmarken und Text zusammengezogen?</summary>
+  <summary>Kopierhilfe öffnen</summary>
   <p>Diese Hilfe trennt die Zeitmarken für Alewei. Dein eingefügter Text bleibt in diesem Tab.</p>
   <label for="clipboard-input">Vollständiges Transkript aus YouTube</label>
   <textarea id="clipboard-input" rows="4" spellcheck="false" autocomplete="off" translate="no"></textarea>
