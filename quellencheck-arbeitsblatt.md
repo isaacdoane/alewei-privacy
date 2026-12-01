@@ -2,6 +2,8 @@
 
 **Arbeitsblatt für Schule, Jugendarbeit oder Selbstlernen.** Acht Minuten zu zweit. Ihr braucht einen Browser und Ton oder das veröffentlichte Transkript.
 
+**Lernziel.** Ihr unterscheidet eine Behauptung, den Originalton und eure eigene Formulierung. Belegt eure Formulierung so, dass andere sie prüfen können.
+
 ## Welche Aussage stimmt?
 
 Die fiktive KI-Zusammenfassung behauptet, Spitzenkräfte würden 50–60 Stunden pro Woche trainieren. Prüft, ob der Sprecher das wirklich sagt.
@@ -21,3 +23,5 @@ Probiert dieselben Schritte mit einem Satz aus einer anderen Videozusammenfassun
 ## Erwartung für die Lehrkraft
 
 Die Zahl betrifft Tätigkeiten im jeweiligen Fach. Die folgende Erklärung über kürzere Übungseinheiten sagt nicht, dass alle genannten Stunden auf das reine Trainieren entfallen. Entscheidend für die Rückmeldung sind der Unterschied zwischen den beiden Formulierungen und der nachvollziehbare Beleg. Für die Lerngruppe genügt der Abschnitt bis zur Ergebnissicherung.
+
+Herausgegeben von Alewei. [Kontakt und Impressum](https://isaacdoane.github.io/alewei-privacy/impressum/)
