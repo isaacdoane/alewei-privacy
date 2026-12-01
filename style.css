@@ -138,3 +138,18 @@ footer a { color: var(--muted); }
 @media (max-width: 650px), (max-width: 900px) and (hover: none) {
   .mobile-desktop-option { display: block; }
 }
+
+.source-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .75rem;
+  margin: .85rem 0;
+}
+.source-comparison div {
+  padding: .8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.source-comparison dt { color: var(--muted); font-size: .9rem; font-weight: 600; }
+.source-comparison dd { margin: .35rem 0 0; }
+.source-check a { font-weight: 600; }
