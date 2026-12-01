@@ -1,0 +1,1502 @@
+﻿Video ID: Bpv9JxUO4GQ
+EmacsConf 2023 — Mentoring VS-Coders as an Emacsian (Q&A)
+Jeremy Friesen and Q&A participants. Unedited English captions published by EmacsConf.
+Source: https://emacsconf.org/2023/captions/emacsconf-2023-mentor--mentoring-vscoders-as-an-emacsian-or-how-to-show-not-tell-people-about-the-wonders-of-emacs--jeremy-friesen--answers.vtt
+Talk and Q&A: https://emacsconf.org/2023/talks/mentor/
+Licence of this adaptation: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+Alewei reformatted all caption cues into plain text, retained their wording and rounded archive cue starts down to seconds. The YouTube upload has a slightly different time base.
+
+[0:09] [Speaker 0]: 2 seconds. And I think we are live.
+[0:10] Hi, Jeremy, how are you doing?
+[0:11] [Speaker 1]: All right. I'm doing all right.
+[0:12] How about you?
+[0:14] [Speaker 0]: I'm doing great as well.
+[0:16] I'm really happy to see all the talk that
+[0:18] we're having. And I was particularly excited
+[0:21] when I got your proposal for this talk
+[0:24] because mentoring, as I was telling you
+[0:25] during the check-in process,
+[0:27] is a subject dear to my heart.
+[0:28] So I'm really excited,
+[0:30] not only for the talk that you've just done,
+[0:32] but also for the question that people are
+[0:32] going to ask you.
+[0:35] [Speaker 1]: Yeah, I'm looking forward to answering some
+[0:39] questions. Mentoring is also something near
+[0:43] and dear. Something I did not mention is when
+[0:45] folks would ask me, like,
+[0:47] what was your most important class?
+[0:48] Or I said, oh, easy, easy,
+[0:50] easy, high school English.
+[0:54] Like, it's my whatever your primary written
+[0:56] and spoken languages I think is the most
+[0:58] useful skill as a programmer
+[1:05] [Speaker 0]: right so as usual people if you want to ask
+[1:09] questions to Jeremy, feel free to find the
+[1:11] link to the other pad either on the talk page
+[1:15] or on IRC. We're also going to open the chat
+[1:17] so that people can join us and ask questions.
+[1:20] Let me just make sure that I tell Sasha can
+[1:25] you open ID Mentor. All right so in the
+[1:27] meantime what we'll do is that I'll be
+[1:29] reading questions of the pad and Jeremy will
+[1:31] be answering them whilst we wait for you to
+[1:32] join. Now just to be clear with the time,
+[1:34] we have a little bit of time now,
+[1:36] a little more time than before.
+[1:39] We have 22 minutes, so until 10 of the next
+[1:41] hours to answer as many questions as
+[1:42] possible. And believe me,
+[1:45] if you people watching right now are not
+[1:47] asking questions, I will be asking plenty of
+[1:49] them. So please, save Jeremy from my
+[1:53] [Speaker 1]: I look forward to it.
+[1:55] [Speaker 0]: inquisitive mind. All right.
+[1:56] Starting with the first question,
+[1:59] a very trivial 1, perhaps,
+[2:01] but always 1 that I ask myself when I look at
+[2:03] a keyboard. Regarding super key,
+[2:05] which key do you bind to super?
+[2:09] [Speaker 1]: Yeah, so my left command,
+[2:12] which is on a Mac keyboard,
+[2:16] so the key right to the left of the space bar
+[2:20] is super. And the key immediately to the
+[2:23] right of spacebar, which is the right command
+[2:24] key, is bound to hyper,
+[2:28] which opens up a whole new suite of keys.
+[2:31] And I thought it would take a little bit to
+[2:33] get used to, but it's been amazing.
+[2:37] So I definitely recommend having a hyper
+[2:38] binding.
+[2:42] [Speaker 0]: I will, yes. I was also going to say super
+[2:43] binding. No, it's a hyper binding.
+[2:44] We already have super.
+[2:47] It's your Windows key or your Linux key or
+[2:48] whatever you want to call it.
+[2:51] But I will warn people though,
+[2:57] it's the gateway into fancy keyboard setups
+[3:00] because it starts, it's the Trojan horse of
+[3:02] fancy keyboard setup. Just,
+[3:04] oh I wish I could have another modifier.
+[3:06] And then many years later,
+[3:09] you find yourself with this little thing that
+[3:11] I'm showing, which is a fully customized QMK
+[3:12] keyboard.
+[3:13] [Speaker 2]: All right.
+[3:18] [Speaker 1]: Following on that, then meta is to the left
+[3:21] of super, and then control is to the left of
+[3:26] meta. And also, caps lock maps to control as
+[3:31] well. Definitely tried a bunch of tap for
+[3:35] this and that on a programmable keyboard,
+[3:39] but I have settled on keep it simple and use
+[3:41] something like carabiner elements to do most
+[3:46] [Speaker 0]: Right. It's good that you were able to stop
+[3:48] there. I wish I'd stopped there at some point
+[3:50] [Speaker 1]: of the mapping. It was a terrible moment
+[3:52] where I'm like, oh, what have I done when I
+[3:53] was trying to type once?
+[3:57] [Speaker 0]: in my life. All right,
+[3:58] moving on to the next question.
+[4:01] Great talk. What's the package you used to
+[4:02] make the org slide?
+[4:03] [Speaker 1]: So yeah, it's great. Yeah,
+[4:13] so I am using Protz Logos and have,
+[4:15] I think, like, Olivet mode.
+[4:19] I'll post a link to the configuration for
+[4:21] turning it on and off.
+[4:24] But it's basically narrow region to an org
+[4:27] heading, which is, I find that to be super
+[4:30] helpful. Don't have to fiddle with it.
+[4:32] [Speaker 0]: Right, just to be clear,
+[4:34] it's Olivetti, right? I think that's the...
+[4:36] [Speaker 1]: Oh yeah, Olivetti, yeah.
+[4:39] [Speaker 0]: A typical Italian word that is really tough
+[4:42] to pronounce between Europeans and people in
+[4:46] [Speaker 1]: Yeah, I had a... For some reason I dropped
+[4:48] the I at the end. So in my head
+[4:52] [Speaker 0]: the US. Yeah, moving to the next question if
+[4:54] people do get interested in picking up emacs
+[4:56] because of what they see you do How do you
+[4:58] recommend they say they get into it?
+[4:58] Oh
+[5:05] [Speaker 1]: Yeah, so I've been I think a lot of it comes
+[5:09] down to what are the problems that they're
+[5:11] trying to solve. And so I walked them through
+[5:15] my journey. I worked in TextMate for a long
+[5:16] time, then Sublime, then Atom.
+[5:20] And then in 2020, I hopped over to Emacs,
+[5:25] started writing in it and I chose Space Max
+[5:26] and then I chose Doom.
+[5:28] And then I was like, wait,
+[5:33] start over, erase everything and just do the
+[5:36] tutorial. So I did the tutorial and then I
+[5:37] started writing and I was like,
+[5:39] oh, I really want this functionality.
+[5:43] And so I went and I looked for it and I
+[5:44] installed the package.
+[5:46] And then I got the functionality,
+[5:47] went back to writing, and I'm like,
+[5:49] oh, my editor should really be able to do
+[5:52] this. And I thought about it.
+[5:55] So a lot of it came down to the experience of
+[5:56] what they're trying to accomplish.
+[6:00] And really helping ask them that.
+[6:04] I had 1 mentee had used Vim for a long time
+[6:07] and then was exploring using Evil Mode and
+[6:13] Emacs and we had conversations and it was
+[6:16] like go back to Vim like you were using VS
+[6:19] Code just go back to Vim and they went back
+[6:20] to Vim and then they started writing,
+[6:22] well, they went to NeoVim and they started
+[6:27] writing Lua plugins for stuff and it just
+[6:29] helped free them and they gained that
+[6:31] ownership in their text editor.
+[6:37] So I try to have them think through what are
+[6:40] the common tasks that they're trying to
+[6:44] accomplish and then thinking in terms of
+[6:46] that. So instead of going and finding a
+[6:48] solution, understand the problems they're
+[6:52] experiencing, which tends to be what we
+[6:53] should do in software development.
+[6:57] Instead of implementing the solve a problem.
+[7:02] Sometimes It's fun to implement an idea.
+[7:04] [Speaker 0]: Yeah, I think it's really the crux,
+[7:06] really, when it comes to software
+[7:08] development, because what is at the crux of
+[7:09] any kind of engineering?
+[7:11] Well, it's the problem you're trying to
+[7:13] solve. If you've got 2 islands and you need
+[7:14] to join them up together,
+[7:15] well, I need to build a bridge.
+[7:17] Now, obviously with software,
+[7:19] we have problems that defy the law of
+[7:21] physics, which is great because we get very
+[7:23] complex problems that are very exciting to
+[7:26] solve. But when it comes to onboarding people
+[7:28] into those ways of solving problems,
+[7:29] well, I think mentoring,
+[7:32] The key behind mentoring is that together,
+[7:35] we're going to look at a problem and we're
+[7:37] going to try to see how high would fix it.
+[7:40] And you're going to try to appreciate whether
+[7:42] this is something you would do as well or
+[7:43] would like to do.
+[7:50] [Speaker 1]: Yep, Absolutely. Yeah,
+[7:54] it's really taking time to walk with them on
+[7:56] the journey to understand what's frustrating
+[7:59] them. I have a coworker we've been working
+[8:01] together for a very long time.
+[8:05] She is not a fast navigator of her editor,
+[8:08] but as we've talked, that's not where she's
+[8:09] looking to get better.
+[8:17] She's looking to get better at asking the
+[8:20] questions of the clients early so that we
+[8:23] don't go down long paths of implementation.
+[8:27] So it's been great because she's not looking
+[8:29] to get better at her text editor.
+[8:32] She's adequate for how she navigates.
+[8:34] Other people look and they're like,
+[8:35] man, I want to do it faster.
+[8:36] I want to do it different.
+[8:37] I want to do it better.
+[8:39] And then we have a different conversation.
+[8:44] [Speaker 0]: Right. All right. Moving on to the next
+[8:46] question. I've been using Emacs for about 30
+[8:49] years and I find it really difficult to
+[8:50] figure out how to help people get started
+[8:54] with it So I guess my question is the same as
+[8:55] the green question right about it.
+[8:57] I think it's slightly different though You
+[9:00] could it is more about well go on please.
+[9:01] Yeah
+[9:06] [Speaker 1]: so My wife a while ago,
+[9:10] talked about the idea of,
+[9:15] relative to anybody, I am an expert or
+[9:19] slightly more informed on a topic than the
+[9:20] person quote behind me.
+[9:22] And there's a person ahead of me who's
+[9:24] slightly more informed than I am.
+[9:27] And so what we're looking at is perhaps with
+[9:28] 30 years of experience,
+[9:32] introducing someone to Emacs might be
+[9:35] difficult because you've you're too much of
+[9:41] an expert. So maybe the there's a an idea of
+[9:42] like what are the principles of pedagogy.
+[9:45] I know we that was talked about yesterday in
+[9:47] a presentation about like here's a
+[9:49] constraint, you're using Emacs for the
+[9:54] course. But so it's that idea of sharing what
+[9:56] you have, where you're at,
+[10:00] will, I think by nature,
+[10:03] move the entire queue of people,
+[10:04] like they don't really exist.
+[10:06] I mean, they do, but they don't.
+[10:08] Behind you, it'll help move them together
+[10:10] forward just a little bit.
+[10:13] And maybe we all move the condition together.
+[10:17] So It's not a only 1 person kind of thing.
+[10:22] It's a mindset of improving shared
+[10:22] understanding.
+[10:26] [Speaker 0]: Exactly, and I'd like to come back on
+[10:28] something that you mentioned in your answer,
+[10:30] because it's, you know,
+[10:33] what the person asking the question
+[10:35] mentioned, 30 years of advance,
+[10:36] basically, on starting Emacs.
+[10:37] You know, that's a lot of time,
+[10:40] And you tend to equate this to a massive gap
+[10:42] in terms of skills between the 2 people.
+[10:47] And whilst it's obvious that would be a gap
+[10:50] of skills. You know, I find that learning in
+[10:54] terms of pedagogy works best when the person
+[10:58] doing the teaching is very close in terms of
+[11:00] skill levels to the person being taught.
+[11:02] Why is it the case? It's because it's much
+[11:05] fresher in their memory what are the
+[11:08] different elements that they have to go
+[11:09] through to acquire a particular skill.
+[11:12] To go a little bit into the theory,
+[11:14] I'm not sure if you're familiar with Vygotsky
+[11:16] or at least the I plus 1.
+[11:17] Are you familiar with this,
+[11:20] [Speaker 1]: I am not, go on.
+[11:22] [Speaker 0]: Jeremy? So I used to be a teacher before,
+[11:24] and it's 1 of the things they taught us.
+[11:26] It's about the fact that when you are trying
+[11:28] to make someone acquire a skill,
+[11:31] I represents the current knowledge,
+[11:34] and plus 1 is the thing that you should be
+[11:38] teaching them and the theory behind it is
+[11:41] that it's much easier to teach someone to
+[11:44] teach something to someone when they only
+[11:46] have to focus on plus 1 i.e.
+[11:48] Something that is very close nearby to them
+[11:50] If you go with something that is I plus 2,
+[11:53] I plus 3, or god forbid I plus 10,
+[11:55] it's going to be much harder for them to get
+[11:58] to the understanding because the distance is
+[12:01] much greater. And that's why I think
+[12:05] mentoring can be taken in 2 ways.
+[12:07] It could be a mentor who's merely ahead of
+[12:10] you by plus 1, or it could be a mentor that
+[12:12] is ahead of you by plus 10,
+[12:14] but who has the understanding of what plus 1,
+[12:15] plus 2, and plus 3 is.
+[12:22] [Speaker 1]: Yeah, and it can be very challenging to
+[12:27] unwind that. I know if we think about all of
+[12:33] our hands or input methods have a memory of
+[12:35] something that I honestly couldn't tell you
+[12:38] what it is. Right? Like,
+[12:40] I know how to do it on a keyboard,
+[12:43] right? We've internalized so much.
+[12:47] And so, yeah, how to walk backward is a
+[12:51] distinct challenge and being curious with
+[12:55] them and close to them and not asking,
+[13:00] trying to diffuse questions and not ask like
+[13:03] leading, not overly leading.
+[13:09] An example, early on in my mentoring career,
+[13:11] I was working in a community project,
+[13:14] and I really wanted to go in and say to
+[13:18] everybody, why do we suck at sharing code?
+[13:21] But instead I said, wait a minute,
+[13:24] what would be the question I could ask the
+[13:27] group in which I could then ask my question?
+[13:30] So instead I went into the group and I said,
+[13:32] how are we doing about sharing code?
+[13:37] And collectively, we were able to establish
+[13:39] we didn't feel very good about it.
+[13:42] And that conversation now 9 years ago,
+[13:47] helped move a process along for the last,
+[13:50] like it gave it energy for 9 years of how
+[13:51] we're sharing and how we're approaching
+[13:58] stuff. So yeah, the curious questions are
+[14:00] super helpful.
+[14:04] [Speaker 0]: All right, lovely way to finish this point.
+[14:06] We have about 10 more minutes so I'm glad
+[14:08] that we have a little bit of extra time to
+[14:10] answer the questions because we have a little
+[14:13] more. All right, I'm gonna switch to the next
+[14:15] question we can come back to people reacting
+[14:16] to what you just said a little bit later.
+[14:17] [Speaker 2]: Sure.
+[14:20] [Speaker 0]: All right, have you encountered anyone that
+[14:23] are being negative about the fact that you're
+[14:26] using Emacs, assuming that they just don't
+[14:28] know or have misconceptions about Emacs and
+[14:30] nothing malicious? If so,
+[14:32] how do you handle these kinds of people?
+[14:40] [Speaker 1]: Sure, So at work, I get a gentle elbowing of
+[14:42] like, oh, Jeremy's going to talk about Emacs
+[14:45] again. So it's not entirely...
+[14:50] Maybe it's a little dismissive,
+[14:56] but I don't actually care because like it's
+[15:00] like being, I don't know,
+[15:02] it's like being made fun of for using a
+[15:03] particular type of pen.
+[15:05] Like goal is to write something,
+[15:09] right? And I'm using a pen that gives me joy.
+[15:11] When I talk with my mentees,
+[15:14] like I want to meet them exactly where
+[15:16] they're at with their code and like what
+[15:20] they're comfortable with and help them remove
+[15:23] any of that potential like inadequacy,
+[15:27] sense of inadequacy or imposter syndrome or
+[15:32] any of those things because The goal is to,
+[15:36] for me, to be better at computering.
+[15:39] Like hop on my computer.
+[15:45] I want to be able to use it at a speed of
+[15:47] thought that doesn't introduce a lot of
+[15:50] friction. Another speaker talked about that
+[15:54] using HyperBowl and a couple of plugins to
+[15:55] write stream of consciousness.
+[15:57] And that was an important consideration.
+[16:01] I want my text editor to flow with me.
+[16:02] And so I'm like, well,
+[16:03] Emacs flows with me smooth.
+[16:08] Like you can deride it all you want.
+[16:09] It doesn't thread very well,
+[16:12] but it's just me on this machine.
+[16:14] I don't need it to overly thread,
+[16:15] at least for my use cases.
+[16:22] [Speaker 0]: Yeah, I can only agree 100% with what you've
+[16:25] just said. And it's very easy to dismiss
+[16:28] stuff like Vim or Emacs based on the very
+[16:31] trite sentences that everyone use.
+[16:32] But at the end of the day,
+[16:33] I really like what you said.
+[16:36] Those are just pencil that we're using to
+[16:39] express ourselves. And we're doing something
+[16:41] a little more fancy than just writing words
+[16:43] on a page. But ultimately,
+[16:46] It's just text at the very bottom.
+[16:48] So whatever helps us write this test,
+[16:50] this text more easily,
+[16:52] you know, it's always good.
+[16:56] Yeah. All right. Moving on to the next
+[16:59] question. I love the attitudes and worldview
+[17:02] that infuse your blog post and your talk this
+[17:05] weekend. Learn something every week.
+[17:08] It's cumulative. English class was the most
+[17:11] important. What other advice do you have and
+[17:13] how is it generalizable to those of us who
+[17:14] are not devs?
+[17:26] [Speaker 1]: Sure. So I think 1 of the really big changes
+[17:29] for me, and I talked about this in the
+[17:34] writing Q&A, is switching my blog from a
+[17:38] topical 1 about role-playing games and board
+[17:43] games into anything that I think I want to
+[17:47] write. And that shift happened about the time
+[17:50] that I was really exploring using Emacs for
+[17:54] writing. And so previously I had,
+[17:57] I would write blog posts in Markdown using,
+[18:00] or I would write it in the web interface.
+[18:06] And getting to the point where my writing was
+[18:08] the same as my coding,
+[18:12] was the same as my RSS consumption,
+[18:15] was the same of a lot of these things,
+[18:21] freed up my general interests so that they
+[18:23] all can kind of play in that space.
+[18:27] So and that's the, I think,
+[18:33] Feynman said, like, his notes are his
+[18:35] thoughts. It's not him thinking,
+[18:38] I mean, they are him thinking as well.
+[18:40] So it's really framing it that way.
+[18:44] And then for not devs,
+[18:49] My daughter has been doing screenwriting and
+[18:53] she just had her school license for the tool
+[18:54] that they use for writing screenplays.
+[18:57] She had to pay for it on her own.
+[18:59] And I was like, hey, let's take a look at
+[19:01] Emacs. There's a package for this.
+[19:03] Maybe it makes sense to you.
+[19:09] So I think the, really to summarize it is
+[19:12] like the broad curiosity in like,
+[19:14] I have a liberal arts degree,
+[19:20] I have barely any computer science classwork
+[19:23] practice. I have a lot of practical
+[19:26] experience doing software development,
+[19:28] but theory is minimal.
+[19:32] Instead, I look to things like Lord of the
+[19:35] Rings or role-playing games or poetry or
+[19:40] history or whatever and be curious and Then
+[19:47] be playful The introduction of git locally
+[19:51] where I can just have a Git repo means my
+[19:56] text is recoverable. I don't,
+[19:59] I can play. I'll just break it,
+[20:00] I'll change it. It's software,
+[20:02] let it be soft. It's not hard.
+[20:05] It can be hard to work with it,
+[20:08] but let it be soft. Let it be pruned,
+[20:09] let it go away, let it die,
+[20:11] let it come back.
+[20:16] [Speaker 0]: Yeah, That's a lovely attitude to have.
+[20:20] I mean, I've already talked about my past as
+[20:23] an English major in 1 of the EmacsConf talks,
+[20:26] but just like you, I don't have a comp sci
+[20:30] education. I just started with needing a
+[20:32] better pen, and that was about 10 years ago.
+[20:36] And now I find myself hosting Emacs Cons,
+[20:38] but it was a very incremental process,
+[20:40] a very cumulative process,
+[20:42] to reuse the word that we used before.
+[20:48] And What I also like about people outside of
+[20:49] CompSight using Emacs,
+[20:53] and we've got plenty of such examples in the
+[20:54] presentations we've had this year,
+[20:57] but also last year, is that you get so many
+[21:00] different windows into how people are using
+[21:03] Emacs, and it kind of harks back to what I
+[21:06] was saying before about Emacs being a
+[21:08] platform with many horizontal packages
+[21:10] permitting any kind of workflow imaginable
+[21:13] and some people are going to gravitate
+[21:16] towards old mode. I think it was your sister
+[21:18] that you mentioned that was looking into
+[21:20] packages for writing screenplays.
+[21:23] Well, we've got such a thing in Emacs.
+[21:26] I mean, a screenplay is just a monospace font
+[21:27] with some fancy formatting.
+[21:29] It's not very complicated.
+[21:32] And if you can get behind,
+[21:36] you know, someone using such a stable format
+[21:38] for writing screenplay with many rules,
+[21:40] but ultimately all the screenplay look the
+[21:42] same, well, Emacs is kind of just the same.
+[21:45] It's about standardizing the way you edit
+[21:47] text. So I think your sister was already half
+[21:51] [Speaker 1]: Yeah, it was my it was my my daughter.
+[21:52] I'm trying to sell her on.
+[21:53] [Speaker 0]: on the idea. Oh, no, sorry.
+[21:56] [Speaker 1]: Yeah, she also picked up programming just 1
+[21:58] day and was like, I forget that.
+[22:01] Like she was playing with a stage manager
+[22:03] programming thing or like have a little
+[22:04] avatars moving around.
+[22:11] And so she's got a predisposition to like the
+[22:15] craft of things. And I think that's another
+[22:18] aspect is like, I'm not,
+[22:21] I mean, I appreciate science.
+[22:23] I'm here for a scientific approach,
+[22:27] but I also Really enjoy the craft of things
+[22:32] Playing with it Like this is my playground.
+[22:36] I love kind of hacking on it and looking at
+[22:39] packages and Seeing how I might use it pick
+[22:42] it up for a little bit and then maybe I
+[22:42] forget about it
+[22:47] [Speaker 0]: Right, well Jeremy I think that was Lovely
+[22:49] finish. Oh, sorry plasma.
+[22:51] Oh, sorry. I thought he was someone on Mumble
+[22:54] talking to me. I'm actually going to have to
+[22:56] be sorry because we only have about 50
+[22:58] seconds until we move on to the next talk.
+[22:59] But please, Plasma Strike,
+[23:01] If you want to ask your question to Jeremy,
+[23:02] by all means, stay in the room.
+[23:04] [Speaker 1]: Yep, I'll be here.
+[23:07] [Speaker 0]: And we'll be recording all of this and we'll
+[23:09] put this later on the talk page.
+[23:12] So Jeremy, I'll have to say bye now because I
+[23:13] need to prepare the next room.
+[23:16] But It was lovely talking with you and thank
+[23:17] you for all your answers.
+[23:19] [Speaker 1]: Absolutely. Thank you.
+[23:21] [Speaker 0]: Bye-bye. Bye.
+[23:26] [Speaker 2]: See you. Hello. One of the things with Emacs is
+[23:28] it's not... It's like when you change the
+[23:30] file management, you just change very,
+[23:33] very small amounts of what exactly you need,
+[23:38] you want to change. Like you go from text
+[23:43] editing to your file manager,
+[23:44] you're not changing your theme,
+[23:46] you're not changing your font.
+[23:49] [Speaker 3]: And you
+[23:52] [Speaker 2]: use your bookmarks, you use your bookmarks in
+[23:54] your emails, you use your bookmarks in your
+[23:59] org-mod documents, you use it in E-dub,
+[24:02] W-W buffers if you use that,
+[24:06] but it's just the, Yeah,
+[24:10] it's just the least amount of Incremental
+[24:10] changes
+[24:14] [Speaker 1]: yeah, you're when you were talking about like
+[24:18] the Reducing friction like turn off editing
+[24:22] or not editing, but auto correct while you're
+[24:25] typing, it's absolutely spot on.
+[24:29] You're wanting to get whatever is flowing
+[24:31] needs to keep flowing,
+[24:33] like as a programmer or as a creative,
+[24:38] anytime I can hit flow is my goal.
+[24:42] And so paying attention to what removes flow
+[24:48] or hinders it or saps energy and that unified
+[24:52] environment of Emacs is really helpful to
+[24:57] maintain that. So yeah.
+[25:02] [Speaker 2]: I think it's about speed and then once after
+[25:04] you get some of that, then you're like,
+[25:06] well, yeah, it's important,
+[25:09] but this is like the last thing I care about.
+[25:14] [Speaker 1]: Right. Speed is all like,
+[25:19] Yeah, there's a quote that I love called,
+[25:22] I forget the author. It's,
+[25:30] there is a connection between slowness and
+[25:33] remembering and fastness and forgetting.
+[25:39] And the slowness is an interesting,
+[25:43] like it's, I am moving fast in Emacs because
+[25:46] I've forgotten how I'm doing it.
+[25:47] I just do it now, right?
+[25:52] And then the slowness of like being in my
+[25:57] thought and staying on that stream is where I
+[26:01] want to be and ride whatever that pathway is.
+[26:07] And a text editor is still hard to do that
+[26:10] because if I were using a pen and paper it's
+[26:11] more cumbersome to auto-edit.
+[26:18] But I can't get it out without losing my
+[26:21] thinking. And so I ended up having to type
+[26:21] it.
+[26:25] [Speaker 3]: Something I've been experimenting with is
+[26:26] using, well, recording.
+[26:29] Some other people are using dictation for
+[26:31] this to just get the blur out of the ideas
+[26:35] and you can go back and glean some of that
+[26:36] stuff out of it.
+[26:41] [Speaker 1]: Yeah, what I will do when I'm capturing like
+[26:44] quotes or epigraphs is I will almost always
+[26:47] turn on dictation because I got a book in 1
+[26:52] hand. So I'm like, on goes the typing.
+[26:56] And yeah, that is, there's a,
+[26:59] I'm really thankful that that exists as well.
+[27:01] Like my mother is blind.
+[27:05] And so having that helps her and me
+[27:08] communicate Through text because we're both
+[27:12] able to appreciate it And use it in a way
+[27:15] that is accessible for both of us
+[27:19] [Speaker 3]: Go ahead
+[27:23] [Speaker 2]: There's the L feet to package which will
+[27:25] which will allow you to both of us.
+[27:25] There's the ElfieTube package which will
+[27:28] allow you to subscribe to a YouTube channel
+[27:32] and then download the subtitles and give you
+[27:36] remote control access to the MPV player to
+[27:37] watch the YouTube thing.
+[27:41] And considering you have a really big
+[27:44] subtitle thing that you can click at the
+[27:45] various different places,
+[27:47] it's really surprising about how different
+[27:49] that makes YouTube feel.
+[27:50] [Speaker 1]: Yeah I've...
+[27:54] [Speaker 2]: And then on top of that about how much like
+[27:57] if you've used it why would you never have
+[27:59] thought about that before because it's...
+[28:00] Right. It's even better.
+[28:04] [Speaker 1]: Right absolutely. Sasha?
+[28:10] [Speaker 3]: Oh I would say I do use the caption slot also
+[28:11] when I'm skimming through stuff for Emacs
+[28:13] News. But for books specifically,
+[28:18] I often use Google Lens to just capture the
+[28:21] text and copy it so that I don't have to deal
+[28:24] with recognition errors or whatever.
+[28:25] really useful.
+[28:31] [Speaker 1]: It's just So 1 of my hobbies is role-playing
+[28:35] games and the tabular data that is in the
+[28:38] role-playing books is never in correct,
+[28:43] like copy it out. And so I was like this is
+[28:46] really annoying And I ended up taking
+[28:47] screenshots on my machine,
+[28:50] running Tesseract to pipe it in,
+[28:53] and then using Emacs to like edit it because
+[28:57] Tesseract adheres to the column format that
+[29:00] I'm looking for. And I'm really thankful that
+[29:05] we're at a place where the OCR is in good
+[29:09] shape. That's part of my day job is working
+[29:14] on some old documents that OCR is good,
+[29:18] but not great because of like their 19th
+[29:23] century documents, but having that ability to
+[29:28] me is really powerful because we're gonna be
+[29:32] able to share that text And also then once
+[29:35] it's understood in what it's ASCII or UTF-8
+[29:39] encoding is, it can be translated as well.
+[29:41] So we can make it even more generally
+[29:46] available, which I think is a nice thing to
+[29:46] have.
+[29:51] [Speaker 3]: I wanted to go back to the topic of mentoring
+[29:54] since that's something that I'm very much
+[29:55] interested in figuring out how to facilitate
+[29:56] in the Emacs community.
+[30:00] Other people have been working on kind of
+[30:03] remote mentoring initiatives with Emacs
+[30:07] Buddy. And there are meetups as well that
+[30:09] kind of get that sense of like,
+[30:10] you know, what people are doing things and
+[30:12] then somebody can look over their shoulder
+[30:14] and say, hey, have you ever thought about
+[30:15] [Speaker 1]: Right.
+[30:17] [Speaker 3]: this? Is there any things that you can can
+[30:20] suggest specifically in the context of this
+[30:23] kind of mentoring over a distance?
+[30:25] Any chance you've thought about it?
+[30:30] [Speaker 1]: I'm on the Emacs buddy repo and I've had a
+[30:32] handful of people reach out to me.
+[30:37] Most often we start with email and every so
+[30:38] often it'll be like, hey,
+[30:44] let's hop on some kind of video or audio,
+[30:47] even just done phone calls.
+[30:53] Yeah, I haven't done any of the like shared
+[30:57] buffer stuff. I know like at work we have
+[30:59] replit where we can use that.
+[31:02] Seeing the presentation on CDRT,
+[31:04] I was like, oh, that's really great.
+[31:10] But what I found is being able to see
+[31:15] someone, I don't get to see them typing,
+[31:17] but I get to see the results of what they're
+[31:18] doing on the computer.
+[31:22] You know paying attention to that is the big
+[31:26] 1 to help them think of a different way.
+[31:28] Depending on where they're at when they're
+[31:32] writing if they are like at a pause point,
+[31:35] if I'm at my best, I'll be like,
+[31:37] so what are you thinking?
+[31:40] Where are you stuck? Cause maybe they're
+[31:43] trying to navigate somewhere and that starts
+[31:46] to create a point for a conversation of like,
+[31:48] how do I go from here to there?
+[31:57] And so it's looking for those moments is
+[31:58] where I try to operate.
+[32:03] [Speaker 3]: And sometimes, you know,
+[32:05] so there's kind of like,
+[32:06] how do you go from here to there?
+[32:08] And sometimes even the,
+[32:12] what there should I be going for is a
+[32:15] challenge, right? Because especially with
+[32:16] Emacs newbies, they might not necessarily
+[32:19] know what's possible or what's nearby in
+[32:21] terms of what their current knowledge is.
+[32:23] And that's an interesting thing to map out.
+[32:25] Is that something that you've thought about
+[32:29] and as you're conversing with all these
+[32:29] people?
+[32:37] [Speaker 1]: The main thing, the main function that I do
+[32:38] talk, I talked about this,
+[32:41] I think in the, I did in the talk where it's,
+[32:46] I need to jump between the test and the
+[32:50] implementation. And since 2005,
+[32:56] I've had that. And I watch folks not have
+[32:57] that. I'm just like, Oh,
+[33:00] my goodness, like there's a convention in the
+[33:02] language we work in. Let's get that
+[33:04] installed. Let's get it going.
+[33:07] Like that's 1 thing, that's 1 access I know
+[33:11] they're gonna go to. Another 1 is the jump to
+[33:14] definition. And I've never gotten like C
+[33:16] tags. I haven't really spent time on that,
+[33:18] but with the advent of LSP,
+[33:21] it works a lot better.
+[33:24] And so I try to get people to use that.
+[33:30] And what I've noticed weirdly is like VS
+[33:34] code, it doesn't work as well as I would have
+[33:36] thought. And there's lots of like errors and
+[33:38] warnings popping up in the bottom corner.
+[33:41] So I'm like, well, you gotta pay attention to
+[33:45] that. But I try not to get into anybody's
+[33:47] business about like, I'm like,
+[33:48] maybe we could fix that.
+[33:50] Maybe we can clean it up,
+[33:51] but it's your, you know,
+[33:54] it's your car you're driving.
+[33:56] I'm just long for a ride.
+[33:57] It's safe, we're fine.
+[34:01] So yeah, that jumped to definition.
+[34:07] And then the, I mean, search in project,
+[34:10] like everybody understanding that.
+[34:15] But I feel that the, like I mentioned in the
+[34:17] talk, the advent of orderless is just huge.
+[34:21] I did not realize how much I loved it because
+[34:24] I don't have to think about things and can
+[34:28] have slightly more forgiving default
+[34:34] searches. Yeah, it's hard.
+[34:39] The principles of organizing 10 things versus
+[34:41] 100 versus 1,000 versus 10,000
+[34:44] are just, they're not the same.
+[34:52] [Speaker 2]: A common hang up for, that would easily make
+[34:54] you skip off of Emacs,
+[35:00] Org Mode, Hyperbole is if you go into any of
+[35:03] those with the mindset of I'm going to master
+[35:05] it all before I use it.
+[35:06] That's not going to work.
+[35:13] [Speaker 1]: Absolutely. I was terrified of org mode when
+[35:14] I started because I'm like,
+[35:16] I don't need to organize my life.
+[35:20] I need to like type. And then that,
+[35:24] yes, incremental. What did I find helpful?
+[35:28] [Speaker 2]: It's for the, for the Linux CLI toolbox,
+[35:30] but you have to look at them as more of just,
+[35:34] I have a whole bunch of tools available to me
+[35:39] and I'll just pick them up as I have a
+[35:42] problem and as I, and as the tool can be
+[35:44] useful for this problem and incrementally.
+[35:47] [Speaker 1]: Yeah. It's
+[35:54] [Speaker 3]: actually, so, in fact,
+[35:56] when when I'm mentoring people,
+[35:58] I have to take a step back and say,
+[36:00] OK, what are we with the note taking thing
+[36:01] that you mentioned in your talk.
+[36:03] How do you like to take notes?
+[36:04] How do you like to keep track of the things
+[36:06] that you want to work on when you have an
+[36:07] idea? Where does it go?
+[36:10] Because if you improve that practice,
+[36:12] and especially if you can sneak some literate
+[36:14] programming in without them really noticing,
+[36:17] then it becomes the thing that they can use
+[36:18] to learn more efficiently.
+[36:23] [Speaker 1]: Yeah. I was presenting at,
+[36:26] I wasn't presenting at this seminar,
+[36:30] but I attended it and it was a crash course
+[36:31] in command line tools.
+[36:35] And I didn't, I mean, I went there to listen
+[36:38] and there was a point where the people were
+[36:40] like, I use this command line tool.
+[36:42] I'm not a programmer, I'm a librarian,
+[36:45] I'm an archivist. I use it,
+[36:47] I'm like, great, I'm gonna remember this.
+[36:49] And then I forget about it and I might use it
+[36:54] 6 months from now. And so I tried to
+[36:56] encourage everybody, like come up with,
+[37:00] like you have a degree in knowledge and
+[37:02] information, management and organization,
+[37:06] introspect, right? Spend some time on it.
+[37:09] Think about what is a way that I can do this
+[37:13] and ask questions to get to the point where
+[37:18] you can create a discoverable inventory of
+[37:22] the tools you've used and what that means.
+[37:26] And my answer was, I use literate programming
+[37:30] or I shove it in my bin directory in GitHub
+[37:34] and like, I don't know if I'll remember it,
+[37:35] but I can go there every now and then and be
+[37:37] like, oh yeah, that command.
+[37:44] So note taking is the most critical component
+[37:46] of any number of work.
+[37:51] [Speaker 3]: Sometimes I wonder if we can maybe
+[37:54] externalize some of all this mentoring
+[37:57] insight and kind of like this choose your own
+[37:59] adventure thing, where the person says,
+[38:01] OK, this is what I got at the moment.
+[38:03] And then through a series of diagnostic
+[38:05] questions, we can figure out what hurts,
+[38:08] right? Where is the thing that they would
+[38:08] like to learn more about?
+[38:09] And then, okay, if that hurts,
+[38:12] try this and keep that manageable.
+[38:15] And if there's only a way to also be able to
+[38:17] capture each person's state,
+[38:19] the things that they know about and have
+[38:20] absorbed into their habits.
+[38:22] So you can say, right,
+[38:25] you know, my recommendation for someone who's
+[38:28] brand new to org is not the same as somebody
+[38:30] who's like, okay, they've got their agendas
+[38:31] and everything set up already.
+[38:33] Just how do we represent that as like WISPs?
+[38:39] [Speaker 1]: I've given up on trying to map that.
+[38:43] I like the one-on-one conversations and
+[38:47] discovery. And I think that's the part where
+[38:51] you're looking at, you're asking about how do
+[38:55] we make the process and like I heard,
+[38:58] like how do we help equip those who want to
+[39:01] mentor as well, right?
+[39:05] Making that, reducing the barrier in a way.
+[39:06] [Speaker 2]: I don't
+[39:08] [Speaker 3]: know, I think what you said about enjoying
+[39:10] the conversation and the fact that it is
+[39:12] really unique for each person,
+[39:14] each situation that comes up.
+[39:18] I suspect what it just comes down to is more
+[39:21] like capturing the good stuff of each
+[39:23] mentoring session or whatever.
+[39:25] Maybe it's getting the mentees to write very
+[39:27] short blog posts about what they learned this
+[39:28] week or whatever else.
+[39:30] And then, oh, yeah, you know,
+[39:33] we ran into the same problem 3 months ago.
+[39:36] Let me go look it up. And then that becomes a
+[39:37] reusable segment.
+[39:41] [Speaker 1]: Yeah, when I worked at a coding bootcamp,
+[39:46] they tried to encourage the mentors to say,
+[39:49] like write a blog posts for the mentees.
+[39:57] And that was, some of them did,
+[40:01] but it was intimidating because like they
+[40:03] didn't wanna, I don't know.
+[40:06] Are we enculturated in an education system
+[40:09] where we can't get it wrong or we need to
+[40:11] look like we're more of an expert than we
+[40:15] are? I don't know. I have a lot of like,
+[40:17] I'm a middle aged white guy,
+[40:20] I've got a lot of background and privilege in
+[40:25] my career. So like, it's not as scary to put
+[40:28] something forward for myself as it might be
+[40:31] as like a woman in tech or a minority in
+[40:35] tech, because that's a different place.
+[40:38] And I want to really get done with that.
+[40:40] I don't like that at all.
+[40:43] And I would love our, like,
+[40:46] just write. And it doesn't have to be public,
+[40:48] right? You don't have to make it public,
+[40:51] but if you make it discoverable to yourself,
+[40:58] that's the big thing. And 1 of my coworkers,
+[41:04] She doesn't blog, but she definitely has a
+[41:07] large knowledge base of stuff that she
+[41:08] references because she's pulling out all
+[41:10] kinds of stuff and I'm like whatever you're
+[41:11] doing is working.
+[41:17] [Speaker 2]: I'm trying to have something.
+[41:23] There's a good opportunity with the Emacs
+[41:25] conference to accomplish this.
+[41:28] So like if you make like a,
+[41:31] because 1 of the things with it is,
+[41:36] Sasha, you do a really good job of using all.
+[41:38] You're the 1 who has the Emacs buffer with
+[41:39] the time on it, right?
+[41:41] Is that your screen that's being recorded for
+[41:45] that? Because you have a really good example
+[41:50] of a really consolidated emacs workflow that
+[41:53] works really good with the Emacs conference
+[41:56] so if you had like a page that described how
+[42:00] you did all that stuff in the emacs
+[42:04] conference like on that and then we then you
+[42:06] did even more stuff with that.
+[42:09] Like you do the org mode file that you can
+[42:12] just put straight into your agenda for your
+[42:14] time zone. I used that.
+[42:17] That was really nice, just because it allowed
+[42:19] me to reorganize and see how all the talks
+[42:21] would work together, and which ones I wanted
+[42:25] to do. You could add Org Mode to do tags with
+[42:31] that, to say, plan to watch,
+[42:36] I want to re-watch but I have to skip it
+[42:37] because there's another talk I'm watching,
+[42:40] you know, like a couple tags don't care about
+[42:43] so that people can easily tag all the talks
+[42:47] that they care about on top of that.
+[42:52] And then with, I'm going to try to email
+[42:54] these ideas on it too,
+[42:57] but then you can also,
+[43:00] you have the either pad questions,
+[43:03] you could put all those in org-mode documents
+[43:08] with crdt.el, post all those in the Emacs
+[43:11] conference and then people could use that to
+[43:13] edit all the documents at the same time so
+[43:15] then everybody's actually collaboratively
+[43:20] editing. And then people have all the
+[43:24] scaffolding for if you do the Emacs meetings,
+[43:27] buddy meetings, because they know exactly how
+[43:29] to set it all up with that.
+[43:34] And then you combine it with any number of
+[43:38] whatever chat video program so that people
+[43:39] can talk and watch each other.
+[43:45] [Speaker 3]: I have a presentation later on EmacsConf
+[43:48] infrastructure and I will capture the note
+[43:51] And maybe I can include a mini tutorial in
+[43:53] the schedule org so that people can be like,
+[43:55] hey, by the way, you could refile these
+[43:58] things into your own org files or tag them
+[44:01] and here's a list thingy that filters your
+[44:03] agenda by your tag or whatever,
+[44:04] it'll be fine. But it's,
+[44:06] you know, it's, it's kind of like,
+[44:09] it is, you're right. It is an opportunity to
+[44:12] expose people to more things that they could
+[44:14] do in kind of a scaffolded way.
+[44:16] That's interesting stuff,
+[44:18] but I, your point actually driving also going
+[44:21] back to previous parts of conversation about,
+[44:24] it's difficult for people to share.
+[44:26] When you realize, like I keep telling
+[44:28] everyone, hey, if you blog about Emacs,
+[44:30] you'll not only learn things for yourself and
+[44:31] make things more searchable,
+[44:33] other people will come by and tell you even
+[44:34] better ways of doing things,
+[44:36] which is something that always happens to me
+[44:37] too, and I'm posting this.
+[44:38] Has that ever happened?
+[44:39] I'm sure that happens to you.
+[44:45] [Speaker 1]: It's great. I love getting those things like,
+[44:49] yeah, Howard's presentation on the game
+[44:51] stuff. I'm like, I'm going to go explore that
+[44:54] now. Because it's my little house.
+[44:57] [Speaker 3]: You just have to make it less intimidating,
+[45:00] right? And kind of change people's perception
+[45:03] that, oh, blogging or sharing tutorials or
+[45:05] whatever, that's then when you're an expert,
+[45:06] when you're an experienced,
+[45:09] to rather working out loud,
+[45:11] thinking out loud, this is just that I'm
+[45:12] learning along the way.
+[45:15] And it might not be the most efficient way to
+[45:17] do things, but this is what I'm doing right
+[45:17] now.
+[45:23] [Speaker 1]: Yeah. And I had a handful of times where I
+[45:25] posted something and someone was like,
+[45:27] Oh yeah, this is, this would have you tried
+[45:30] this? Or I'm like, I didn't even know that
+[45:32] existed. That makes this easier.
+[45:37] [Speaker 3]: I've written this like little hack and I'm
+[45:38] very proud of it because it's clever.
+[45:39] And then someone's like,
+[45:41] Oh yeah, there's a package for that.
+[45:42] It's called this. Right?
+[45:43] [Speaker 1]: Thank you. Right? Yeah.
+[45:49] It's just it's Yeah, it the fantastic part
+[45:54] it. I played Legos as a kid and me and my
+[45:55] friends would play Legos at the house.
+[46:00] And Emacs has this like feeling of playing
+[46:04] Legos with a group of people across the
+[46:06] world. In fact, 1 of my current,
+[46:09] well, 1 of my best friends now,
+[46:14] we met a year ago. And it turns out we both
+[46:18] love Emacs. We talk every Thursday and we
+[46:19] hang out and we talk poetry.
+[46:23] We talk Tom Petty. We talk Emacs.
+[46:24] We talk software development.
+[46:26] He does Python. I do Ruby.
+[46:29] Just anything and everything.
+[46:36] And it's also we both are curious because we
+[46:38] don't use it the same way.
+[46:43] And we like how we accomplish a task.
+[46:47] I think that's the fascinating part to me is
+[46:50] we each get to explore our way to interact
+[46:54] with the computer uniquely by whatever
+[46:55] pathways are in our brain.
+[46:58] We see stuff, we pick it up,
+[47:00] and we're like, that doesn't quite work for
+[47:01] me, or, oh, that worked really well.
+[47:06] Fascinating, like, I don't know,
+[47:08] shared art installation.
+[47:13] [Speaker 3]: I think you're onto something that I also
+[47:15] resonate with. 1 of the things that
+[47:18] fascinates me about Emacs is all these
+[47:21] people's configuration jobs are crystallized
+[47:24] workflows. And it's really when you talk to
+[47:26] them and you see how they're using it,
+[47:29] and you understand a little bit of their
+[47:32] story and things that they need,
+[47:33] the ideas they've had,
+[47:35] that's really fascinating.
+[47:37] And I think that's 1 of the things that makes
+[47:39] it possible to be perpetually curious about
+[47:42] Emacs, because it's not just the,
+[47:43] you know, this is the,
+[47:45] these are all the Lego pieces there are,
+[47:47] but you have this community of people who are
+[47:50] using these Lego bricks in such fascinating
+[47:53] ways and always inventing new things for it.
+[47:56] [Speaker 1]: Yeah, new colors, new shapes,
+[47:59] they show up. It's great.
+[48:03] [Speaker 2]: It's like powered twice or something like
+[48:06] that because it's like you can use Emacs with
+[48:09] a thousand different customizations and then
+[48:12] you can interact with people who can each
+[48:16] also Use Emacs in a thousand different ways
+[48:17] [Speaker 1]: Mm-hmm, Right,
+[48:20] [Speaker 2]: Then you can both learn from each other and
+[48:21] that can go a thousand different ways.
+[48:24] So it's like, it's like powering your
+[48:25] [Speaker 3]: Yep.
+[48:27] [Speaker 2]: Something along those lines with each other
+[48:30] and like how different and how much you can
+[48:31] learn from it.
+[48:38] [Speaker 1]: Yeah, the kind of touching back to the mentee
+[48:41] that I have who went, he had originally
+[48:44] started in Vim and then did VS code.
+[48:47] And then we were talking and he was gonna go
+[48:50] into Emacs and I didn't have a,
+[48:52] I mean, sure, that'd be great.
+[48:53] But he's like, I don't have a lot of time.
+[48:56] And I'm like, well, go back to the place that
+[48:57] you have that experience.
+[49:01] And he did, And then he started writing Lua
+[49:02] plugins. He was like, this is so much fun.
+[49:05] I'm like, good, you're on the right path.
+[49:10] Like maybe there'll be space like over time,
+[49:13] how Lua plugins and Emacs,
+[49:16] you know, who knows? I know that Lua,
+[49:19] you can use Fennel to write Lisp.
+[49:24] In you write Lisp and it will transpile
+[49:29] Fennel to Lua. I forget how that plays out,
+[49:31] but we're not too far away from those 2
+[49:34] things being able to play.
+[49:39] But I guess the question is,
+[49:41] does it need to? I don't know.
+[49:44] [Speaker 3]: Yeah, I mean, even without direct code
+[49:47] translation, the cross-pollination of ideas
+[49:51] is certainly enough. I love the fact that
+[49:54] people are borrowing ideas from VS Code and
+[49:57] from Vim and people look at Emacs videos and
+[49:58] other things and say, hey,
+[49:59] that's a cool thing in Emacs,
+[50:01] but I don't want to ever use Emacs.
+[50:03] I'm going to do that whole thing in Vim.
+[50:04] And I think that's fantastic.
+[50:07] [Speaker 1]: Absolutely. Yeah. I mean,
+[50:10] monocultures die. They just do.
+[50:16] And computer software and computer industry
+[50:24] pushes towards monoculture because of it
+[50:26] wants the highest efficiency.
+[50:31] And I'm like, I'm not,
+[50:33] I mean, sometimes I'm here for that,
+[50:35] but most of the time I'm like,
+[50:37] I want the bumps and the warts.
+[50:40] I want the art, the human interaction,
+[50:42] the like, why are we trying to accomplish
+[50:43] this?
+[50:46] [Speaker 2]: It determines, It depends on how you
+[50:49] determine efficiency because Emacs is far
+[50:52] Even if Emacs isn't multi-threaded is far
+[50:56] more efficient because because of the mental
+[51:00] model shifts because you're able to play and
+[51:04] tweak with it and then have as much of a
+[51:07] mental model shift for each task change that
+[51:10] you want. Like, yeah, I want my file manager
+[51:16] to not be an editable text buffer.
+[51:18] Although sometimes when I want to rename
+[51:20] files, I want it to be that.
+[51:23] [Speaker 1]: Right. Yeah, and really,
+[51:26] like, to be clear, I like the idea of Emacs
+[51:29] as a projection of, like,
+[51:30] how I think about stuff.
+[51:33] So it's that whatever my neurons have made a
+[51:37] good pathway for, I can have Emacs flow with
+[51:41] me. That efficiency side is I want a factory,
+[51:43] I want to stamp out widgets,
+[51:44] I want them to be the same,
+[51:45] chop, chop, chop, chop,
+[51:51] chop, chop. That emacs runs in its spirit
+[51:57] along with vim contrary to that and I like
+[51:57] that
+[52:00] [Speaker 2]: emacs is a 1 of the things with the like the
+[52:03] mental model of Emacs is you should look at
+[52:06] Emacs like this is probably something that
+[52:08] people should think about when they are
+[52:10] introducing Emacs to other people is Emacs is
+[52:15] a treasure trove of conflicting ways of
+[52:18] solving the same problem so you get,
+[52:22] so you can individuate yourself on how you
+[52:23] actually want to solve that problem.
+[52:25] [Speaker 3]: Do you
+[52:26] [Speaker 2]: want Vim bindings or not?
+[52:30] You get to choose. Or do you want Meow
+[52:31] bindings? You can choose.
+[52:34] [Speaker 1]: Yep. Absolutely. Yeah.
+[52:38] I, I came, I'm, I consider my,
+[52:42] I, I lament because in 2005 I almost picked
+[52:46] up Emacs and it wasn't until 2020 that I
+[52:49] picked it up. And fortunately I picked it up
+[52:54] when I did because I was able to look at
+[52:58] things I had previously accomplished and find
+[53:05] analogs And things like Helm and Ivy were
+[53:08] both 2 different ways of doing it and consult
+[53:11] and then, or Selectrum and then consult,
+[53:15] like they all had these different ways And it
+[53:18] felt great because I could find the thing
+[53:24] that worked for me. And they're close,
+[53:27] but then they also like branch out and do
+[53:30] things differently. And it was so fascinating
+[53:34] to explore each of those and spend an hour or
+[53:39] 2 on a primary task in seeing where that
+[53:42] little thread went. It's great.
+[53:47] [Speaker 3]: So tell me a bit more about how you got into
+[53:51] Emacs. What pulled you
+[53:55] [Speaker 1]: in? Yeah, this is a great little moment.
+[53:59] I started in TextMate,
+[54:03] That's kind of where I would say the
+[54:06] beginning for coding for open source and
+[54:07] using open source software.
+[54:11] Sorry, using open source frameworks and
+[54:14] languages. So TextMate to Sublime,
+[54:18] basically TextMate couldn't search very well
+[54:20] at the time. It was getting bogged down.
+[54:21] So I moved to Sublime,
+[54:23] which solved it, felt well,
+[54:27] carried the same UI look with me.
+[54:30] And then when I was at a conference,
+[54:34] there was a talk about using an open source
+[54:36] editor. I was like, yeah,
+[54:38] I need to do that. I really need to.
+[54:43] And Adam was viable. I was like,
+[54:44] Oh, this is really close.
+[54:47] I'll use it. And I didn't think too much
+[54:49] about it. And then the writing was on the
+[54:51] wall, that Adam is going away.
+[54:55] And I was like, I need to find an open source
+[54:57] editor that speaks to me.
+[54:59] And I said, all right,
+[55:00] Vim, This is my fifth time.
+[55:06] I will try. And I gave an earnest 2 weeks.
+[55:09] And I'm just like, I cannot get this mental
+[55:11] model in my head. So I'm like,
+[55:12] all right, I set it down.
+[55:14] I can use Vim, I'm comfortable.
+[55:15] I think it's a great tool,
+[55:19] but my mental model doesn't map well there.
+[55:21] And I'm like, all right,
+[55:24] here we go, VS code. All right,
+[55:28] you're fine. But I feel like I might
+[55:31] accidentally charge my credit card in the
+[55:33] text editor on the default installation.
+[55:38] And that was alluded to by in 1 of the talks,
+[55:46] I forget who he German about mandating Emacs
+[55:48] in his computer science classes.
+[55:51] He mentioned like the Microsoft Office or
+[55:54] Microsoft Marketplace felt like it was there.
+[55:58] So that was 1, but the moment where I was
+[56:02] like, oh, hell no, VS Code.
+[56:08] Or I wanted to use a commit from the command
+[56:12] palette, and it brought up an HTML text input
+[56:15] area, and it was 30 characters.
+[56:23] And in that moment, I saw several things.
+[56:27] 1, I'm like, no, that's terrible because I
+[56:28] want to write something meaningful.
+[56:33] 2, this is the behavior that this tool is
+[56:38] modeling. That tells me that history and like
+[56:41] how it is built is not important.
+[56:47] And yes, I can fix it and get around it.
+[56:49] And I kind of did. And I was like,
+[56:51] the principles are just,
+[56:53] they're there. And then also understanding
+[56:56] like there's a bunch of telemetry underneath
+[56:58] it. So I used VS Codium,
+[57:00] there's still telemetry.
+[57:03] And I was like, all right,
+[57:07] 2005 Jeremy, let's go try Emacs,
+[57:08] let's see if we can do it.
+[57:13] And I hopped in, I grabbed Space Max.
+[57:16] I was Like, yeah, this works pretty well.
+[57:18] Like, I don't know how to use the keys very
+[57:20] well. I'm figuring it out.
+[57:26] And. And I was like, you know what?
+[57:27] Why don't I do the tutorial?
+[57:30] And it was the tutorial that hooked me.
+[57:36] Not because everything made 100% sense
+[57:42] because Emacs is old. It had a lot of
+[57:45] language that was hard to internalize,
+[57:50] but it presented it in a conversational I'm
+[57:52] gonna meet you where you're at and we're
+[57:53] gonna walk with it together.
+[57:56] And then when I was done with the tutorial,
+[57:58] I said, you know, Space Max,
+[57:59] I don't understand it.
+[58:00] And it's got some performance.
+[58:04] It looks like there's like extra stuff that I
+[58:08] may not need. So I went vanilla,
+[58:11] nothing Emacs and just started working.
+[58:14] I was like, well, how do you do this?
+[58:17] [Speaker 2]: Although 5 minutes of Space Max or any of
+[58:19] those Emacs distribution shows you
+[58:22] unequivocally how different it can be.
+[58:25] [Speaker 1]: It was, it was, it was so amazing,
+[58:31] and it was so good. But I knew my nature was,
+[58:34] I was frustrated in, like I wrote an Atom
+[58:37] package, and that was awful.
+[58:42] It was so terrible. But I knew what I wanted.
+[58:48] And then I wrote, I started writing a VS code
+[58:49] and I'm like, oh no, no,
+[58:50] no, we're not here for this.
+[58:55] And so, yeah, SpaceMax showed me like this
+[59:00] can look and feel like a space that I used to
+[59:03] be in. And then it has more functionality,
+[59:07] more stuff. It's gonna be great.
+[59:09] And then I just was like,
+[59:11] I'm gonna go find my own.
+[59:15] I'm really happy that I took the path because
+[59:19] I just worked, wrote, and I'm like,
+[59:21] I bet you this, I bet you the tool,
+[59:22] I know it can do this because it,
+[59:24] you know, text me, did this or Adam,
+[59:27] I'm gonna go, I went on to Melpa and I found
+[59:29] a couple different things.
+[59:31] I'm like, all right, let's try them.
+[59:32] I'm like, that's the 1,
+[59:34] great. Roll it in, keep working.
+[59:36] I know it can do this.
+[59:39] Find a package. And so I built up this sense
+[59:46] of the packages and my strategy was go to
+[59:49] Melpa, look at, that was the 1 that showed
+[59:52] up, look at the number of downloads.
+[59:54] So I'm like, what's the high stuff?
+[59:55] What really gets used?
+[59:57] There's something there.
+[1:00:00] And then also look at what was most recently
+[1:00:03] updated. So kind of pivot on those along with
+[1:00:06] a keyword search and I found the tools that
+[1:00:17] worked well. But it really came down to like
+[1:00:19] that VS Code I was almost in,
+[1:00:24] but I've been around long enough to know what
+[1:00:25] Microsoft will do.
+[1:00:32] [Speaker 2]: For me, I was always like customizing things.
+[1:00:34] I think I saw some interesting emacs videos.
+[1:00:42] I wanted to try Well, I wanted to try working
+[1:00:44] more with the keyboard and not need I think
+[1:00:46] [Speaker 1]: mm-hmm
+[1:00:51] [Speaker 2]: the mouse on a laptop And so I was looking
+[1:00:54] explicitly for ways to just work on the
+[1:00:56] keyboard only, which meant that I wasn't
+[1:00:59] looking for programs that followed Cua,
+[1:01:04] which really leaves you like 2 options,
+[1:01:10] Vim and Emacs. And when I looked at the 2,
+[1:01:13] I saw 1 of the big differentiating factors I
+[1:01:15] saw was Tramp, which was,
+[1:01:18] oh, you mean I get a SSH into a machine and
+[1:01:19] have my customizations too?
+[1:01:22] [Speaker 1]: Yep. Yeah.
+[1:01:29] [Speaker 2]: And then I started using Emacs more and more.
+[1:01:34] Eventually I combined that with a tiling
+[1:01:36] window manager, NixOS,
+[1:01:40] and started banishing as much of the GUI as I
+[1:01:44] possibly could, running MPV or VLC,
+[1:01:49] so I could edit so that my config files could
+[1:01:53] be keyboard oriented. My settings config
+[1:01:55] menus are now keyboard oriented.
+[1:02:00] And yeah, that was the incremental process of
+[1:02:04] just, yeah, making the computer nicer,
+[1:02:06] more efficient, and then you figure out all
+[1:02:08] the other advantages of the...
+[1:02:13] [Speaker 1]: Yeah. How did you get in to it,
+[1:02:18] [Speaker 2]: Oh, you're lost.
+[1:02:21] [Speaker 1]: Sasha? Your sound is gone.
+[1:02:27] [Speaker 3]: Sorry, my face mute button.
+[1:02:29] Okay, I'll tell you that story,
+[1:02:30] I get thought out of my head,
+[1:02:32] so I forget it. But what you described,
+[1:02:34] Jerry, about kind of starting with the
+[1:02:37] distribution and then pulling back and
+[1:02:39] starting with vanilla and building up,
+[1:02:41] kind of close the stories that I've heard
+[1:02:42] from a lot of people in the community where
+[1:02:46] the distribution gives them kind of an end
+[1:02:48] goal, at least work requirements,
+[1:02:50] So get the stuff done and they're not
+[1:02:52] slugging through the weeds around the start.
+[1:02:55] I have a hard time modifying it because
+[1:02:57] modifying the distribution itself is very
+[1:02:59] different from the tools they see.
+[1:03:01] They feel like they want to understand the
+[1:03:02] different possible part.
+[1:03:04] And so then they pull back and say,
+[1:03:06] okay, I've got this thing that can use
+[1:03:08] everything to just get some quick work done,
+[1:03:10] but I have this thing that I can call,
+[1:03:13] that's mine. And I understand because I'm
+[1:03:15] building it up from the ground up.
+[1:03:19] Okay, so that's like, oh,
+[1:03:21] interesting, there's a lot of people who are
+[1:03:23] like that, and it really helps them to both
+[1:03:27] have that insight, which is see through
+[1:03:29] distributions and also videos of other
+[1:03:32] people's workflows and press kind of
+[1:03:34] conference presentations often about
+[1:03:35] completely different topics,
+[1:03:37] right? So someone whizzing through Ruby on
+[1:03:39] Rails or whatever else and doing all of this.
+[1:03:43] But also having 1 help them break out,
+[1:03:46] okay, well, there's a lot of work from where
+[1:03:47] I am to where that is.
+[1:03:49] How do I do it without being overwhelmed?
+[1:03:51] Because if they try to learn everything,
+[1:03:55] they'll go crazy. And then they'll fall.
+[1:03:57] And the brain is super important.
+[1:04:01] And how I got into this whole eMac thing was
+[1:04:03] I was reading all the computer science books
+[1:04:06] in the university library and 1 of the Unix
+[1:04:09] power tools had a chapter on Emacs and had
+[1:04:11] them you know well there's another type of
+[1:04:14] whatever. Okay that's interesting so I went
+[1:04:17] and tried it out But the reason I really got
+[1:04:19] into it was because I was using John Wigley's
+[1:04:23] Planner Mode. This was before Org Mode came
+[1:04:25] about. So Planner Mode was a link.
+[1:04:27] I said, hey, this is great.
+[1:04:29] I'm looking for ways to help out.
+[1:04:31] If you need help verifying any bugs,
+[1:04:34] you know, send it to me and I'll do the
+[1:04:37] figuring out. He's an author and an inventor.
+[1:04:37] [Speaker 2]: And then
+[1:04:39] [Speaker 3]: he made me the miniature for it.
+[1:04:42] So I'm like, okay. And then that's how I got
+[1:04:44] to know this wonderful community of people
+[1:04:46] who customize emacs so much.
+[1:04:51] And it just goes there because really,
+[1:04:54] when you see all these different ways that
+[1:04:55] people use in all these different stories
+[1:05:00] that you get send off because they're using
+[1:05:03] it to bake sourdough bread and do knitting
+[1:05:06] and all the crazy things that people come up
+[1:05:08] with. I've been using it as an audio editor.
+[1:05:11] It's just weird. It's just fun.
+[1:05:13] [Speaker 1]: Yeah, that's great.
+[1:05:19] [Speaker 2]: Yeah. Every, Sasha, like 2 things that I was
+[1:05:22] meaning to say is every time I see the on the
+[1:05:26] EMAX conference the time that the scratch
+[1:05:29] buffer with the big clock that is ticking
+[1:05:34] down as and the multi multiple sized fonts As
+[1:05:37] I always think wow, that's really cool.
+[1:05:38] I didn't know Emacs could do that.
+[1:05:40] Wait, no, I saw that last year.
+[1:05:43] How do you do, now, how do I do that?
+[1:05:45] Cause that's not, and that's not something I
+[1:05:46] normally even think about Emacs doing.
+[1:05:48] [Speaker 1]: Right.
+[1:05:51] [Speaker 2]: I'll think about putting
+[1:05:55] [Speaker 3]: There's an EmacsConf-stream.el
+[1:05:59] in the EmacsConf-el repository.
+[1:06:03] Grab the link and open but you can grab the
+[1:06:07] code from there. It's basically the text
+[1:06:08] property.
+[1:06:15] [Speaker 2]: But it's a thought that has repeated multiple
+[1:06:17] years. Like, I didn't know we could do that
+[1:06:18] way. I thought about that.
+[1:06:21] I had this exact thought last year when I saw
+[1:06:21] it.
+[1:06:28] [Speaker 1]: It's, we're like, I'm at the point where it's
+[1:06:31] like I have memories of remembering doing
+[1:06:34] something. I don't have memories of doing it.
+[1:06:36] Like all of the things.
+[1:06:40] Like so it's again, we,
+[1:06:45] Emacs helps expose like the,
+[1:06:48] like it's, anything's possible.
+[1:06:53] And we see how it becomes possible through
+[1:06:55] other people. And then it gets our brains
+[1:06:57] thinking about other ways of doing stuff.
+[1:06:59] And I think that's the exciting part.
+[1:07:02] Dog who wants to go play Frisbee.
+[1:07:07] [Speaker 3]: And that's actually 1 of the reasons why I
+[1:07:11] want to encourage people to not only talk
+[1:07:12] about Emacs and write Emacs blog posts,
+[1:07:15] but also actually demonstrate Emacs in the
+[1:07:16] sense of doing something else.
+[1:07:20] So for example, we can match people at Emacs
+[1:07:23] if you're presenting about Ruby on Rails and
+[1:07:27] you're doing all of your and education and
+[1:07:30] things while you're presenting Rails,
+[1:07:32] you reach all these people who are interested
+[1:07:34] in Rails, developer Rails,
+[1:07:36] but might not have even considered Emacs.
+[1:07:41] And here, you know, you probably would.
+[1:07:44] I would probably have a hard time writing an
+[1:07:47] entire talk about adding text properties,
+[1:07:49] but the fact that there's a thing here that
+[1:07:50] shows, hey, this is possible,
+[1:07:53] Emacs can get people to think,
+[1:07:54] okay, so how do I get from here to there?
+[1:07:57] Just showing the possible.
+[1:08:02] Yeah. Which source code is in the,
+[1:08:02] whatchamacallit.
+[1:08:04] [Speaker 1]: Right, yeah. Yeah, I just saw that.
+[1:08:08] [Speaker 2]: There's a weird interesting thing how Emacs
+[1:08:12] dovetails with people who are interested in
+[1:08:15] making their own local first Zettelkasten,
+[1:08:17] because look at how many Zettelkasten
+[1:08:21] packages you have. Especially with how much,
+[1:08:23] like it feels like, it seems like Emacs has
+[1:08:27] more than Vim, but Vim is bigger or VS,
+[1:08:30] feels like it has more than Vim or VS Code,
+[1:08:31] and VS Code's bigger. I'm not sure,
+[1:08:36] but it feels like it. Same thing with that
+[1:08:39] HyperCore. That HyperCore felt more like a
+[1:08:42] local first peer-to-peer system.
+[1:08:48] So there's a weird dovetail where they want
+[1:08:52] the knowledge bases that are local first,
+[1:08:58] comprehensive, because 1 of the properties of
+[1:09:03] the Zettelkasten or Org Mode agendas is that
+[1:09:07] it's all your notes in 1 place.
+[1:09:14] It's not, you know, your notes in either pad
+[1:09:19] and your notes in Google Calendar,
+[1:09:23] your notes in 20 different places,
+[1:09:24] your notes in Evernote.
+[1:09:28] It's your notes in 1 program in 1 place
+[1:09:30] because you have to deal with them And
+[1:09:32] they're going to be in files on your hard
+[1:09:34] drive, and you're going to have packages
+[1:09:37] there. That's the other weird thing too,
+[1:09:40] is how many, like, you install an Emacs
+[1:09:41] package, 1 of the guarantees,
+[1:09:43] some of the guarantees you seem to get with
+[1:09:46] it is if it does use an external program,
+[1:09:48] it's going to have a lot of configuration in
+[1:09:51] Emacs. It's going to be installed.
+[1:09:53] It's going to be local first.
+[1:09:56] Cause like you have flow bits,
+[1:09:59] but how many programs like are,
+[1:10:05] are cloud first. And it feels like most of
+[1:10:06] those are like org Trello,
+[1:10:10] where it's like, I want to use org mode,
+[1:10:12] but other people use Trello.
+[1:10:15] So I'm going to be grudgingly using this org
+[1:10:17] Trello to be a bridge between the 2,
+[1:10:19] not because I wanted to use org,
+[1:10:21] not because I wanted to use Trello in the
+[1:10:23] first place or I started off with Trello and
+[1:10:24] now I wanna use org mode.
+[1:10:27] [Speaker 1]: Right, no, you're that local first.
+[1:10:37] The Thought I have is with the 2022 interest
+[1:10:43] rates going up, the era of free money,
+[1:10:46] or even like getting money for more,
+[1:10:49] more money than it actually costs Like it was
+[1:10:55] minting money. We are going to be seeing how
+[1:10:59] these organizations that had financial
+[1:11:01] runways, all of these cloud services,
+[1:11:06] what's not gonna last because there's no
+[1:11:12] funding. And like the durability of our local
+[1:11:16] first plain text, free open source stuff.
+[1:11:21] Like I won't have to do a content migration
+[1:11:24] unless I get a B of my bonnet and want to
+[1:11:27] like change from org mode to markdown for
+[1:11:30] some reason. Like I have it and Then I can
+[1:11:32] send it out. So there's also like that posse
+[1:11:36] principle publish on-site syndicate
+[1:11:41] everywhere Is what emacs and vim like they
+[1:11:42] allow for us to do?
+[1:11:46] [Speaker 2]: Well, that's part of the individuation is you
+[1:11:48] have multiple options of doing something so
+[1:11:51] you can choose something so you can take
+[1:11:54] ownership of your data in the way you want.
+[1:12:00] It all dovetails into each other and I think
+[1:12:02] that's something worth thinking about,
+[1:12:05] especially in relation with who should learn
+[1:12:08] and how should you introduce Emacs to people,
+[1:12:14] because like, with the idea of people should
+[1:12:16] try an Emacs distribution and then start
+[1:12:17] their own from scratch,
+[1:12:18] just so that they, like,
+[1:12:20] if you use it for 10 minutes,
+[1:12:24] you'll gain so much because you use your 3
+[1:12:25] and then all of a sudden you realize,
+[1:12:29] you also know how malleable Emacs can be.
+[1:12:30] And then you start saying,
+[1:12:32] now, how do I do that?
+[1:12:33] So I get to make those choices?
+[1:12:34] [Speaker 1]: Yeah.
+[1:12:39] [Speaker 2]: Or you might say, this person did it well
+[1:12:40] enough, I don't have to.
+[1:12:43] [Speaker 3]: That reminded me of something that I also
+[1:12:45] wanted to mention, shocking word,
+[1:12:49] as in malleability. Another tip I came
+[1:12:50] across, don't know from whom,
+[1:12:51] might have been from you,
+[1:12:53] I don't know, is to define aliases,
+[1:12:56] because we use different words from what the
+[1:12:58] functions are. It's 1 of those little meta
+[1:13:00] things that, you know,
+[1:13:02] If you keep calling it something else,
+[1:13:05] just define it so that you can call it like
+[1:13:06] commencing your words.
+[1:13:12] [Speaker 1]: it's interesting. Anyway,
+[1:13:14] [Speaker 3]: Yeah. Yeah, gotta go disappear and get ready
+[1:13:17] for my dog. Okay, I'll listen to what you
+[1:13:18] say. All right, I
+[1:13:20] [Speaker 1]: I need to take my dogs out and play Frisbee.
+[1:13:21] They have been so patient.
+[1:13:26] So it was great talking with all of you and
+[1:13:29] Sasha, thanks for the organizing energy
+[1:13:31] you've put into this. Plasma Strike,
+[1:13:32] thank you for your presentation.
+[1:13:34] I love this conference.
+[1:13:36] So thank you very much.
+[1:13:41] And now have a good rest of your Sunday.
+[1:13:43] Bye.
