@@ -153,3 +153,18 @@ footer a { color: var(--muted); }
 .source-comparison dt { color: var(--muted); font-size: .9rem; font-weight: 600; }
 .source-comparison dd { margin: .35rem 0 0; }
 .source-check a { font-weight: 600; }
+
+.citation-form input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  padding: .5rem .65rem;
+}
+
+.citation-form button { margin-top: .8rem; }
+.citation-form [aria-invalid="true"] { border-color: currentColor; }
+.citation-form [role="status"] { font-weight: 600; }
+.citation-hint { color: var(--muted); font-size: .92rem; margin: .4rem 0 1rem; }
