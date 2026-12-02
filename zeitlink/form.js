@@ -8,6 +8,16 @@ const result = form.querySelector('#citation-result');
 const link = result.querySelector('#open-video');
 const markdown = result.querySelector('#citation-markdown');
 const status = form.querySelector('#citation-status');
+const example = form.querySelector('#citation-example');
+const fields = [video, time, note];
+
+function hasEnteredValues() {
+  return fields.some(field => field.value !== '');
+}
+
+function updateExample() {
+  if (example) example.hidden = hasEnteredValues();
+}
 
 const messages = document.documentElement.lang === 'de' ? {
   video: 'Gib einen Link zu einem YouTube-Video ein.',
@@ -23,12 +33,15 @@ const messages = document.documentElement.lang === 'de' ? {
   selected: 'Text selected and ready to copy.',
 };
 
-form.addEventListener('input', () => {
+function clearResult() {
   result.hidden = true;
   status.textContent = '';
   video.removeAttribute('aria-invalid');
   time.removeAttribute('aria-invalid');
-});
+  updateExample();
+}
+
+form.addEventListener('input', clearResult);
 
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -60,4 +73,14 @@ form.querySelector('#copy-citation').addEventListener('click', async () => {
   }
 });
 
+example?.addEventListener('click', () => {
+  if (hasEnteredValues()) return;
+  video.value = 'https://youtu.be/f2O6mQkFiiw';
+  time.value = '3:26';
+  note.value = example.dataset.note;
+  clearResult();
+  form.requestSubmit();
+});
+
+updateExample();
 form.hidden = false;
