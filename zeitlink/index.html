@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube-Zeitlink als Markdown erstellen · Alewei</title>
+  <meta name="description" content="Erstelle einen YouTube-Link ab einer Zeitmarke und kopiere ihn als Markdown-Quellenangabe für Obsidian, Shownotes oder deine Recherche.">
+  <link rel="canonical" href="https://isaacdoane.github.io/alewei-privacy/zeitlink/">
+  <link rel="alternate" hreflang="de" href="https://isaacdoane.github.io/alewei-privacy/zeitlink/">
+  <link rel="alternate" hreflang="en" href="https://isaacdoane.github.io/alewei-privacy/en/timestamp-link/">
+  <link rel="stylesheet" href="/alewei-privacy/style.css">
+  <link rel="icon" sizes="128x128" type="image/png" href="/alewei-privacy/alewei-icon-128.png">
+  <script type="module" src="/alewei-privacy/zeitlink/form.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/alewei-privacy/">Alewei</a>
+      <nav aria-label="Hauptnavigation">
+        <a href="/alewei-privacy/">Start</a>
+        <a href="/alewei-privacy/support/">Support</a>
+        <a href="/alewei-privacy/en/timestamp-link/" hreflang="en" lang="en">English</a>
+      </nav>
+    </header>
+    <main>
+      <h1>YouTube-Zeitlink als Markdown erstellen</h1>
+      <p class="lede">Erstelle aus einem YouTube-Videolink und einer Zeitmarke eine anklickbare Quellenangabe für deine Notizen oder Shownotes.</p>
+      <noscript><p>Aktiviere JavaScript in deinem Browser, um den Zeitlink zu erstellen.</p></noscript>
+      <form class="clipboard-help citation-form" id="citation-form" novalidate hidden>
+        <label for="video-url">YouTube-Videolink</label>
+        <input id="video-url" type="url" autocomplete="off" placeholder="https://youtu.be/…" aria-describedby="citation-status" required>
+        <label for="timestamp">Zeitmarke</label>
+        <input id="timestamp" type="text" autocomplete="off" maxlength="32" placeholder="3:26" aria-describedby="timestamp-help citation-status">
+        <p id="timestamp-help" class="citation-hint">Zum Beispiel 3:26. Ein Zeitwert im Link wird übernommen, wenn dieses Feld leer ist.</p>
+        <label for="source-note">Titel oder Notiz (optional)</label>
+        <input id="source-note" type="text" autocomplete="off" maxlength="240">
+        <button type="submit">Zeitlink erstellen</button>
+        <p id="citation-status" role="status"></p>
+        <div id="citation-result" hidden>
+          <a id="open-video" data-label="In YouTube öffnen bei" target="_blank" rel="noopener noreferrer"></a>
+          <label for="citation-markdown">Markdown-Zeile</label>
+          <textarea id="citation-markdown" readonly rows="3"></textarea>
+          <button type="button" id="copy-citation">Markdown kopieren</button>
+        </div>
+      </form>
+      <p class="citation-hint">Link, Zeitmarke und Notiz werden im Browser verarbeitet.</p>
+      <p><a href="/alewei-privacy/#erstes-video">Ein Video mit Alewei in Chrome am Computer zusammenfassen</a> · <a href="https://chromewebstore.google.com/detail/nlhgibipneaniabibnnodmfmklbljdec?utm_source=alewei-website&amp;utm_medium=referral&amp;utm_campaign=timestamp-link-de">Alewei im Chrome Web Store</a>.</p>
+    </main>
+    <footer>
+      <a href="/alewei-privacy/privacy/">Datenschutz</a> ·
+      <a href="/alewei-privacy/terms/">Nutzungsbedingungen</a> ·
+      <a href="/alewei-privacy/impressum/">Impressum</a>
+    </footer>
+  </div>
+</body>
+</html>
