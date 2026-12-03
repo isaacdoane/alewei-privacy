@@ -6,6 +6,7 @@ import {
 } from '../support/clipboard-parser.js';
 
 const MAX_VIDEO_SECONDS = 100 * 60;
+const HOSTED_TRANSCRIPT_EDGE_SECONDS = 120;
 const MAX_HIGHLIGHTS = 5;
 const MAX_QUOTE_CHARS = 540;
 const MAX_CUE_SPAN_SECONDS = 18;
@@ -165,7 +166,13 @@ export function prepareChromeTranscript(input, videoId) {
   ].join('\n');
   if (text.length > MAX_PASTED_TRANSCRIPT_CHARS) throw transcriptError('input_too_long');
 
-  return { text, lastSeconds: cues.at(-1).seconds };
+  const lastSeconds = cues.at(-1).seconds;
+  // The actual duration is unknown here. A full transcript must reach within
+  // two minutes of the end. Only reject when no possible duration has a middle cue.
+  const longestPossibleDuration = Math.min(MAX_VIDEO_SECONDS, lastSeconds + HOSTED_TRANSCRIPT_EDGE_SECONDS);
+  const hasHostedCoverage = cues[0].seconds <= HOSTED_TRANSCRIPT_EDGE_SECONDS &&
+    cues.some(({ seconds }) => seconds * 3 > lastSeconds && seconds * 3 < longestPossibleDuration * 2);
+  return { text, lastSeconds, hasHostedCoverage };
 }
 
 function candidateQuotes(cues) {
