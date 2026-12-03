@@ -30,13 +30,13 @@
       <p class="lede">Paste a timestamped transcript. Alewei builds a summary from up to five excerpts and links to their timestamps.</p>
       <details class="transcript-instructions">
         <summary>How to find the transcript</summary>
-        <p>Open the YouTube description and select “Show transcript”. Copy the text with its timestamps and paste it here. The page processes up to 100 minutes. <a href="https://support.google.com/youtube/answer/15930243?hl=en">YouTube help on transcripts</a>.</p>
+        <p>Open the YouTube description and select “Show transcript”. Copy the text with its timestamps. If you already have a WebVTT (.vtt) file for that video, paste its contents directly. The page processes up to 100 minutes. <a href="https://support.google.com/youtube/answer/15930243?hl=en">YouTube help on transcripts</a>.</p>
       </details>
       <noscript><p>Enable JavaScript in your browser to create a summary.</p></noscript>
       <form class="clipboard-help citation-form transcript-form" id="transcript-form" autocomplete="off" novalidate hidden>
         <label for="transcript-video">YouTube video link</label>
         <input id="transcript-video" type="url" autocomplete="off" placeholder="https://youtu.be/…" aria-describedby="transcript-status" required>
-        <label for="transcript-text">Timestamped YouTube transcript</label>
+        <label for="transcript-text">Timestamped transcript or WebVTT</label>
         <textarea id="transcript-text" rows="9" maxlength="300000" placeholder="0:12 A sentence from the video" aria-describedby="transcript-private transcript-status" spellcheck="false" required></textarea>
         <p id="transcript-private" class="citation-hint">Your transcript is processed only in this browser.</p>
         <button class="transcript-submit" type="submit">Create summary</button>
