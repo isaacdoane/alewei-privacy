@@ -82,7 +82,7 @@ function parseWebVtt(input) {
     previousStart = start;
 
     const text = lines.slice(timingLine + 1, cursor).join(' ')
-      .replace(/<rt(?=[. \t>])[^<>]*>.*?<\/rt>/gu, '')
+      .replace(/<rt(?=[. \t>])[^<>]*>(?:(?!<\/?rt\b).)*<\/rt>/gu, '')
       .replace(WEBVTT_MARKUP, '')
       .replace(/&(amp|lt|gt|nbsp|lrm|rlm);/gu, (_, entity) => WEBVTT_ENTITIES[entity])
       .replace(/\s+/gu, ' ').trim();
