@@ -1,3 +1,4 @@
+import { clockLabel, videoIdPattern } from '../zeitlink/citation.js';
 import {
   MAX_PASTED_TRANSCRIPT_CHARS,
   readClipboardCue,
@@ -144,6 +145,27 @@ function parseTranscript(input) {
   }
   if (!spoken.length) throw transcriptError('no_spoken_text');
   return spoken;
+}
+
+/**
+ * Formats the spoken cues for pasting into the Chrome side panel.
+ * The video ID lets the extension check that the transcript belongs to its tab.
+ */
+export function prepareChromeTranscript(input, videoId) {
+  if (typeof videoId !== 'string' || !videoIdPattern.test(videoId)) {
+    throw transcriptError('invalid_video_id');
+  }
+  const cues = parseTranscript(input);
+  const existingVideoId = /^\uFEFF?Video ID:[ \t]*([A-Za-z0-9_-]{11})[ \t]*$/imu.exec(input)?.[1];
+  if (existingVideoId && existingVideoId !== videoId) throw transcriptError('mismatch');
+
+  const text = [
+    `Video ID: ${videoId}`,
+    ...cues.map(({ seconds, text: cue }) => `[${clockLabel(seconds)}] ${cue}`),
+  ].join('\n');
+  if (text.length > MAX_PASTED_TRANSCRIPT_CHARS) throw transcriptError('input_too_long');
+
+  return { text, lastSeconds: cues.at(-1).seconds };
 }
 
 function candidateQuotes(cues) {
