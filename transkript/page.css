@@ -1,0 +1,44 @@
+.transcript-page { max-width: 760px; }
+.transcript-instructions { margin: 0 0 1.25rem; }
+.transcript-instructions summary { cursor: pointer; font-weight: 600; }
+.transcript-instructions p { margin: .55rem 0 0; }
+
+.transcript-form {
+  padding: clamp(1rem, 3.3vw, 1.5rem);
+}
+.transcript-form label { font-weight: 600; }
+.transcript-form label:first-child { margin-top: 0; }
+.transcript-form textarea {
+  min-height: 10rem;
+  padding: .65rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.transcript-form button.transcript-submit {
+  margin-top: 0;
+  padding: .55rem .85rem;
+  color: var(--bg);
+  background: var(--fg);
+  border: 1px solid var(--fg);
+  border-radius: 6px;
+  font-weight: 600;
+}
+.transcript-form button.transcript-submit:hover { opacity: .84; }
+.transcript-form :focus-visible,
+.transcript-results a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.transcript-results { display: grid; gap: .75rem; padding: 0; list-style: none; }
+.transcript-results li {
+  margin: 0;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.transcript-results p { margin: .3rem 0 0; white-space: pre-line; }
+.transcript-results a { font-weight: 600; font-variant-numeric: tabular-nums; }
