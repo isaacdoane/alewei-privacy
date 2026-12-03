@@ -42,3 +42,31 @@
 }
 .transcript-results p { margin: .3rem 0 0; white-space: pre-line; }
 .transcript-results a { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.transcript-export { margin-bottom: 1rem; }
+.transcript-export button {
+  min-height: 44px;
+  padding: .5rem .85rem;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+.transcript-export button:disabled { opacity: .6; cursor: default; }
+.transcript-export summary { margin: .55rem 0 0; cursor: pointer; }
+.transcript-export textarea {
+  width: 100%;
+  margin-top: .55rem;
+  padding: .65rem;
+  resize: vertical;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+}
+.transcript-export [role="status"]:empty { margin: 0; }
+.transcript-export :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

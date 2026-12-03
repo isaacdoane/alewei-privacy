@@ -44,6 +44,14 @@
       </form>
       <section id="transcript-result" aria-labelledby="transcript-heading" hidden>
         <h2 id="transcript-heading" tabindex="-1">Ausschnitte aus dem Transkript</h2>
+        <div class="transcript-export">
+          <button type="button" id="transcript-copy">Markdown kopieren</button>
+          <details id="transcript-export-preview">
+            <summary>Markdown anzeigen</summary>
+            <textarea id="transcript-markdown" readonly rows="6" aria-label="Markdown"></textarea>
+          </details>
+          <p id="transcript-copy-status" role="status"></p>
+        </div>
         <ul class="transcript-results"></ul>
         <p class="citation-hint">Prüfe am Originalton, ob die Untertitel stimmen und ob der Ausschnitt zum Kontext passt.</p>
         <p><a href="mailto:isaacdoane7@gmail.com?subject=Alewei%20%C2%B7%20Erste%20Kurzfassung%20im%20Browser&amp;body=Hast%20du%20ein%20eigenes%20Transkript%20verwendet%20und%20eine%20Originalstelle%20gepr%C3%BCft%3F%0A%0AWelche%20Stelle%20war%20f%C3%BCr%20dich%20hilfreich%20oder%20wo%20bist%20du%20h%C3%A4ngen%20geblieben%3F">Kurze Rückmeldung zu deiner ersten Kurzfassung</a></p>
