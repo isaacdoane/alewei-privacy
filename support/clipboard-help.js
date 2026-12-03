@@ -7,6 +7,7 @@ const messages = document.documentElement.lang === 'de' ? {
   ready: 'Der Text ist bereit. Kopiere ihn und füge ihn im Tab mit demselben Video in Alewei ein.',
   copied: 'Kopiert. Wechsle zum Video und füge den Text in Alewei ein.',
   select: 'Der Text ist markiert. Kopiere ihn mit Strg+C oder ⌘C.',
+  exampleUnavailable: 'Der Text konnte nicht geladen werden. Öffne die Textdatei zum manuellen Kopieren.',
 } : {
   size: 'The transcript must be 300,000 characters or fewer.',
   regular: 'This text already has readable timestamps. Paste it directly into the Alewei side panel.',
@@ -14,9 +15,10 @@ const messages = document.documentElement.lang === 'de' ? {
   ready: 'The text is ready. Copy it and paste it into Alewei in the tab with the same video.',
   copied: 'Copied. Switch to the video and paste the text into Alewei.',
   select: 'The text is selected. Press Ctrl+C or ⌘C to copy it.',
+  exampleUnavailable: 'The transcript could not be loaded. Open the text file to copy it manually.',
 };
 
-const help = document.querySelector('.clipboard-help');
+const help = document.querySelector('details.clipboard-help');
 const input = help.querySelector('#clipboard-input');
 const output = help.querySelector('#clipboard-output');
 const result = help.querySelector('[data-result]');
@@ -81,4 +83,45 @@ for (const link of document.querySelectorAll(`a[href="#${help.id}"]`)) {
 if (window.location.hash === `#${help.id}`) {
   help.open = true;
   help.scrollIntoView();
+}
+
+for (const example of document.querySelectorAll('[data-example-transcript]')) {
+  const button = example.querySelector('button');
+  const link = example.querySelector('a');
+  const fallback = example.querySelector('textarea');
+  const message = example.querySelector('[role="status"]');
+  const file = new URL(link.href);
+  if (file.origin !== location.origin) continue;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    if (button.disabled) return;
+    button.disabled = true;
+    message.textContent = '';
+    fallback.hidden = true;
+    fallback.value = '';
+    try {
+      const response = await fetch(file, { credentials: 'omit', redirect: 'error' });
+      if (!response.ok) throw new Error('Transcript request failed');
+      const text = await response.text();
+      const header = 'Video ID: ' + example.dataset.exampleTranscript + '\n';
+      if (!text.startsWith(header) || text.length > MAX_PASTED_TRANSCRIPT_CHARS) {
+        throw new Error('Unexpected transcript');
+      }
+
+      try {
+        await navigator.clipboard.writeText(text);
+        message.textContent = messages.copied;
+      } catch {
+        fallback.value = text;
+        fallback.hidden = false;
+        fallback.focus();
+        fallback.select();
+        message.textContent = messages.select;
+      }
+    } catch {
+      message.textContent = messages.exampleUnavailable;
+    } finally {
+      button.disabled = false;
+    }
+  });
 }
