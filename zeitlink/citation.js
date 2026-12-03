@@ -1,4 +1,4 @@
-const videoIdPattern = /^[A-Za-z0-9_-]{11}$/u;
+export const videoIdPattern = /^[A-Za-z0-9_-]{11}$/u;
 const watchHosts = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com']);
 
 function readVideo(input) {
@@ -53,7 +53,7 @@ function readTimestamp(input) {
   return Number.isSafeInteger(total) ? total : null;
 }
 
-function clockLabel(total) {
+export function clockLabel(total) {
   const hours = Math.floor(total / 3600);
   const minutes = Math.floor(total / 60) % 60;
   const seconds = String(total % 60).padStart(2, '0');
