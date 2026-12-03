@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>YouTube-Transkript zusammenfassen · Alewei</title>
+  <meta name="description" content="Wähle Originalaussagen aus einem YouTube-Transkript und springe direkt zu ihren Zeitmarken. Die Verarbeitung bleibt im Browser.">
+  <link rel="canonical" href="https://isaacdoane.github.io/alewei-privacy/transkript/">
+  <link rel="alternate" hreflang="de" href="https://isaacdoane.github.io/alewei-privacy/transkript/">
+  <link rel="alternate" hreflang="en" href="https://isaacdoane.github.io/alewei-privacy/en/transcript/">
+  <link rel="stylesheet" href="/alewei-privacy/style.css">
+  <link rel="stylesheet" href="/alewei-privacy/transkript/page.css">
+  <link rel="icon" sizes="128x128" type="image/png" href="/alewei-privacy/alewei-icon-128.png">
+  <script type="module" src="/alewei-privacy/transkript/form.js"></script>
+</head>
+<body>
+  <div class="wrap transcript-page">
+    <header>
+      <a class="brand" href="/alewei-privacy/">Alewei</a>
+      <nav aria-label="Hauptnavigation">
+        <a href="/alewei-privacy/">Startseite</a>
+        <a href="/alewei-privacy/support/">Support</a>
+        <a href="/alewei-privacy/en/transcript/" hreflang="en" lang="en">English</a>
+      </nav>
+    </header>
+    <main>
+      <h1>YouTube-Transkript zusammenfassen</h1>
+      <p class="lede">Füge ein Transkript mit Zeitmarken ein. Alewei erstellt eine Kurzfassung aus bis zu fünf Ausschnitten und verlinkt die zugehörigen Zeitmarken.</p>
+      <details class="transcript-instructions">
+        <summary>So findest du das Transkript</summary>
+        <p>Öffne in der YouTube-Beschreibung „Transkript anzeigen“. Kopiere den Text mit sichtbaren Zeitmarken und füge ihn hier ein. Die Seite verarbeitet bis zu 100 Minuten. <a href="https://support.google.com/youtube/answer/15930243?hl=de">YouTube-Hilfe zum Transkript</a>.</p>
+      </details>
+      <noscript><p>Aktiviere JavaScript in deinem Browser, um die Kurzfassung zu erstellen.</p></noscript>
+      <form class="clipboard-help citation-form transcript-form" id="transcript-form" autocomplete="off" novalidate hidden>
+        <label for="transcript-video">YouTube-Videolink</label>
+        <input id="transcript-video" type="url" autocomplete="off" placeholder="https://youtu.be/…" aria-describedby="transcript-status" required>
+        <label for="transcript-text">YouTube-Transkript mit Zeitmarken</label>
+        <textarea id="transcript-text" rows="9" maxlength="300000" placeholder="0:12 Ein Satz aus dem Video" aria-describedby="transcript-private transcript-status" spellcheck="false" required></textarea>
+        <p id="transcript-private" class="citation-hint">Dein Transkript wird nur in diesem Browser verarbeitet.</p>
+        <button class="transcript-submit" type="submit">Kurzfassung erstellen</button>
+        <p id="transcript-status" role="status"></p>
+      </form>
+      <section id="transcript-result" aria-labelledby="transcript-heading" hidden>
+        <h2 id="transcript-heading" tabindex="-1">Ausschnitte aus dem Transkript</h2>
+        <ul class="transcript-results"></ul>
+        <p class="citation-hint">Prüfe am Originalton, ob die Untertitel stimmen und ob der Ausschnitt zum Kontext passt.</p>
+        <p><a href="mailto:isaacdoane7@gmail.com?subject=Alewei%20%C2%B7%20Erste%20Kurzfassung%20im%20Browser&amp;body=Hast%20du%20ein%20eigenes%20Transkript%20verwendet%20und%20eine%20Originalstelle%20gepr%C3%BCft%3F%0A%0AWelche%20Stelle%20war%20f%C3%BCr%20dich%20hilfreich%20oder%20wo%20bist%20du%20h%C3%A4ngen%20geblieben%3F">Kurze Rückmeldung zu deiner ersten Kurzfassung</a></p>
+      </section>
+      <p><a href="/alewei-privacy/#erstes-video">YouTube-Videos mit der Chrome-Erweiterung automatisch zusammenfassen</a>.</p>
+    </main>
+    <footer>
+      <a href="/alewei-privacy/privacy/">Datenschutz</a> ·
+      <a href="/alewei-privacy/terms/">Nutzungsbedingungen</a> ·
+      <a href="/alewei-privacy/impressum/">Impressum</a>
+    </footer>
+  </div>
+</body>
+</html>

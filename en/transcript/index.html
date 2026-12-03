@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Summarize a YouTube transcript · Alewei</title>
+  <meta name="description" content="Pull out original statements from a YouTube transcript and jump straight to their timestamps. Everything is processed in your browser.">
+  <link rel="canonical" href="https://isaacdoane.github.io/alewei-privacy/en/transcript/">
+  <link rel="alternate" hreflang="de" href="https://isaacdoane.github.io/alewei-privacy/transkript/">
+  <link rel="alternate" hreflang="en" href="https://isaacdoane.github.io/alewei-privacy/en/transcript/">
+  <link rel="stylesheet" href="/alewei-privacy/style.css">
+  <link rel="stylesheet" href="/alewei-privacy/transkript/page.css">
+  <link rel="icon" sizes="128x128" type="image/png" href="/alewei-privacy/alewei-icon-128.png">
+  <script type="module" src="/alewei-privacy/transkript/form.js"></script>
+</head>
+<body>
+  <div class="wrap transcript-page">
+    <header>
+      <a class="brand" href="/alewei-privacy/en/">Alewei</a>
+      <nav aria-label="Main navigation">
+        <a href="/alewei-privacy/en/">Home</a>
+        <a href="/alewei-privacy/en/support/">Support</a>
+        <a href="/alewei-privacy/transkript/" hreflang="de" lang="de">Deutsch</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Summarize a YouTube transcript</h1>
+      <p class="lede">Paste a timestamped transcript. Alewei builds a summary from up to five excerpts and links to their timestamps.</p>
+      <details class="transcript-instructions">
+        <summary>How to find the transcript</summary>
+        <p>Open the YouTube description and select “Show transcript”. Copy the text with its timestamps and paste it here. The page processes up to 100 minutes. <a href="https://support.google.com/youtube/answer/15930243?hl=en">YouTube help on transcripts</a>.</p>
+      </details>
+      <noscript><p>Enable JavaScript in your browser to create a summary.</p></noscript>
+      <form class="clipboard-help citation-form transcript-form" id="transcript-form" autocomplete="off" novalidate hidden>
+        <label for="transcript-video">YouTube video link</label>
+        <input id="transcript-video" type="url" autocomplete="off" placeholder="https://youtu.be/…" aria-describedby="transcript-status" required>
+        <label for="transcript-text">Timestamped YouTube transcript</label>
+        <textarea id="transcript-text" rows="9" maxlength="300000" placeholder="0:12 A sentence from the video" aria-describedby="transcript-private transcript-status" spellcheck="false" required></textarea>
+        <p id="transcript-private" class="citation-hint">Your transcript is processed only in this browser.</p>
+        <button class="transcript-submit" type="submit">Create summary</button>
+        <p id="transcript-status" role="status"></p>
+      </form>
+      <section id="transcript-result" aria-labelledby="transcript-heading" hidden>
+        <h2 id="transcript-heading" tabindex="-1">Transcript excerpts</h2>
+        <ul class="transcript-results"></ul>
+        <p class="citation-hint">Listen to the original to check the captions and what the speaker says in context.</p>
+        <p><a href="mailto:isaacdoane7@gmail.com?subject=Alewei%20%C2%B7%20First%20summary%20in%20the%20browser&amp;body=Did%20you%20use%20your%20own%20transcript%20and%20check%20an%20original%20passage%3F%0A%0AWhich%20passage%20helped%2C%20or%20where%20did%20you%20get%20stuck%3F">Send quick feedback on your first summary</a></p>
+      </section>
+      <p><a href="/alewei-privacy/en/#first-video">Summarize YouTube videos automatically with the Chrome extension</a>.</p>
+    </main>
+    <footer>
+      <a href="/alewei-privacy/en/privacy/">Privacy</a> ·
+      <a href="/alewei-privacy/en/terms/">Terms of use</a> ·
+      <a href="/alewei-privacy/en/impressum/">Legal notice</a>
+    </footer>
+  </div>
+</body>
+</html>
