@@ -34,6 +34,10 @@
       </details>
       <noscript><p>Aktiviere JavaScript in deinem Browser, um die Kurzfassung zu erstellen.</p></noscript>
       <form class="clipboard-help citation-form transcript-form" id="transcript-form" autocomplete="off" novalidate hidden>
+        <p><button id="transcript-example" type="button" hidden data-video="https://www.youtube.com/watch?v=91mUfKHWswk">Beispiel ohne Installation ausprobieren</button></p>
+        <template id="transcript-example-text">[0:00] Das letzte Eiszeitalter – das Pleistozän –
+[0:04] legte unsere Erde unter einen riesigen Eispanzer.
+[2:05] Das letzte Eiszeitalter endete erst vor 11 700 Jahren.</template>
         <label for="transcript-video">YouTube-Videolink</label>
         <input id="transcript-video" type="url" autocomplete="off" placeholder="https://youtu.be/…" aria-describedby="transcript-status" required>
         <label for="transcript-text">Transkript mit Zeitmarken oder WebVTT</label>
@@ -53,8 +57,9 @@
           <p id="transcript-copy-status" role="status"></p>
         </div>
         <ul class="transcript-results"></ul>
+        <p id="transcript-example-source" class="citation-hint" hidden><a href="https://www.youtube.com/watch?v=91mUfKHWswk">Wie das letzte Eiszeitalter begann</a> · Terra X plus/Bilderfest (ZDF). <a href="https://commons.wikimedia.org/wiki/TimedText:Wie_das_letzte_Eiszeitalter_begann_CC_BY_4.0_Terra_X_plus.webm.de.srt">Untertitelquelle</a> · <a href="https://creativecommons.org/licenses/by/4.0/legalcode.de">CC BY 4.0</a>. Untertitelausschnitte mit auf ganze Sekunden abgerundeten Startzeiten.</p>
         <p class="citation-hint">Prüfe am Originalton, ob die Untertitel stimmen und ob der Ausschnitt zum Kontext passt.</p>
-        <p><a href="mailto:isaacdoane7@gmail.com?subject=Alewei%20%C2%B7%20Erste%20Kurzfassung%20im%20Browser&amp;body=Hast%20du%20ein%20eigenes%20Transkript%20verwendet%20und%20eine%20Originalstelle%20gepr%C3%BCft%3F%0A%0AWelche%20Stelle%20war%20f%C3%BCr%20dich%20hilfreich%20oder%20wo%20bist%20du%20h%C3%A4ngen%20geblieben%3F">Kurze Rückmeldung zu deiner ersten Kurzfassung</a></p>
+        <p id="transcript-own-feedback"><a href="mailto:isaacdoane7@gmail.com?subject=Alewei%20%C2%B7%20Erste%20Kurzfassung%20im%20Browser&amp;body=Hast%20du%20ein%20eigenes%20Transkript%20verwendet%20und%20eine%20Originalstelle%20gepr%C3%BCft%3F%0A%0AWelche%20Stelle%20war%20f%C3%BCr%20dich%20hilfreich%20oder%20wo%20bist%20du%20h%C3%A4ngen%20geblieben%3F">Kurze Rückmeldung zu deiner ersten Kurzfassung</a></p>
         <details class="transcript-export" id="transcript-chrome" data-minimum-end="2100" hidden>
           <summary>Vollständiges Transkript in Chrome verwenden</summary>
           <p>Für ein öffentliches YouTube-Video von 45 bis 100 Minuten. Öffne dasselbe Video in Desktop-Chrome und füge das kopierte Transkript in die Alewei-Seitenleiste ein. Die KI-Zusammenfassung braucht verfügbares gemeinsames Guthaben.</p>

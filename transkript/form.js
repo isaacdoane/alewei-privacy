@@ -17,6 +17,7 @@ const messages = english ? {
   no_selectable_quote: 'Use line breaks at the original timestamps so Alewei can extract a passage.',
   unknown: 'Alewei could not read this transcript. Check the timestamps and try again.',
   openVideo: 'Open YouTube at ',
+  exampleHeading: 'Sample transcript excerpts',
   copied: 'Markdown copied.',
   selected: 'Markdown selected. Use your browser’s copy command.',
   transcriptCopied: 'Transcript copied. Paste it into the Alewei side panel.',
@@ -36,6 +37,7 @@ const messages = english ? {
   no_selectable_quote: 'Verwende die ursprünglichen Zeitmarken mit Zeilenumbrüchen, damit Alewei einen Ausschnitt auswählen kann.',
   unknown: 'Alewei konnte dieses Transkript nicht lesen. Prüfe die Zeitmarken und versuche es erneut.',
   openVideo: 'YouTube öffnen bei ',
+  exampleHeading: 'Ausschnitte aus dem Beispiel',
   copied: 'Markdown kopiert.',
   selected: 'Markdown markiert. Du kannst den Text jetzt kopieren.',
   transcriptCopied: 'Transkript kopiert. Füge es in die Alewei-Seitenleiste ein.',
@@ -49,6 +51,11 @@ const status = document.querySelector('#transcript-status');
 const result = document.querySelector('#transcript-result');
 const list = document.querySelector('.transcript-results');
 const heading = document.querySelector('#transcript-heading');
+const ownHeading = heading.textContent;
+const ownFeedback = document.querySelector('#transcript-own-feedback');
+const exampleButton = document.querySelector('#transcript-example');
+const exampleText = document.querySelector('#transcript-example-text');
+const exampleSource = document.querySelector('#transcript-example-source');
 const markdown = document.querySelector('#transcript-markdown');
 const preview = document.querySelector('#transcript-export-preview');
 const copyStatus = document.querySelector('#transcript-copy-status');
@@ -115,6 +122,35 @@ function renderHighlight(cited, text) {
   return item;
 }
 
+function renderSummary(videoUrl, highlights, example = false) {
+  const citations = highlights.map(({ seconds, text }) => ({
+    ...buildCitation(videoUrl, String(seconds), text),
+    text,
+  }));
+  list.replaceChildren(...citations.map(citation => renderHighlight(citation, citation.text)));
+  markdown.value = citations.map(citation => `- ${citation.markdown}`).join('\n');
+  if (example) {
+    const source = Array.from(exampleSource.childNodes, node =>
+      node instanceof HTMLAnchorElement ? `[${node.textContent}](${node.href})` : node.textContent,
+    ).join('').replace(/\s+/gu, ' ').trim();
+    markdown.value += `\n\n${source}`;
+  }
+  if (exampleSource) exampleSource.hidden = !example;
+  if (ownFeedback) ownFeedback.hidden = example;
+  heading.textContent = example ? messages.exampleHeading : ownHeading;
+  result.hidden = false;
+  if (!example) renderChromeHandoff(videoUrl);
+  heading.focus();
+}
+
+if (exampleButton && exampleText && exampleSource) {
+  exampleButton.addEventListener('click', () => {
+    clearResult();
+    renderSummary(exampleButton.dataset.video, extractTranscriptHighlights(exampleText.content.textContent), true);
+  });
+  exampleButton.hidden = false;
+}
+
 form.addEventListener('input', clearResult);
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -142,15 +178,7 @@ form.addEventListener('submit', event => {
     return;
   }
 
-  const citations = highlights.map(({ seconds, text }) => ({
-    ...buildCitation(cited.url, String(seconds), text),
-    text,
-  }));
-  list.replaceChildren(...citations.map(citation => renderHighlight(citation, citation.text)));
-  markdown.value = citations.map(citation => `- ${citation.markdown}`).join('\n');
-  result.hidden = false;
-  renderChromeHandoff(cited.url);
-  heading.focus();
+  renderSummary(cited.url, highlights);
 });
 function bindCopy(button, field, fallback, notification, copied, selected) {
   button.addEventListener('click', async () => {
