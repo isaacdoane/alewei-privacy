@@ -73,6 +73,8 @@ nach ihrer jeweiligen Konfiguration verarbeiten.</p>
 <h3 id="transkript-einfuegen">Eingefügtes YouTube-Transkript ab Version 1.0.1</h3>
 <p>Für öffentliche Videos von 45 bis 100 Minuten kannst du das vollständige YouTube-Transkript mit Zeitmarken selbst kopieren und in die Seitenleiste einfügen. Die Erweiterung fordert keine Leseberechtigung für die Zwischenablage an. Erst mit „Transkript senden und zusammenfassen“ stimmst du diesem Auftrag zu. Chrome übermittelt den Transkripttext, die Video-ID und die gewählte Sprache an Aleweis Cloudflare-Worker. Die pseudonyme Installationskennung dient der Kontingentprüfung.</p>
 <p>Der Worker prüft die Video-ID mit der YouTube Data API und erhält Titel, Kanal, Dauer, Sichtbarkeit und Live-Status. Er übermittelt den für die Zusammenfassung benötigten Text mit Zeitmarken sowie Titel, Kanal und Dauer an Anthropic. Dieser Weg nutzt Aleweis bereitgestellten Zugang, auch wenn du einen eigenen Schlüssel gespeichert hast. Das Transkript geht nicht an Gemini. Alewei verarbeitet es nur für den Auftrag im Arbeitsspeicher. Für das Ergebnis gelten die in Abschnitt 7 beschriebenen Cache- und Löschregeln.</p>
+<h3 id="lokale-ausschnitte">Lokale Originalausschnitte in der geplanten Chrome-Testversion 1.0.7</h3>
+<p>Bei „Ausschnitte lokal auswählen“ verarbeitet Alewei das eingefügte Transkript und die Video-ID des aktiven YouTube-Tabs im Arbeitsspeicher der Seitenleiste. Die Daten bleiben bei dieser Auswahl auf dem Gerät. Alewei legt dabei keine Installationskennung an und speichert das Ergebnis nicht im Cache. Über „Markdown kopieren“ übernimmst du die Ausschnitte in die Zwischenablage. Ein geöffneter Zeitlink ruft YouTube auf. Die freiwillige Rückmeldung öffnet dein E-Mail-Programm mit einer Vorlage ohne Transkript, Video-Link oder Installationskennung. Abschnitt 9 beschreibt die Verarbeitung deiner Nachricht, wenn du sie selbst sendest.</p>
 <h2>5. Eigener Anthropic-API-Schlüssel</h2>
 <p>Mit einem eigenen Anthropic-API-Schlüssel sendet die Erweiterung das von Gemini erstellte Zeitstempel-Transkript und die für die Zusammenfassung nötigen Daten direkt an Anthropic. Der Schlüssel wird nur in deinem Chrome-Profil gespeichert und an Anthropic gesendet. Anthropic kann deine Nutzung nach deinem Tarif abrechnen. Die Videoanalyse über Gemini nutzt weiterhin das bereitgestellte Guthaben von Alewei.</p>
 <p>Für die Verarbeitung bei Anthropic gelten die Bedingungen und Datenschutzhinweise deines Anthropic-Kontos. Du kannst den Schlüssel in den Einstellungen oder durch Entfernen der Erweiterungsdaten löschen.</p>
@@ -118,6 +120,9 @@ Supportanfragen verarbeiten wir E-Mail-Adresse und Nachricht ausschließlich zur
 Bearbeitung der Anfrage.</p>
 
 <p>Die <a href="/alewei-privacy/transkript/">Transkript-Kurzfassung auf der Website</a> verarbeitet das eingegebene Transkript und den Videolink lokal im Browser. Wenn du eine Zeitmarke öffnest, erhält YouTube den üblichen Seitenaufruf.</p>
+
+<h3 id="testanmeldung">Einladung zur Chrome-Beta</h3>
+<p>Wenn du die E-Mail zur <a href="/alewei-privacy/beta/">Testanmeldung</a> sendest, verwenden wir deine Absenderadresse und den Betreff, um dir einmal den Installationslink zu schicken. Vorher findet keine Anmeldung statt. Eine Rückmeldung zum Test ist freiwillig. Per Antwort auf deine Anmelde-E-Mail kannst du die Einladung jederzeit abbestellen.</p>
 
 <h2>10. Deine Rechte</h2>
 <p>Unter den gesetzlichen Voraussetzungen bestehen Rechte auf Auskunft
