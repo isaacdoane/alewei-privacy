@@ -1,0 +1,807 @@
+Video ID: wa6tjBXZiTU
+EmacsConf 2024 — About Blee: enveloping our own autonomy directed digital ecosystem
+Speaker: Mohsen Banan. Organized and published by EmacsConf.
+YouTube video: https://www.youtube.com/watch?v=wa6tjBXZiTU
+Talk page: https://emacsconf.org/2024/talks/blee/
+Original English captions: https://media.emacsconf.org/2024/emacsconf-2024-blee--about-blee-towards-an-integrated-emacs-environment-for-enveloping-our-own-autonomy-directed-digital-ecosystem--mohsen-banan--main.vtt
+License: Creative Commons Attribution-ShareAlike 4.0 International — https://creativecommons.org/licenses/by-sa/4.0/
+Adaptation: Alewei converted the spoken captions to plain text, retained their wording and rounded each start time down to whole seconds.
+
+[0:03] Greetings. Salaam. This is Mohsen Banan.
+[0:08] I am a software and internet engineer.
+[0:11] The title of this presentation is "About Blee".
+[0:16] Blee stands for
+[0:17] ByStar Libre-Halaal Emacs Environment.
+[0:22] In this presentation I want to look
+[0:24] at Emacs as a primary ingredient for the usage
+[0:28] environment of an autonomy and morality
+[0:32] directed digital ecosystem.
+[0:35] My focus here is not just Emacs.
+[0:38] This is about augmenting Emacs in the context of
+[0:42] our own specific digital ecosystem.
+[0:46] This presentation is part theoretical
+[0:48] and part practical.
+[0:50] I spend about half of my time on the
+[0:53] theory and the bigger picture.
+[0:55] The second half is hands on and Emacs centric.
+[1:01] Emacs has long been recognized as the ultimate
+[1:04] integration platform, enabling the creation of an
+[1:09] unparalleled user environment.
+[1:12] Tomohiro is right on the mark when he says:
+[1:16] "The reason why Emacs platform is good
+[1:19] is that it cooperates with OS,
+[1:21] not because it is good by itself."
+[1:25] But this recognition has often been in the
+[1:27] context of a generic and abstract "OS"
+[1:31] So, I am updating MATSUYAMA's observation as:
+[1:36] "The reason why Emacs platform is good is that
+[1:39] it facilitates creation of specific integrated
+[1:43] usage environments like Blee, which cooperate
+[1:48] with Debian and BISOS as part of
+[1:51] the Libre-Halaal ByStar Digital Ecosystem."
+[1:57] Emacs is an especially good choice as the universal core of
+[2:01] user environments of a digital ecosystem, because it has an
+[2:07] incredibly powerful display engine, and an incredibly
+[2:12] powerful Elisp engine, and an incredibly powerful input
+[2:16] methods engine, and an incredibly powerful common agents
+[2:20] paradigm, and a very rich set of mature and convivial idioms
+[2:26] and means for absorption and integration of external
+[2:31] software services continuum capabilities.
+[2:35] In our model, we first augment Emacs with a set
+[2:40] of cohesive elisp capabilities and create Blee --
+[2:45] ByStar Libre-Halaal Emacs Environment.
+[2:48] We then further enhance Blee with an integrated
+[2:52] framework on top of Debian called BISOS ---
+[2:57] ByStar Internet Services Operating System.
+[3:02] Blee is inherently intertwined
+[3:04] and integrated with BISOS.
+[3:07] This combination of the universal BISOS and Blee
+[3:12] then forms a foundation for creation of an
+[3:15] autonomy directed digital ecosystem that we call
+[3:19] ByStar.
+[3:23] Over the past two decades, I have been working on
+[3:26] creating a comprehensive, interdisciplinary, and
+[3:30] non-proprietary digital ecosystem.
+[3:34] We call it ByStar (By*).
+[3:36] ByStar challenges the existing
+[3:38] proprietary American digital ecosystem
+[3:41] while operating concurrently alongside it.
+[3:46] ByStar's primary offerings are tangible autonomy
+[3:50] and genuine privacy on a very large scale.
+[3:54] By* is about redecentralization of internet
+[3:59] application services.
+[4:01] The * in ByStar stands for Unix's globing symbol.
+[4:06] Signifying that our scope is everything.
+[4:11] Blee is a bigger and different vision for Emacs.
+[4:16] Let's compare and contrast
+[4:17] what I am proposing against
+[4:19] common current practices of the Emacs culture.
+[4:24] Please permit me to be slightly cynical.
+[4:28] Much of what we have been seeing in the
+[4:30] Emacs culture and in emacsConf
+[4:33] can be characterized as
+[4:35] stories of tunnel vision engineers
+[4:38] scratching various itches
+[4:40] by integrating various capabilities
+[4:43] and providing DIY recipes.
+[4:47] Emacs and Lisp are so powerful that
+[4:50] people have come up
+[4:51] with catch phrases like the
+[4:53] "Curse of Lisp".
+[4:56] The curse is that
+[4:57] the power of Lisp breeds individualism.
+[5:01] Because you can be so powerful alone,
+[5:04] you work longer alone.
+[5:06] Because it is easy to spin
+[5:08] your own whatever library,
+[5:10] many people do.
+[5:13] I am suggesting that we should raise the bar.
+[5:15] Let's cultivate Emacs in the context
+[5:19] of our own digital ecosystem instead.
+[5:22] Do more and do more outside of Emacs and
+[5:26] recognize that a well integrated
+[5:29] smaller Emacs leads to a better usage environment.
+[5:35] Broadly speaking, digital ecosystems are viewed
+[5:39] as consisting of 4 parts.
+[5:41] Ideology, Software, Services and Content.
+[5:45] Software, Services and Content are polyexistentials
+[5:49] and can be analyzed from 3 different aspects:
+[5:53] Functionality, Usage and Manner-of-Existence.
+[5:57] By "manner-of-existence" of polyexistentials
+[6:00] we mean everything relating to how the
+[6:03] polyexistential exists within society.
+[6:06] This includes for example,
+[6:08] are polyexistentials internally transparent?
+[6:12] Societal ideology determines manner-of-existence
+[6:16] of Software, Services and Content.
+[6:19] And in turn, manner-of-existence of Software,
+[6:22] Services and Content impacts society.
+[6:26] In the American model,
+[6:28] loss of privacy and autonomy are direct
+[6:31] consequences of the IPR regime.
+[6:36] Based on this characterization, let's consider
+[6:39] these three Digital Ecosystems:
+[6:42] the Proprietary American Digital Ecosystem,
+[6:45] FOSS and ByStar.
+[6:48] The 5 big American proprietary tech companies,
+[6:51] Google, Microsoft, Apple, Facebook and Amazon
+[6:54] have created 5 competing enclaves as mostly
+[6:59] separate and isolated digital ecosystem.
+[7:03] In this slide, I am focusing on the first 3
+[7:06] and each of their OSs,
+[7:08] their usage environments
+[7:10] and their clouds.
+[7:12] Let's clearly recognize that the economic model
+[7:15] of these proprietary digital ecosystems is
+[7:19] "Surveillance Capitalism".
+[7:21] Now, let's focus on
+[7:23] the right side of this picture.
+[7:24] On the non-proprietary side,
+[7:27] based on the FOSS model,
+[7:29] we have ended up with lots of components.
+[7:32] We have Debian as a platform,
+[7:34] we have Emacs as
+[7:35] an editor-centered usage environment.
+[7:38] But on the non-proprietary side we don't have
+[7:42] anything that can
+[7:43] reasonably be considered a digital ecosystem.
+[7:46] I mean, the services aspect is missing.
+[7:52] ByStar aspires to be
+[7:54] a complete non-proprietary digital ecosystem.
+[7:58] We were all born into the belief system of
+[8:01] intellectual property rights,
+[8:03] making it exceedingly difficult for us
+[8:07] to even imagine that this
+[8:08] foundational ownership framework
+[8:12] could be fundamentally flawed.
+[8:15] I am delighted to announce the availability of my
+[8:19] recent book,
+[8:20] "Nature of Polyexistentials".
+[8:24] The full title of my book is:
+[8:26] Nature of Polyexistentials
+[8:28] Basis for Abolishment of the
+[8:31] Western Intellectual Property Rights Regime
+[8:35] And Introduction of
+[8:37] the Libre-Halaal ByStar Digital Ecosystem.
+[8:42] Knowledge, know-how, uses of know-how, ideas,
+[8:45] formulas, software and information are inherently
+[8:49] non-scarce.
+[8:50] They are polyexistentials.
+[8:53] Unlike monoexistentials which exist in singular,
+[8:58] polyexistentials naturally exist in multiples.
+[9:03] What is abundant in nature is being made
+[9:06] artificially scarce through man-made ownership
+[9:10] rules called copyright and patents.
+[9:15] Let me provide a brief overview.
+[9:18] This book is divided into five parts,
+[9:20] each representing a layer of interest to you
+[9:24] and to our societal policymakers.
+[9:28] Part I, the philosophical layer
+[9:31] delves into the concept of polyexistence.
+[9:34] In this part, I introduce,
+[9:37] for the very first time,
+[9:39] the concepts and terminology of "polyexistentials".
+[9:43] The topic of restriction of polyexistentals
+[9:47] and the Western IPR is one and the same.
+[9:50] Comprehending polyexistence invalidates
+[9:55] the Western IPR model.
+[9:57] We are living inside of an ownership fallacy.
+[10:00] The Western IPR regime is a sin of our times.
+[10:06] Part II is the pathology layer.
+[10:09] Over the course of the past two centuries,
+[10:12] numerous theories have been proposed to justify
+[10:16] intellectual property.
+[10:18] In this Part, I offer
+[10:20] my perspective on the weaknesses inherent
+[10:23] in each of these theories.
+[10:26] Part III, the ethics layer,
+[10:29] focuses on contours of cures.
+[10:32] Having dismissed the Western intellectual
+[10:35] property rights regime as an erroneous
+[10:38] governance model for polyexistentials,
+[10:42] I propose the
+[10:43] Libre-Halaal model of governance of polyexistentials
+[10:48] towards facilitating conviviality of tools.
+[10:53] Part IV, the engineering layer, introduces the
+[10:57] Libre-Halaal ByStar Digital Ecosystem.
+[11:00] as an ethical alternative to the prevailing
+[11:04] proprietary American digital ecosystem.
+[11:08] Part V, the sociology layer,
+[11:11] delves into formulation of
+[11:13] Libre-Halaal oriented societal policies.
+[11:17] It is evident that the abolition of intellectual
+[11:21] property carries significant consequences.
+[11:25] In this Part, I present my thoughts on this
+[11:29] particular dimension for Eastern societies.
+[11:33] For Western societies I confine myself to
+[11:37] inside of IPR strategies.
+[11:41] You can think of this book as being in two volumes.
+[11:44] Our focus is Blee in Volume II.
+[11:48] But as our blueprint needs to be interdisciplinary,
+[11:52] there are some key concepts of Volume I that I'll
+[11:56] briefly discuss here.
+[12:00] Volume I deals with the general concept of
+[12:03] polyexistence and invalidity of IPR.
+[12:07] In Chapter 11, I introduce the very sensitive and potent
+[12:13] vocabulary of Halaal and Libre-Halaal.
+[12:17] Volume II is backed by software and internet
+[12:20] services.
+[12:22] The contents of this book
+[12:23] belong to all of humanity
+[12:26] and verbatim copying of it is unrestricted.
+[12:29] If you want to read it, this book is yours.
+[12:33] The "Nature of Polyexistentials" book is
+[12:36] available both online and in print.
+[12:41] This book is available as two editions.
+[12:44] The US Edition and the International edition.
+[12:48] The US Edition is written with
+[12:50] a slightly milder Western unfriendly tone,
+[12:54] while the International Edition
+[12:57] includes additional original content in Farsi.
+[13:02] I consider the International Edition to be the
+[13:05] authoritative version.
+[13:07] However, many readers in
+[13:09] the US and Western countries
+[13:12] may prefer the US Edition.
+[13:15] I maintain separate Git repositories
+[13:18] for each edition on GitHub.
+[13:21] US Edition is at bxplpc/120033 and
+[13:28] International Edition is at bxplpc/120074
+[13:36] Cloning these repositories will give you access
+[13:40] to the book in PDF format (suitable for both A4
+[13:45] and US Letter printing) and in EPUB format.
+[13:50] Alternatively, the content can be downloaded
+[13:54] directly from your browser without needing to
+[13:58] clone the repositories.
+[14:01] To ensure broader online availability and
+[14:05] stability, I have also published the book on
+[14:09] Zenodo, complete with a
+[14:11] DOI (Digital Object Identifier).
+[14:16] You can download both the A4 and
+[14:20] 8.5 x 11 PDFs from there as well.
+[14:25] The book is also available in print on Amazon and
+[14:28] at most major bookstores in
+[14:30] the US and Western regions.
+[14:34] The ISBNs for both editions
+[14:36] are included in this slide.
+[14:38] Additionally, I have published
+[14:41] this book in Iran through Jangal Publishers.
+[14:45] I did not write this book for profit.
+[14:47] My aim is to share my thoughts
+[14:50] and encourage readers to
+[14:52] engage with my views and ideas.
+[14:54] Your feedback is welcome, and
+[14:57] I am genuinely interested in
+[14:59] hearing your perspectives.
+[15:02] In Western markets, I have priced the print
+[15:05] edition somewhat above production costs.
+[15:09] If you find value in the
+[15:10] book and the ByStar project,
+[15:13] purchasing a copy will help support my work.
+[15:16] Thanks in advance for your support.
+[15:22] And here are the same links
+[15:24] as a native Reveal slide.
+[15:26] If instead of a video, you are viewing this
+[15:29] presentation as a Reveal web page,
+[15:32] you can just click on the pointers and URLs.
+[15:37] The concept of polyexistentials has not appeared
+[15:41] in prior discussions of validity of IPR.
+[15:46] Once you start thinking in terms of monoexistence
+[15:49] and polyexistence, the recognition of
+[15:53] illegitimacy of Western IPR becomes very simple.
+[15:58] I want to very quickly give you a taste of that.
+[16:03] You can of course dig deeper in the book.
+[16:06] Existence and possession are aspects of nature.
+[16:10] Ownership are man-made rules.
+[16:13] All material objects exist in singular
+[16:16] and are monoexistentials.
+[16:19] For monoexistentials, things are simple.
+[16:22] Monoexsitentials, say paper,
+[16:25] exists in singular.
+[16:27] It naturally has a single possessor.
+[16:31] A single owner can be assigned to it
+[16:35] which then makes that single possession lawful.
+[16:40] Polyexistentials naturally exist in multiples.
+[16:45] Much of our world is actually a mixture of
+[16:48] monoexistentials and polyexistentials,
+[16:51] which we call mixed-existentials.
+[16:57] Possession of polyexistentials is naturally
+[17:01] many-to-many. Without any conflict,
+[17:04] polyexistentials can have many possessors.
+[17:07] Polyexistentials are inherently Non-Rivalry.
+[17:13] The requirement for ownership to be in harmony
+[17:17] with the nature of possession and existence is
+[17:20] violated by the Western IPR regime which assigns
+[17:26] a single owner to what exists
+[17:28] and is possessed in multiples.
+[17:32] The end result is
+[17:33] creation of Artificial Scarcity.
+[17:37] Ramification of ownership mistakes
+[17:39] are usually catastrophic.
+[17:41] Consider the previous Western and American
+[17:45] ownership mistake -- that of American Slavery --
+[17:50] ownership of Africans by Americans and Europeans.
+[17:55] See Chapter 7 -
+[17:56] "Western Slavery and the Western IPR Regime"
+[18:00] of the book for some parallels
+[18:02] between these mistakes.
+[18:04] This time with the Western IPR ownership mistake
+[18:09] all of humanity is in danger.
+[18:13] So, how are we to
+[18:15] correct this catastrophic mistake?
+[18:18] The strategies of Public Licenses and
+[18:21] FOSS are not sufficient.
+[18:24] hese are minor band-aids.
+[18:26] We need to do a lot more.
+[18:28] We need to understand what are we going to
+[18:31] replace the mistaken Western IPR regime with.
+[18:36] My answer is:
+[18:37] "Libre-Halaal Governance of Polyexistentials".
+[18:41] Much of my book revolves around that.
+[18:44] We need to fully reject ownership of
+[18:47] polyexistentals and replace it with attribution
+[18:52] machinaries towards just rewards.
+[18:56] We need to abolish the "Artificial Scarcity" of
+[19:00] polyexistentials that the Western IPR regime
+[19:04] has created and restore
+[19:06] polyexistentals back to their natural state,
+[19:10] that of "Non-Rivalrous Public Goods".
+[19:16] By now many Westerners and many West-Toxicated
+[19:20] are thinking: these are empty slogans that are
+[19:24] going no where.
+[19:25] And they are right.
+[19:26] Copyright and Patents are
+[19:28] fully entrenched in the West.
+[19:30] But what about the rest of the world,
+[19:33] what about the
+[19:34] Chinese, the Iranians, Brazilians, Cubans
+[19:37] and the rest.
+[19:39] The Intellectual Property Rights
+[19:41] regime is not universal.
+[19:43] There is more to the World than the West.
+[19:47] What if the WTO was to be recognized
+[19:50] for what it is:
+[19:52] the Western Trade Organization?
+[19:56] Thus far, I have been discussing the nature of
+[19:58] all polyexistentials -- any formula in any form.
+[20:04] Next, I want to turn our attention to
+[20:07] digitals in general and Software in particular.
+[20:12] Software is a
+[20:13] very special form of polyexistentials.
+[20:16] Software is immediately useful.
+[20:18] Software produces tools.
+[20:21] Digitals as text, music, video, etc.
+[20:25] are pure forms of polyexistentials
+[20:28] that are controlled by software.
+[20:31] As developers we know well that we can best
+[20:35] produce good software through collaboration.
+[20:38] In that collaborative model,
+[20:41] the software itself performs a collaborative role.
+[20:45] Software functions as a vessel for accumulation
+[20:50] of our expert component contributions.
+[20:54] The Western IPR model cultivates
+[20:57] "Artificial Scarcities" and "competition",
+[21:00] but software developers instinctly
+[21:04] recognized the superiority of
+[21:07] the natural collaborative model.
+[21:10] Through Public Licenses, us software developers,
+[21:14] have done a jujitsu on the IPR model and have
+[21:19] created a collaborative framework inside of the
+[21:22] copyright model. Based on that,
+[21:25] Natural Public Goods
+[21:27] have defeated Artificial Scarcity.
+[21:31] Our success with software is proof that the
+[21:34] entirety of the Western IPR regime is flawed.
+[21:40] As a profession, us Software Engineers, need to
+[21:44] create a relationship with society.
+[21:47] We need to demand for societal rules
+[21:50] which establish proper manner-of-existence
+[21:53] of software and internet application services.
+[21:57] In return, based on that,
+[21:59] we should fulfill our guardianship role and make
+[22:03] sure that autonomy and privacy are preserved and
+[22:07] that practiced digital ecosystems are healthy.
+[22:11] To get there we need to come up with the right
+[22:15] label that represents the proper
+[22:18] manner-of-existence of software.
+[22:20] Thus far, two labels
+[22:23] have appeared on the scene:
+[22:24] Free Software and Open Source.
+[22:28] I am saying that both are problematic.
+[22:32] Free Software is ill directed.
+[22:34] It is based on the model of granting users,
+[22:38] freedoms that are irrelevant to most software users.
+[22:43] Perhaps Copyleft or Ethical Software
+[22:46] could have been better labels.
+[22:49] Open Source is a moral compromise.
+[22:52] It rejects the requirement for perpetuity of Copyleft.
+[22:58] It facilitates convergence of corporate interest
+[23:02] and surrogate activities of software developers.
+[23:06] Over time, proprietary corporations too
+[23:09] have come to recognize the
+[23:11] superiority of the collaborative model.
+[23:15] These proprietary corporations then derailed
+[23:18] the original intent that all software
+[23:21] should always remain open-source.
+[23:24] With permissive public licenses which
+[23:27] permit open-source becoming proprietary,
+[23:31] the intent of Free Software has been
+[23:34] marginalized and permissive open-source
+[23:37] has become the norm.
+[23:40] I expand on all of this in Chapter 12,
+[23:42] "Digital Non-Proprietary Movements".
+[23:46] Instead of Free Software and Open Source,
+[23:49] the label that I introduce is: "Libre-Halaal".
+[23:55] The Libre-Halaal label is distinct and
+[23:58] different from FOSS labels.
+[24:00] As an inside-of-IPR strategy,
+[24:03] the Libre-Halaal label maps
+[24:06] to a single public license ---
+[24:08] the Affero GPL (AGPL).
+[24:11] In the Libre-Halaal model,
+[24:13] it is not up to developers to
+[24:15] choose their own licenses.
+[24:18] There is only one correct license that conveys the
+[24:21] Libre-Halaal manner-of-existence of software.
+[24:25] Also, unlike the FOSS labels that dance around
+[24:29] the validity of the Western IPR regime,
+[24:33] the Libre-Halaal label recognizes
+[24:37] the invalidity of the Western IPR regime,
+[24:40] calls for abolishment of Western IPR
+[24:43] and suggests various outside-of-IPR strategies.
+[24:49] See Part V, "Formulation of Societal Policies"
+[24:54] for details.
+[24:55] Furthermore, unlike FOSS which is
+[24:59] just software oriented, the Libre-Halaal label goes
+[25:03] beyond software and also
+[25:05] applies to internet application services.
+[25:11] In many ways, software is yesterday's news.
+[25:15] Much of what we are experiencing
+[25:17] today is in the form of
+[25:18] internet application services.
+[25:21] Internet application services provide
+[25:24] remote access to execution of software.
+[25:28] As such, much of FOSS has become proprietary
+[25:31] internet application services
+[25:33] as AGPL is rarely used.
+[25:38] This is why the Libre-Halaal definitions and labels
+[25:42] span software and Internet Application Services.
+[25:48] Based on the interdisciplinary stage setting that
+[25:52] the "Nature of Polyexistentials" book provided
+[25:55] and the ByStar blueprint that we reviewed, we can
+[25:59] now focus on Blee.
+[26:01] Think of Blee as a layer on top of Emacs and
+[26:04] think of BISOS as a layer on top of Debian.
+[26:09] Let's bootstrap Raw-BISOS and Raw-Blee.
+[26:13] Starting from scratch,
+[26:15] get yourself a fresh copy of Debian 12.
+[26:19] Then go to https://github.com/bxGenesis/start
+[26:26] The README.org file of that github repo is same
+[26:29] as Chapter 18,
+[26:30] "Engineering Adoption of BISOS and ByStar"
+[26:32] of the book.
+[26:35] We will next run "raw-bisos.sh", but prior to
+[26:41] that let's take a quick look.
+[26:44] This bootstrap scripts will
+[26:47] do a lot as root on your Fresh-Debian.
+[26:50] It is best to first try it on a disposable VM.
+[26:54] raw-bisos.sh adds
+[26:58] the current debian user to sudoers.
+[27:00] Then it installs pipx.
+[27:04] And then with pipx
+[27:06] it installs from PyPI bisos.provision.
+[27:12] bisos.provision includes additional
+[27:15] bash scripts that are then executed.
+[27:19] Full installation involves setting up various
+[27:23] accounts, groups, various directory hierarchies,
+[27:26] lots of apt packages and lots of python packages
+[27:31] from the bisos namespace.
+[27:35] If you are ready, copy and paste this line and
+[27:38] run it.
+[27:40] You will be prompted for the root password.
+[27:43] Then be patient.
+[27:45] Full installation can take 15 minutes or so.
+[27:49] The logs of this script are also captured in
+[27:52] ~/raw-bisos-${dateTag}-log.org
+[27:59] What has been installed on your system are
+[28:02] Raw-BISOS and Raw-Blee.
+[28:05] The universality of Debian let's us build on
+[28:09] BISOS and Blee both in the usage environment and
+[28:13] the service environment.
+[28:16] With Emacs 30 now available on Android and with
+[28:20] Termux apt packages infrastructure in place, it
+[28:25] will be very viable to
+[28:27] port BISOS and Blee to Android.
+[28:30] We have not done so yet.
+[28:32] We are waiting for Emacs-30 to mature up.
+[28:36] This is ByStar's "Mobile Second" strategy.
+[28:40] Upon completion of the bootstrapping process, you
+[28:44] end up with Raw-BISOS and Raw-Blee.
+[28:47] You then need to relogin.
+[28:49] At which point you notice that a new account
+[28:52] called bystar has been created.
+[28:56] "bystar" is the default usage account.
+[28:59] Let's login into it.
+[29:01] You will see a customized ByStar Gnome Desktop.
+[29:06] You will also notice a "Blee Startup" icon.
+[29:10] Let's use it and start Blee.
+[29:13] Notice that the Emacs splash-screen has been
+[29:17] replaced and also note that the splash-screen is
+[29:20] in org-mode.
+[29:23] All the original Emacs splash-screen
+[29:26] info is kept under "About Emacs".
+[29:32] Let me enlarge the screen.
+[29:34] Now we can live inside of Blee.
+[29:37] Notice that the top
+[29:38] drop down Emacs menus have been augmented.
+[29:43] Everything to the left of the "File" menu, is new.
+[29:48] Notice the "Panels" menus.
+[29:51] More on these later.
+[29:54] Now let me get myself a shell.
+[29:56] And run tail /etc/passwd.
+[30:02] Notice that a number of
+[30:04] new accounts have been created.
+[30:06] Notably: bisos, bystar and bpos-delimiter.
+[30:14] Let's next cd to /bisos.
+[30:18] Everything related to bisos is in here.
+[30:21] The rest is as Debian was.
+[30:26] Let's take a look at /bisos/blee/env3.
+[30:33] All the elisp code for Blee is in here.
+[30:37] For now, Blee is layered on top of Doom.
+[30:41] Raw-BISOS and Raw-Blee are starting points.
+[30:45] They are meant to be customized.
+[30:47] Let's next see how that is done.
+[30:53] Raw-BISOS and Raw-Blee are foundational layers.
+[30:58] They can be augmented in a variety of ways.
+[31:01] The basic unit in the ByStar model is the
+[31:05] "Autonomous Site".
+[31:07] Think of the "Autonomous Site" as the
+[31:10] totality of computing and communication
+[31:13] capabilities in a modern family
+[31:16] home plus the ability of that family to host
+[31:20] their own internet application services.
+[31:24] Let's walk through how Raw-BISOS and Raw-Blee are
+[31:28] used to construct an Autonomous Site.
+[31:32] BISOS augmentation model is based on
+[31:36] "BISOS Capability Bundles" BCBs.
+[31:40] Raw-BISOS can be augmented to
+[31:43] become a Virtual Machines Hosting service.
+[31:46] From there on we can use reproducible images to
+[31:50] implement the infrastructure of sites.
+[31:54] Two key site services are the
+[31:56] "Site BPOs Gitlab Server"
+[32:01] and "Site Registrars".
+[32:04] With these in place we can facilitate
+[32:06] self-hosting, which in the BISOS model is called
+[32:10] Possession Assertable Libre Services (PALS).
+[32:15] These topics and these concepts are described in
+[32:18] Chapter 17, "Technology of ByStar: BISOS".
+[32:25] The concepts of Service Portability, Service
+[32:28] Possession Assertion, Autonomous Site and Inner,
+[32:32] Outer and Exposed Rims of Autonomous Site are
+[32:37] fundamental to ByStar.
+[32:39] These are shown in this figure as
+[32:42] "Network Abodes".
+[32:43] Chapter 17 of the book provides more details.
+[32:49] Blee introduces a number of new concepts that
+[32:52] augment Emacs. Some of these are intertwined with
+[32:57] BISOS and ByStar. But some are not.
+[33:01] Here, I provide some examples of these new
+[33:04] general concepts.
+[33:07] We love Emacs and we love Unix because their
+[33:10] design is convivial. By convivial, I am referring
+[33:14] to Ivan Illich's concept and terminology of
+[33:17] "Tools for Conviviality". It was first
+[33:21] published in 1973. It's a must read.
+[33:25] A goal of the design of the ByStar Digital
+[33:28] Ecosystem is to enlarge aggregated conviviality.
+[33:32] Here, let's start by reviewing the idioms and
+[33:37] means that have made Emacs and Unix so very
+[33:40] convivial and some of the key idioms that have
+[33:44] augmented them over the years -- I am showing
+[33:48] them as "Linux PlusPlus"
+[33:50] and "Emacs PlusPlus".
+[33:52] For the most part these
+[33:54] two philosophies have not been combined.
+[33:57] They were developed and have
+[33:59] evolved mostly separately.
+[34:01] Think of BISOS idioms as an extension of Linux
+[34:06] PlusPlus idioms and think of Blee idioms as an
+[34:10] extension of Emacs PlusPlus.
+[34:14] Then intertwine BISOS and Blee.
+[34:16] This aggregated convivial tools powers ByStar.
+[34:22] Let me first explain what I mean by aggregated
+[34:25] convivial tools, and then
+[34:28] let me give some examples.
+[34:32] Here is a key sentence from Illich's,
+[34:34] "Tools for Conviviality" 1973 essay:
+[34:39] Convivial tools are those which give each person
+[34:43] who uses them the greatest opportunity to enrich
+[34:47] the environment with the
+[34:48] fruits of his or her vision.
+[34:52] Proprietary manner-of-existence of software
+[34:55] makes them industrial.
+[34:58] Libre-Halaal manner-of-existence
+[35:00] of software is a prerequisite for conviviality.
+[35:03] The concept of
+[35:07] "Org Dynamic Blocks" is very powerful.
+[35:10] But, why should they be primarily used
+[35:14] in Org-Mode.
+[35:16] I say let's generalize them to
+[35:18] "Emacs Dynamic Blocks".
+[35:20] Have defaults for org-dblock-start-re in
+[35:24] every relevant mode and use them everywhere.
+[35:29] Blee does that.
+[35:30] In programming languages, Dynamic
+[35:33] Blocks can be used as visible macros.
+[35:34] Let me give you an example of how I use them.
+[35:38] For those of us who live inside of Emacs,
+[35:41] enhancing programming with org-mode capabilities
+[35:46] is awesome.
+[35:47] Incredibly awesome!
+[35:50] This can be done in two ways.
+[35:52] (1) With Literate Programming and org-babel.
+[35:57] and (2) with
+[35:58] Traditional/Surrounded Programming and COMEEGA.
+[36:03] COMEEGA stands for
+[36:04] Collaborative Org-Mode Enhanced Emacs
+[36:08] Generalized Authorship.
+[36:10] It is just an acronym that I have come up with.
+[36:15] Literate Programming and org-babel
+[36:18] are well established.
+[36:20] There is a related talk in EmacsConf-2024 titled:
+[36:25] "Literate Programming for the 21st Century".
+[36:30] COMEEGA is the inverse of org-babel.
+[36:34] I prefer COMEEGA over org-babel,
+[36:38] because I prefer
+[36:39] Traditional/Surrounded Programming
+[36:41] over Literate Programming.
+[36:44] To each his own.
+[36:46] This is not about that debate.
+[36:49] This is about mixing your
+[36:51] programming-mode with org-mode.
+[36:55] Much of Blee and BISOS
+[36:56] are implemented in COMEEGA.
+[36:58] Almost all of our Elisp, Python, Bash
+[37:02] and LaTeX work uses COMEEGA.
+[37:06] Full and proper use of COMEEGA,
+[37:08] requires Polymode. Let's call that Poly-COMEEGA.
+[37:13] But Emacs's Polymode is work-in-progress,
+[37:16] particularly now with the new tree-sitter.
+[37:20] So, in the interim, my usage of
+[37:23] COMEEGA has been in the form of Toggle-COMEEGA.
+[37:28] Where I manually switch between the
+[37:30] programming-mode and org-mode.
+[37:33] For me this has
+[37:34] proved to be a fine interim solution.
+[37:41] In Emacs, the way that we have been
+[37:43] dealing with documentation and
+[37:45] information retrieval is archaic.
+[37:49] Man-pages, TeXInfo, Helpful-Mode and
+[37:52] convention based Doc-Strings are old and
+[37:56] limited.
+[37:57] In BISOS and Blee, we use Blee-Panels for all
+[38:01] kinds of documentation.
+[38:03] Let me show you some examples.
+[38:09] Two fundamental autonomy oriented capabilities
+[38:12] that ByStar offers to individuals are:
+[38:16] Email and Content Generation and Publication.
+[38:20] I'll give a quick overview of
+[38:22] these two important capabilities.
+[38:26] At the EmacsConf-2022, the title of my
+[38:30] presentation was:
+[38:32] "Revisiting the anatomy of Emacs mail user agents".
+[38:37] In that presentation I
+[38:39] gave a brief overview of BISOS-MARMEE
+[38:43] (Multi-Account Resident Mail Exchange Environment)
+[38:47] and Blee-Gnus.
+[38:49] In ByStar, these are typically paired with
+[38:53] byname.net autonomous email services.
+[38:58] Content Production and Self-Publication is a
+[39:00] foundational Blee and BISOS Capability Bundle.
+[39:06] Both this presentation and
+[39:08] the Nature of Polyexistentials book
+[39:11] were developed with Blee LCNT.
+[39:15] The original text is always in COMEEGA-LaTeX --
+[39:18] LaTeX augmented by Org-Mode.
+[39:22] This is the inverse
+[39:23] direction of exporting LaTeX from Org-Mode.
+[39:27] For typesetting,
+[39:28] the LaTeX syntax is far more
+[39:31] powerful than org-mode.
+[39:33] And with COMEEGA-LaTeX,
+[39:35] you can also benefit from
+[39:37] all that org-mode offers.
+[39:41] For presentation/screen-casting,
+[39:44] the original text is then augmented in layers
+[39:48] by images, audio voice-overs, screen captures,
+[39:53] videos and captions.
+[39:56] The Beamer LaTeX file is then processed
+[39:59] by both LaTeX and HeVeA.
+[40:02] LaTeX produced slides are then
+[40:05] absorbed in html by HeVeA as images.
+[40:10] HeVeA is a LaTeX to html translator.
+[40:13] HeVeA output is destined to be dispensed by Reveal.js.
+[40:19] This video is just a screen capture of the autoplay of
+[40:25] reveal file.
+[40:27] Viewing this presentation in its
+[40:30] original Reveal form is a richer experience.
+[40:36] All of this involves a whole lot of integration
+[40:39] scripting. In Raw-BISOS these scripts are in
+[40:44] file:/bisos/core/lcnt/bin
+[40:53] To say that ByStar, BISOS and Blee are big and
+[40:57] ambitious is an understatement.
+[41:00] And clearly, a small team won't be able to
+[41:04] deliver the outlandish blueprint that is outlined
+[41:07] in the Nature of Polyexistentials book.
+[41:12] We have been at this for over two decades and we
+[41:15] feel that now in 2024,
+[41:18] it makes sense to involve you.
+[41:23] The pointers and instructions for installation
+[41:26] and usage of BISOS and Blee that I have provided,
+[41:31] produce systems that are minimally functional,
+[41:34] but are not clean.
+[41:37] At this time don't expect software and services
+[41:40] stability and support.
+[41:42] Throughout this presentation, I have been
+[41:45] emphasizing Service Portability and Possession
+[41:49] Assertable Libre Services (PALS).
+[41:52] But, a complete digital ecosystem includes various other types of
+[41:58] internet application services as well.
+[42:01] In this slide PALS are the center and are then
+[42:05] augmented by different other type of services.
+[42:09] In the ByStar model, equivalent of Facebook style
+[42:13] application services are called:
+[42:16] "Inter-Autonomous Interactions".
+[42:19] With individual oriented PALS in place, using
+[42:23] OAuth of PALS, resources can be shared.
+[42:28] Based on that we can then structure Inter-Autonomous
+[42:32] Interactions while preserving much privacy.
+[42:37] Any blueprint for a digital ecosystem must also
+[42:41] consider the economic and business dimensions.
+[42:46] Chapter 13, "Polyexistential Capitalism",
+[42:50] delves into proper economic models for
+[42:52] polyexsitentials.
+[42:55] The concept of Attribution
+[42:57] Based Economics (ABE) which has been discussed in
+[43:02] this forum before is included.
+[43:05] Chapter 21,
+[43:06] "Private Sector Strategies:
+[43:09] ByStar Open Business Plan"
+[43:12] deals with the business dimension of ByStar.
+[43:17] What if in addition to being ethics oriented,
+[43:20] the entirety of this book could also be
+[43:24] considered a sophisticated business plan?
+[43:28] Are there any Venture Capitalists that use Emacs?
+[43:34] Here is a set of relatively complete domains and
+[43:37] links for digging deeper. These pointers are
+[43:41] structured in 4 layers. Ideology, Software,
+[43:46] Services and Guardianship.
+[43:50] If Blee, BISOS, ByStar, Libre-Halaal and
+[43:53] Polyexistentials have piqued your interest and if
+[43:57] you wish to participate in making these ideas
+[44:00] more widespread and want to further cultivate
+[44:04] them, here are some suggestions.
+[44:06] The examples of the Blee concepts that I chose
+[44:11] were purposeful and targeted.
+[44:15] I am hopeful that org-mode developers and emacs
+[44:18] developers would recognize that it makes good
+[44:22] sense to expand the scope of org dynamic blocks
+[44:25] to the entirety of emacs.
+[44:28] I am hopeful that the concept of polymode -- a
+[44:31] single buffer with regions in different modes and
+[44:35] org-mode in particular -- would receive a high
+[44:39] priority in our tree-sitter transition. I am
+[44:44] hopeful that Blee-COMEEGA can become a
+[44:47] generalized form of polymode.
+[44:52] I am hopeful that we can build on Blee-Panels and
+[44:55] move towards having a richer base for a universal
+[44:59] Emacs documentation framework.
+[45:03] If participation in any of these is of interest
+[45:07] to you, please feel welcome to contact me.
+[45:10] Emacs Conferences have proven to be
+[45:13] very useful and productive.
+[45:16] I look forward to your thoughts, feedback and questions.
+[45:21] I want to thank all the EmacsConf Organizers for
+[45:24] their great work.
+[45:26] And Sacha, Leo and Amin in particular.
