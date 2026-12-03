@@ -34,6 +34,10 @@
       </details>
       <noscript><p>Enable JavaScript in your browser to create a summary.</p></noscript>
       <form class="clipboard-help citation-form transcript-form" id="transcript-form" autocomplete="off" novalidate hidden>
+        <p><button id="transcript-example" type="button" hidden data-video="https://www.youtube.com/watch?v=0B9lsD8Z_6M">Try a sample without installing</button></p>
+        <template id="transcript-example-text">[0:16] The best parts of EmacsConf are the conversations.
+[0:24] You can watch both streams at live.emacsconf.org
+[0:28] using free and open source software.</template>
         <label for="transcript-video">YouTube video link</label>
         <input id="transcript-video" type="url" autocomplete="off" placeholder="https://youtu.be/…" aria-describedby="transcript-status" required>
         <label for="transcript-text">Timestamped transcript or WebVTT</label>
@@ -53,8 +57,9 @@
           <p id="transcript-copy-status" role="status"></p>
         </div>
         <ul class="transcript-results"></ul>
+        <p id="transcript-example-source" class="citation-hint" hidden><a href="https://www.youtube.com/watch?v=0B9lsD8Z_6M">Saturday opening remarks</a> · Sacha Chua, EmacsConf 2025. <a href="https://media.emacsconf.org/2025/emacsconf-2025-sat-open--saturday-opening-remarks--main.vtt">Caption source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Caption excerpts with timestamps rounded down to whole seconds.</p>
         <p class="citation-hint">Listen to the original to check the captions and what the speaker says in context.</p>
-        <p><a href="mailto:isaacdoane7@gmail.com?subject=Alewei%20%C2%B7%20First%20summary%20in%20the%20browser&amp;body=Did%20you%20use%20your%20own%20transcript%20and%20check%20an%20original%20passage%3F%0A%0AWhich%20passage%20helped%2C%20or%20where%20did%20you%20get%20stuck%3F">Send quick feedback on your first summary</a></p>
+        <p id="transcript-own-feedback"><a href="mailto:isaacdoane7@gmail.com?subject=Alewei%20%C2%B7%20First%20summary%20in%20the%20browser&amp;body=Did%20you%20use%20your%20own%20transcript%20and%20check%20an%20original%20passage%3F%0A%0AWhich%20passage%20helped%2C%20or%20where%20did%20you%20get%20stuck%3F">Send quick feedback on your first summary</a></p>
         <details class="transcript-export" id="transcript-chrome" data-minimum-end="2100" hidden>
           <summary>Use the full transcript in Chrome</summary>
           <p>For a public YouTube video lasting 45–100 minutes. Open the same video in desktop Chrome and paste the copied transcript into the Alewei side panel. The AI summary needs available shared credits.</p>
