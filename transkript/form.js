@@ -66,6 +66,7 @@ const chromePreview = document.querySelector('#transcript-chrome-preview');
 const chromeStatus = document.querySelector('#transcript-chrome-status');
 const chromeVideo = document.querySelector('#transcript-chrome-video');
 const chromeCopy = document.querySelector('#transcript-chrome-copy');
+const chromeHint = document.querySelector('#transcript-chrome-hint');
 
 
 function clearResult() {
@@ -80,6 +81,7 @@ function clearResult() {
   chromePreview.open = false;
   chromeOutput.value = '';
   chromeStatus.textContent = '';
+  chromeHint.hidden = true;
   chromeVideo.removeAttribute('href');
   video.removeAttribute('aria-invalid');
   input.removeAttribute('aria-invalid');
@@ -101,6 +103,10 @@ function renderChromeHandoff(videoUrl) {
     return;
   }
   if (prepared.lastSeconds < minimumEnd) return;
+  if (minimumEnd > 0 && !prepared.hasHostedCoverage) {
+    chromeHint.hidden = false;
+    return;
+  }
 
   target.searchParams.delete('t');
   chromeVideo.href = target.href;
