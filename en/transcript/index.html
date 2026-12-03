@@ -44,6 +44,14 @@
       </form>
       <section id="transcript-result" aria-labelledby="transcript-heading" hidden>
         <h2 id="transcript-heading" tabindex="-1">Transcript excerpts</h2>
+        <div class="transcript-export">
+          <button type="button" id="transcript-copy">Copy Markdown</button>
+          <details id="transcript-export-preview">
+            <summary>Show Markdown</summary>
+            <textarea id="transcript-markdown" readonly rows="6" aria-label="Markdown"></textarea>
+          </details>
+          <p id="transcript-copy-status" role="status"></p>
+        </div>
         <ul class="transcript-results"></ul>
         <p class="citation-hint">Listen to the original to check the captions and what the speaker says in context.</p>
         <p><a href="mailto:isaacdoane7@gmail.com?subject=Alewei%20%C2%B7%20First%20summary%20in%20the%20browser&amp;body=Did%20you%20use%20your%20own%20transcript%20and%20check%20an%20original%20passage%3F%0A%0AWhich%20passage%20helped%2C%20or%20where%20did%20you%20get%20stuck%3F">Send quick feedback on your first summary</a></p>

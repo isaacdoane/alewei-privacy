@@ -15,6 +15,8 @@ const messages = english ? {
   no_selectable_quote: 'Use line breaks at the original timestamps so Alewei can extract a passage.',
   unknown: 'Alewei could not read this transcript. Check the timestamps and try again.',
   openVideo: 'Open YouTube at ',
+  copied: 'Markdown copied.',
+  selected: 'Markdown selected. Use your browser’s copy command.',
 } : {
   video: 'Füge einen YouTube-Videolink ein.',
   mismatch: 'Die Video-ID im Transkript gehört zu einem anderen Video.',
@@ -28,6 +30,8 @@ const messages = english ? {
   no_selectable_quote: 'Verwende die ursprünglichen Zeitmarken mit Zeilenumbrüchen, damit Alewei einen Ausschnitt auswählen kann.',
   unknown: 'Alewei konnte dieses Transkript nicht lesen. Prüfe die Zeitmarken und versuche es erneut.',
   openVideo: 'YouTube öffnen bei ',
+  copied: 'Markdown kopiert.',
+  selected: 'Markdown markiert. Du kannst den Text jetzt kopieren.',
 };
 
 const form = document.querySelector('#transcript-form');
@@ -37,11 +41,18 @@ const status = document.querySelector('#transcript-status');
 const result = document.querySelector('#transcript-result');
 const list = document.querySelector('.transcript-results');
 const heading = document.querySelector('#transcript-heading');
+const markdown = document.querySelector('#transcript-markdown');
+const preview = document.querySelector('#transcript-export-preview');
+const copyStatus = document.querySelector('#transcript-copy-status');
+const copyButton = document.querySelector('#transcript-copy');
 
 function clearResult() {
   result.hidden = true;
   list.replaceChildren();
   status.textContent = '';
+  markdown.value = '';
+  preview.open = false;
+  copyStatus.textContent = '';
   video.removeAttribute('aria-invalid');
   input.removeAttribute('aria-invalid');
 }
@@ -52,8 +63,7 @@ function showError(field, message) {
   field.focus();
 }
 
-function renderHighlight(videoUrl, highlight) {
-  const cited = buildCitation(videoUrl, String(highlight.seconds), '');
+function renderHighlight(cited, text) {
   const item = document.createElement('li');
   const link = document.createElement('a');
   link.href = cited.url;
@@ -62,7 +72,7 @@ function renderHighlight(videoUrl, highlight) {
   link.textContent = cited.label;
   link.setAttribute('aria-label', messages.openVideo + cited.label);
   const passage = document.createElement('p');
-  passage.textContent = highlight.text;
+  passage.textContent = text;
   item.append(link, passage);
   return item;
 }
@@ -94,8 +104,30 @@ form.addEventListener('submit', event => {
     return;
   }
 
-  list.replaceChildren(...highlights.map(highlight => renderHighlight(cited.url, highlight)));
+  const citations = highlights.map(({ seconds, text }) => ({
+    ...buildCitation(cited.url, String(seconds), text),
+    text,
+  }));
+  list.replaceChildren(...citations.map(citation => renderHighlight(citation, citation.text)));
+  markdown.value = citations.map(citation => `- ${citation.markdown}`).join('\n');
   result.hidden = false;
   heading.focus();
+});
+copyButton.addEventListener('click', async () => {
+  const snapshot = markdown.value;
+  if (!snapshot || copyButton.disabled) return;
+  copyButton.disabled = true;
+  try {
+    await navigator.clipboard.writeText(snapshot);
+    if (markdown.value === snapshot) copyStatus.textContent = messages.copied;
+  } catch {
+    if (markdown.value !== snapshot) return;
+    preview.open = true;
+    markdown.focus();
+    markdown.select();
+    copyStatus.textContent = messages.selected;
+  } finally {
+    copyButton.disabled = false;
+  }
 });
 form.hidden = false;
