@@ -75,6 +75,9 @@ help.querySelector('[data-copy]').addEventListener('click', async () => {
 });
 
 help.hidden = false;
+for (const link of document.querySelectorAll(`a[href="#${help.id}"]`)) {
+  link.addEventListener('click', () => { help.open = true; });
+}
 if (window.location.hash === `#${help.id}`) {
   help.open = true;
   help.scrollIntoView();
