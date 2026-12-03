@@ -1,5 +1,5 @@
 import { buildCitation } from '../zeitlink/citation.js';
-import { extractTranscriptHighlights } from '../tools/transcript-highlights.js';
+import { extractTranscriptHighlights, prepareChromeTranscript } from '../tools/transcript-highlights.js';
 
 const english = document.documentElement.lang === 'en';
 const messages = english ? {
@@ -19,6 +19,8 @@ const messages = english ? {
   openVideo: 'Open YouTube at ',
   copied: 'Markdown copied.',
   selected: 'Markdown selected. Use your browser’s copy command.',
+  transcriptCopied: 'Transcript copied. Paste it into the Alewei side panel.',
+  transcriptSelected: 'Transcript selected. Use your browser’s copy command.',
 } : {
   video: 'Füge einen YouTube-Videolink ein.',
   mismatch: 'Die Video-ID im Transkript gehört zu einem anderen Video.',
@@ -36,6 +38,8 @@ const messages = english ? {
   openVideo: 'YouTube öffnen bei ',
   copied: 'Markdown kopiert.',
   selected: 'Markdown markiert. Du kannst den Text jetzt kopieren.',
+  transcriptCopied: 'Transkript kopiert. Füge es in die Alewei-Seitenleiste ein.',
+  transcriptSelected: 'Transkript markiert. Du kannst den Text jetzt kopieren.',
 };
 
 const form = document.querySelector('#transcript-form');
@@ -49,6 +53,13 @@ const markdown = document.querySelector('#transcript-markdown');
 const preview = document.querySelector('#transcript-export-preview');
 const copyStatus = document.querySelector('#transcript-copy-status');
 const copyButton = document.querySelector('#transcript-copy');
+const chrome = document.querySelector('#transcript-chrome');
+const chromeOutput = document.querySelector('#transcript-chrome-text');
+const chromePreview = document.querySelector('#transcript-chrome-preview');
+const chromeStatus = document.querySelector('#transcript-chrome-status');
+const chromeVideo = document.querySelector('#transcript-chrome-video');
+const chromeCopy = document.querySelector('#transcript-chrome-copy');
+
 
 function clearResult() {
   result.hidden = true;
@@ -57,6 +68,12 @@ function clearResult() {
   markdown.value = '';
   preview.open = false;
   copyStatus.textContent = '';
+  chrome.hidden = true;
+  chrome.open = false;
+  chromePreview.open = false;
+  chromeOutput.value = '';
+  chromeStatus.textContent = '';
+  chromeVideo.removeAttribute('href');
   video.removeAttribute('aria-invalid');
   input.removeAttribute('aria-invalid');
 }
@@ -65,6 +82,23 @@ function showError(field, message) {
   status.textContent = message;
   field.setAttribute('aria-invalid', 'true');
   field.focus();
+}
+
+function renderChromeHandoff(videoUrl) {
+  const minimumEnd = Number(chrome.dataset.minimumEnd);
+  const target = new URL(videoUrl);
+  let prepared;
+  try {
+    prepared = prepareChromeTranscript(input.value, target.searchParams.get('v'));
+  } catch {
+    return;
+  }
+  if (prepared.lastSeconds < minimumEnd) return;
+
+  target.searchParams.delete('t');
+  chromeVideo.href = target.href;
+  chromeOutput.value = prepared.text;
+  chrome.hidden = false;
 }
 
 function renderHighlight(cited, text) {
@@ -115,23 +149,29 @@ form.addEventListener('submit', event => {
   list.replaceChildren(...citations.map(citation => renderHighlight(citation, citation.text)));
   markdown.value = citations.map(citation => `- ${citation.markdown}`).join('\n');
   result.hidden = false;
+  renderChromeHandoff(cited.url);
   heading.focus();
 });
-copyButton.addEventListener('click', async () => {
-  const snapshot = markdown.value;
-  if (!snapshot || copyButton.disabled) return;
-  copyButton.disabled = true;
-  try {
-    await navigator.clipboard.writeText(snapshot);
-    if (markdown.value === snapshot) copyStatus.textContent = messages.copied;
-  } catch {
-    if (markdown.value !== snapshot) return;
-    preview.open = true;
-    markdown.focus();
-    markdown.select();
-    copyStatus.textContent = messages.selected;
-  } finally {
-    copyButton.disabled = false;
-  }
-});
+function bindCopy(button, field, fallback, notification, copied, selected) {
+  button.addEventListener('click', async () => {
+    const snapshot = field.value;
+    if (!snapshot || button.disabled) return;
+    button.disabled = true;
+    try {
+      await navigator.clipboard.writeText(snapshot);
+      if (field.value === snapshot) notification.textContent = copied;
+    } catch {
+      if (field.value !== snapshot) return;
+      fallback.open = true;
+      field.focus();
+      field.select();
+      notification.textContent = selected;
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
+bindCopy(copyButton, markdown, preview, copyStatus, messages.copied, messages.selected);
+bindCopy(chromeCopy, chromeOutput, chromePreview, chromeStatus, messages.transcriptCopied, messages.transcriptSelected);
 form.hidden = false;
