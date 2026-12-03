@@ -171,6 +171,10 @@ footer a { color: var(--muted); }
 
 .first-run-preview { margin: 1rem 0; }
 .first-run-preview summary { cursor: pointer; font-weight: 600; }
+.chrome-preview { margin: 1rem 0; }
+.chrome-preview video { display: block; width: 100%; height: auto; }
+.chrome-preview figcaption { margin-top: .35rem; color: var(--muted); font-size: .9rem; }
+
 .first-run-preview figure { margin: .8rem 0; }
 .first-run-preview img {
   display: block;
