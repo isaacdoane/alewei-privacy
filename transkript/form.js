@@ -28,7 +28,7 @@ const messages = english ? {
   subtitleFileUnreadable: 'This file could not be opened as text. Use UTF-8 or UTF-16.',
   subtitleFileEmpty: 'This subtitle file is empty.',
   subtitleFileLoaded: 'Subtitle text is ready to use.',
-  previewHandoff: 'Use this transcript in the private Chrome preview',
+  previewHandoff: 'Already have Alewei 1.0.8? Copy this transcript for the preview',
   previewInstructions: 'Open the same video in the Chrome profile with Alewei 1.0.8. Paste the copied text into Alewei and select excerpts locally. This test needs no AI credits.',
   previewGuide: '/alewei-privacy/en/beta/#test-steps',
 } : {
@@ -56,7 +56,7 @@ const messages = english ? {
   subtitleFileUnreadable: 'Diese Datei konnte nicht als Text geöffnet werden. Verwende UTF-8 oder UTF-16.',
   subtitleFileEmpty: 'Diese Untertiteldatei ist leer.',
   subtitleFileLoaded: 'Der Untertiteltext ist eingefügt.',
-  previewHandoff: 'Dieses Transkript im privaten Chrome-Vorabtest verwenden',
+  previewHandoff: 'Alewei 1.0.8 schon installiert? Transkript für den Vorabtest kopieren',
   previewInstructions: 'Öffne dasselbe Video im Chrome-Profil mit Alewei 1.0.8. Füge den kopierten Text in Alewei ein und wähle die Ausschnitte lokal aus. Der Test braucht kein KI-Guthaben.',
   previewGuide: '/alewei-privacy/beta/#testaufgabe',
 };
@@ -88,15 +88,21 @@ const chromeStatus = document.querySelector('#transcript-chrome-status');
 const chromeVideo = document.querySelector('#transcript-chrome-video');
 const chromeCopy = document.querySelector('#transcript-chrome-copy');
 const chromeHint = document.querySelector('#transcript-chrome-hint');
+const chromeSummary = chrome.querySelector('summary');
+const chromeIntro = document.querySelector('#transcript-chrome-intro');
+const chromeGuide = document.querySelector('#transcript-chrome-guide');
+const currentChromeHandoff = {
+  heading: chromeSummary.textContent,
+  instructions: chromeIntro.textContent,
+  guide: chromeGuide.getAttribute('href'),
+};
+const privateChromeHandoff = {
+  heading: messages.previewHandoff,
+  instructions: messages.previewInstructions,
+  guide: messages.previewGuide,
+};
 const hostedMinimumEnd = Number(chrome.dataset.minimumEnd);
-const localPreview = hostedMinimumEnd > 0 && new URLSearchParams(location.search).get('mode') === 'local-preview';
-const minimumEnd = localPreview ? 0 : hostedMinimumEnd;
-
-if (localPreview) {
-  chrome.querySelector('summary').textContent = messages.previewHandoff;
-  document.querySelector('#transcript-chrome-intro').textContent = messages.previewInstructions;
-  document.querySelector('#transcript-chrome-guide').href = messages.previewGuide;
-}
+const localPreview = new URLSearchParams(location.search).get('mode') === 'local-preview';
 
 function clearResult() {
   result.hidden = true;
@@ -130,11 +136,14 @@ function renderChromeHandoff(videoUrl) {
   } catch {
     return;
   }
-  if (prepared.lastSeconds < minimumEnd) return;
-  if (minimumEnd > 0 && !prepared.hasHostedCoverage) {
-    chromeHint.hidden = false;
-    return;
-  }
+  const tooShortForHosted = prepared.lastSeconds < hostedMinimumEnd;
+  const needsHostedCoverage = hostedMinimumEnd > 0 && !prepared.hasHostedCoverage;
+  const usePrivatePreview = hostedMinimumEnd > 0 && (localPreview || tooShortForHosted || needsHostedCoverage);
+  const handoff = usePrivatePreview ? privateChromeHandoff : currentChromeHandoff;
+  chromeSummary.textContent = handoff.heading;
+  chromeIntro.textContent = handoff.instructions;
+  chromeGuide.href = handoff.guide;
+  chromeHint.hidden = localPreview || tooShortForHosted || !needsHostedCoverage;
 
   target.searchParams.delete('t');
   chromeVideo.href = target.href;
