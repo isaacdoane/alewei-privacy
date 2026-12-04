@@ -59,6 +59,7 @@ const list = document.querySelector('.transcript-results');
 const heading = document.querySelector('#transcript-heading');
 const ownHeading = heading.textContent;
 const ownFeedback = document.querySelector('#transcript-own-feedback');
+const previewNext = document.querySelector('#transcript-preview-next');
 const exampleButton = document.querySelector('#transcript-example');
 const exampleText = document.querySelector('#transcript-example-text');
 const exampleSource = document.querySelector('#transcript-example-source');
@@ -156,6 +157,7 @@ function renderSummary(videoUrl, highlights, example = false) {
   }
   if (exampleSource) exampleSource.hidden = !example;
   if (ownFeedback) ownFeedback.hidden = example;
+  if (previewNext) previewNext.hidden = example || localPreview;
   heading.textContent = example ? messages.exampleHeading : ownHeading;
   result.hidden = false;
   if (!example) renderChromeHandoff(videoUrl);
