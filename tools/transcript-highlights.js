@@ -21,6 +21,10 @@ const WEBVTT_TIMING = new RegExp(
   '^(' + WEBVTT_CLOCK + ')[ \\t]+-->[ \\t]+(' + WEBVTT_CLOCK + ')(?:[ \\t]+.*)?$',
   'u',
 );
+const SRT_HEADER = /^\s*(?:\d+[ \t]*(?:\r\n|[\n\r])[ \t]*)?\d{2,}:\d{2}:\d{2},/u;
+const SRT_CLOCK = '\\d{2,}:[0-5]\\d:[0-5]\\d,\\d{3}';
+const SRT_TIMING = new RegExp('^(' + SRT_CLOCK + ')[ \\t]+-->[ \\t]+(' + SRT_CLOCK + ')$', 'u');
+const SRT_MARKUP = /<\/?(?:i|b|u|s|font)(?:[ \t][^<>]*)?>/giu;
 const WEBVTT_MARKUP = new RegExp(
   '<(?:' + WEBVTT_CLOCK + '|\\/?(?:c|i|b|u|ruby|rt|v|lang)(?=[. \\t>])[^<>]*)>',
   'gu',
@@ -43,8 +47,8 @@ function transcriptError(code, line) {
   return Object.assign(new Error(code), line === undefined ? { code } : { code, line });
 }
 
-function webVttMilliseconds(timestamp) {
-  const [wholeSeconds, fraction] = timestamp.split('.');
+function captionMilliseconds(timestamp) {
+  const [wholeSeconds, fraction] = timestamp.split(/[.,]/u);
   const seconds = wholeSeconds.split(':').reduce((total, unit) => total * 60 + Number(unit), 0);
   return seconds * 1000 + Number(fraction);
 }
@@ -56,11 +60,16 @@ function parseWebVtt(input) {
   if (header.some(line => /^X-TIMESTAMP-MAP[ \t]*=/u.test(line.trim()))) {
     throw transcriptError('webvtt_timestamp_map');
   }
-  if (headerEnd < 0) return [];
+  return headerEnd < 0 ? [] : parseCaptionBlocks(lines, headerEnd + 1, 'webvtt');
+}
 
+function parseCaptionBlocks(lines, firstLine, format) {
+  const webVtt = format === 'webvtt';
+  const timingPattern = webVtt ? WEBVTT_TIMING : SRT_TIMING;
+  const invalidCue = webVtt ? 'invalid_webvtt_cue' : 'invalid_srt_cue';
   const cues = [];
   let previousStart = 0;
-  let cursor = headerEnd + 1;
+  let cursor = firstLine;
   while (cursor < lines.length) {
     if (!lines[cursor].trim()) {
       cursor += 1;
@@ -70,25 +79,29 @@ function parseWebVtt(input) {
     const blockStart = cursor;
     while (cursor < lines.length && lines[cursor].trim()) cursor += 1;
     const first = lines[blockStart].trim();
-    if (/^(?:NOTE(?:[ \t]|$)|STYLE$|REGION$)/u.test(first)) continue;
+    if (webVtt && /^(?:NOTE(?:[ \t]|$)|STYLE$|REGION$)/u.test(first)) continue;
 
     const timingLine = first.includes('-->') ? blockStart : blockStart + 1;
-    const timing = timingLine < cursor ? WEBVTT_TIMING.exec(lines[timingLine].trim()) : null;
-    if (!timing) throw transcriptError('invalid_webvtt_cue', Math.min(timingLine + 1, cursor));
+    if (!webVtt && timingLine !== blockStart && !/^\d+$/u.test(first)) {
+      throw transcriptError(invalidCue, blockStart + 1);
+    }
+    const timing = timingLine < cursor ? timingPattern.exec(lines[timingLine].trim()) : null;
+    if (!timing) throw transcriptError(invalidCue, Math.min(timingLine + 1, cursor));
 
-    const start = webVttMilliseconds(timing[1]);
-    const end = webVttMilliseconds(timing[2]);
+    const start = captionMilliseconds(timing[1]);
+    const end = captionMilliseconds(timing[2]);
     if (start >= MAX_VIDEO_SECONDS * 1000) throw transcriptError('timestamp_out_of_range', timingLine + 1);
-    if (!Number.isSafeInteger(end) || end <= start) throw transcriptError('invalid_webvtt_cue', timingLine + 1);
+    if (!Number.isSafeInteger(end) || end <= start) throw transcriptError(invalidCue, timingLine + 1);
     if (start < previousStart) throw transcriptError('descending_timestamps', timingLine + 1);
     previousStart = start;
 
-    const text = lines.slice(timingLine + 1, cursor).join(' ')
-      .replace(/<rt(?=[. \t>])[^<>]*>(?:(?!<\/?rt\b).)*<\/rt>/gu, '')
-      .replace(WEBVTT_MARKUP, '')
-      .replace(/&(amp|lt|gt|nbsp|lrm|rlm);/gu, (_, entity) => WEBVTT_ENTITIES[entity])
+    const text = lines.slice(timingLine + 1, cursor).join(' ');
+    const unstyled = webVtt
+      ? text.replace(/<rt(?=[. \t>])[^<>]*>(?:(?!<\/?rt\b).)*<\/rt>/gu, '').replace(WEBVTT_MARKUP, '')
+      : text.replace(SRT_MARKUP, '');
+    const caption = unstyled.replace(/&(amp|lt|gt|nbsp|lrm|rlm);/gu, (_, entity) => WEBVTT_ENTITIES[entity])
       .replace(/\s+/gu, ' ').trim();
-    if (text) cues.push({ seconds: Math.floor(start / 1000), parts: [text], line: timingLine + 1 });
+    if (caption) cues.push({ seconds: Math.floor(start / 1000), parts: [caption], line: timingLine + 1 });
   }
   return cues;
 }
@@ -135,7 +148,10 @@ function parseTranscript(input) {
     throw transcriptError('invalid_input');
   }
 
-  const cues = WEBVTT_HEADER.test(input) ? parseWebVtt(input) : readTimedText(input);
+  let cues;
+  if (WEBVTT_HEADER.test(input)) cues = parseWebVtt(input);
+  else if (SRT_HEADER.test(input)) cues = parseCaptionBlocks(input.split(/\r\n|[\n\r]/u), 0, 'srt');
+  else cues = readTimedText(input);
   if (!cues.length) throw transcriptError('missing_timestamps');
 
   const spoken = [];

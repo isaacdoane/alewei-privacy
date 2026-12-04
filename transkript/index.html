@@ -30,7 +30,7 @@
       <p class="lede">Füge ein Transkript mit Zeitmarken ein. Alewei erstellt eine Kurzfassung aus bis zu fünf Ausschnitten und verlinkt die zugehörigen Zeitmarken.</p>
       <details class="transcript-instructions">
         <summary>So findest du das Transkript</summary>
-        <p>Öffne in der YouTube-Beschreibung „Transkript anzeigen“. Kopiere den Text mit sichtbaren Zeitmarken. Wenn du bereits eine WebVTT-Datei (.vtt) zu diesem Video hast, kannst du ihren Inhalt direkt einfügen. Die Seite verarbeitet bis zu 100 Minuten. <a href="https://support.google.com/youtube/answer/15930243?hl=de">YouTube-Hilfe zum Transkript</a>.</p>
+        <p>Öffne in der YouTube-Beschreibung „Transkript anzeigen“. Kopiere den Text mit sichtbaren Zeitmarken. Wenn du bereits eine SRT- (.srt) oder WebVTT-Datei (.vtt) zu diesem Video hast, kannst du ihren Inhalt direkt einfügen. Die Seite verarbeitet bis zu 100 Minuten. <a href="https://support.google.com/youtube/answer/15930243?hl=de">YouTube-Hilfe zum Transkript</a>.</p>
       </details>
       <noscript><p>Aktiviere JavaScript in deinem Browser, um die Kurzfassung zu erstellen.</p></noscript>
       <form class="clipboard-help citation-form transcript-form" id="transcript-form" autocomplete="off" novalidate hidden>
@@ -40,7 +40,7 @@
 [2:05] Das letzte Eiszeitalter endete erst vor 11 700 Jahren.</template>
         <label for="transcript-video">YouTube-Videolink</label>
         <input id="transcript-video" type="url" autocomplete="off" placeholder="https://youtu.be/…" aria-describedby="transcript-status" required>
-        <label for="transcript-text">Transkript mit Zeitmarken oder WebVTT</label>
+        <label for="transcript-text">Transkript mit Zeitmarken, SRT oder WebVTT</label>
         <textarea id="transcript-text" rows="9" maxlength="300000" placeholder="0:12 Ein Satz aus dem Video" aria-describedby="transcript-private transcript-status" spellcheck="false" required></textarea>
         <p id="transcript-private" class="citation-hint">Dein Transkript wird nur in diesem Browser verarbeitet.</p>
         <button class="transcript-submit" type="submit">Kurzfassung erstellen</button>
