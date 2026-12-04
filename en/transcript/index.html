@@ -42,6 +42,12 @@
         <input id="transcript-video" type="url" autocomplete="off" placeholder="https://youtu.be/…" aria-describedby="transcript-status" required>
         <label for="transcript-text">Timestamped transcript, SRT or WebVTT</label>
         <textarea id="transcript-text" rows="9" maxlength="300000" placeholder="0:12 A sentence from the video" aria-describedby="transcript-private transcript-status" spellcheck="false" required></textarea>
+        <details>
+          <summary>Open a subtitle file</summary>
+          <label for="transcript-file">Choose an SRT or WebVTT file for this video</label>
+          <input id="transcript-file" type="file" accept=".srt,.vtt" aria-describedby="transcript-file-status transcript-private">
+          <p id="transcript-file-status" role="status"></p>
+        </details>
         <p id="transcript-private" class="citation-hint">Your transcript is processed only in this browser.</p>
         <button class="transcript-submit" type="submit">Create summary</button>
         <p id="transcript-status" role="status"></p>

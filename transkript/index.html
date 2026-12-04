@@ -42,6 +42,12 @@
         <input id="transcript-video" type="url" autocomplete="off" placeholder="https://youtu.be/…" aria-describedby="transcript-status" required>
         <label for="transcript-text">Transkript mit Zeitmarken, SRT oder WebVTT</label>
         <textarea id="transcript-text" rows="9" maxlength="300000" placeholder="0:12 Ein Satz aus dem Video" aria-describedby="transcript-private transcript-status" spellcheck="false" required></textarea>
+        <details>
+          <summary>Untertiteldatei öffnen</summary>
+          <label for="transcript-file">SRT- oder WebVTT-Datei zu diesem Video auswählen</label>
+          <input id="transcript-file" type="file" accept=".srt,.vtt" aria-describedby="transcript-file-status transcript-private">
+          <p id="transcript-file-status" role="status"></p>
+        </details>
         <p id="transcript-private" class="citation-hint">Dein Transkript wird nur in diesem Browser verarbeitet.</p>
         <button class="transcript-submit" type="submit">Kurzfassung erstellen</button>
         <p id="transcript-status" role="status"></p>
