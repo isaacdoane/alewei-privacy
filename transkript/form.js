@@ -1,4 +1,5 @@
 import { buildCitation } from '../zeitlink/citation.js';
+import { MAX_PASTED_TRANSCRIPT_CHARS } from '../support/clipboard-parser.js';
 import { extractTranscriptHighlights, prepareChromeTranscript } from '../tools/transcript-highlights.js';
 
 const english = document.documentElement.lang === 'en';
@@ -23,6 +24,10 @@ const messages = english ? {
   selected: 'Markdown selected. Use your browser’s copy command.',
   transcriptCopied: 'Transcript copied. Paste it into the Alewei side panel.',
   transcriptSelected: 'Transcript selected. Use your browser’s copy command.',
+  subtitleFileType: 'Choose an SRT (.srt) or WebVTT (.vtt) file.',
+  subtitleFileUnreadable: 'This file could not be opened as text. Use UTF-8 or UTF-16.',
+  subtitleFileEmpty: 'This subtitle file is empty.',
+  subtitleFileLoaded: 'Subtitle text is ready to use.',
   previewHandoff: 'Use this transcript in the private Chrome preview',
   previewInstructions: 'Open the same video in the Chrome profile with Alewei 1.0.8. Paste the copied text into Alewei and select excerpts locally. This test needs no AI credits.',
   previewGuide: '/alewei-privacy/en/beta/#test-steps',
@@ -47,6 +52,10 @@ const messages = english ? {
   selected: 'Markdown markiert. Du kannst den Text jetzt kopieren.',
   transcriptCopied: 'Transkript kopiert. Füge es in die Alewei-Seitenleiste ein.',
   transcriptSelected: 'Transkript markiert. Du kannst den Text jetzt kopieren.',
+  subtitleFileType: 'Wähle eine SRT- (.srt) oder WebVTT-Datei (.vtt).',
+  subtitleFileUnreadable: 'Diese Datei konnte nicht als Text geöffnet werden. Verwende UTF-8 oder UTF-16.',
+  subtitleFileEmpty: 'Diese Untertiteldatei ist leer.',
+  subtitleFileLoaded: 'Der Untertiteltext ist eingefügt.',
   previewHandoff: 'Dieses Transkript im privaten Chrome-Vorabtest verwenden',
   previewInstructions: 'Öffne dasselbe Video im Chrome-Profil mit Alewei 1.0.8. Füge den kopierten Text in Alewei ein und wähle die Ausschnitte lokal aus. Der Test braucht kein KI-Guthaben.',
   previewGuide: '/alewei-privacy/beta/#testaufgabe',
@@ -55,6 +64,9 @@ const messages = english ? {
 const form = document.querySelector('#transcript-form');
 const video = document.querySelector('#transcript-video');
 const input = document.querySelector('#transcript-text');
+const subtitleFile = document.querySelector('#transcript-file');
+const subtitleFileStatus = document.querySelector('#transcript-file-status');
+let fileRead = 0;
 const status = document.querySelector('#transcript-status');
 const result = document.querySelector('#transcript-result');
 const list = document.querySelector('.transcript-results');
@@ -168,13 +180,62 @@ function renderSummary(videoUrl, highlights, example = false) {
 
 if (exampleButton && exampleText && exampleSource) {
   exampleButton.addEventListener('click', () => {
+    fileRead += 1;
     clearResult();
     renderSummary(exampleButton.dataset.video, extractTranscriptHighlights(exampleText.content.textContent), true);
   });
   exampleButton.hidden = false;
 }
 
-form.addEventListener('input', clearResult);
+form.addEventListener('input', event => {
+  if (event.target !== subtitleFile) clearResult();
+});
+input.addEventListener('input', () => {
+  fileRead += 1;
+  if (subtitleFileStatus) subtitleFileStatus.textContent = '';
+});
+
+subtitleFile?.addEventListener('change', async () => {
+  const file = subtitleFile.files[0];
+  const read = ++fileRead;
+  if (!file) return;
+  subtitleFile.value = '';
+  subtitleFileStatus.textContent = '';
+
+  if (!/\.(?:srt|vtt)$/iu.test(file.name)) {
+    subtitleFileStatus.textContent = messages.subtitleFileType;
+    return;
+  }
+  // Reject large files before reading them, with room for multi-byte text and its BOM.
+  if (file.size > 4 * MAX_PASTED_TRANSCRIPT_CHARS + 3) {
+    subtitleFileStatus.textContent = messages.input_too_long;
+    return;
+  }
+
+  let text;
+  try {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const encoding = bytes[0] === 255 && bytes[1] === 254 ? 'utf-16le'
+      : bytes[0] === 254 && bytes[1] === 255 ? 'utf-16be' : 'utf-8';
+    text = new TextDecoder(encoding, { fatal: true }).decode(bytes);
+  } catch {
+    if (read === fileRead) subtitleFileStatus.textContent = messages.subtitleFileUnreadable;
+    return;
+  }
+  if (read !== fileRead) return;
+  if (text.length > MAX_PASTED_TRANSCRIPT_CHARS) {
+    subtitleFileStatus.textContent = messages.input_too_long;
+    return;
+  }
+  if (!text.trim()) {
+    subtitleFileStatus.textContent = messages.subtitleFileEmpty;
+    return;
+  }
+
+  input.value = text;
+  clearResult();
+  subtitleFileStatus.textContent = messages.subtitleFileLoaded;
+});
 form.addEventListener('submit', event => {
   event.preventDefault();
   clearResult();
