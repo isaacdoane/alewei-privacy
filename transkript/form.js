@@ -22,6 +22,9 @@ const messages = english ? {
   selected: 'Markdown selected. Use your browser’s copy command.',
   transcriptCopied: 'Transcript copied. Paste it into the Alewei side panel.',
   transcriptSelected: 'Transcript selected. Use your browser’s copy command.',
+  previewHandoff: 'Use this transcript in the private Chrome preview',
+  previewInstructions: 'Open the same video in the Chrome profile with Alewei 1.0.8. Paste the copied text into Alewei and select excerpts locally. This test needs no AI credits.',
+  previewGuide: '/alewei-privacy/en/beta/#test-steps',
 } : {
   video: 'Füge einen YouTube-Videolink ein.',
   mismatch: 'Die Video-ID im Transkript gehört zu einem anderen Video.',
@@ -42,6 +45,9 @@ const messages = english ? {
   selected: 'Markdown markiert. Du kannst den Text jetzt kopieren.',
   transcriptCopied: 'Transkript kopiert. Füge es in die Alewei-Seitenleiste ein.',
   transcriptSelected: 'Transkript markiert. Du kannst den Text jetzt kopieren.',
+  previewHandoff: 'Dieses Transkript im privaten Chrome-Vorabtest verwenden',
+  previewInstructions: 'Öffne dasselbe Video im Chrome-Profil mit Alewei 1.0.8. Füge den kopierten Text in Alewei ein und wähle die Ausschnitte lokal aus. Der Test braucht kein KI-Guthaben.',
+  previewGuide: '/alewei-privacy/beta/#testaufgabe',
 };
 
 const form = document.querySelector('#transcript-form');
@@ -67,7 +73,15 @@ const chromeStatus = document.querySelector('#transcript-chrome-status');
 const chromeVideo = document.querySelector('#transcript-chrome-video');
 const chromeCopy = document.querySelector('#transcript-chrome-copy');
 const chromeHint = document.querySelector('#transcript-chrome-hint');
+const hostedMinimumEnd = Number(chrome.dataset.minimumEnd);
+const localPreview = hostedMinimumEnd > 0 && new URLSearchParams(location.search).get('mode') === 'local-preview';
+const minimumEnd = localPreview ? 0 : hostedMinimumEnd;
 
+if (localPreview) {
+  chrome.querySelector('summary').textContent = messages.previewHandoff;
+  document.querySelector('#transcript-chrome-intro').textContent = messages.previewInstructions;
+  document.querySelector('#transcript-chrome-guide').href = messages.previewGuide;
+}
 
 function clearResult() {
   result.hidden = true;
@@ -94,7 +108,6 @@ function showError(field, message) {
 }
 
 function renderChromeHandoff(videoUrl) {
-  const minimumEnd = Number(chrome.dataset.minimumEnd);
   const target = new URL(videoUrl);
   let prepared;
   try {
