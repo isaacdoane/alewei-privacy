@@ -6,7 +6,7 @@ var TRANSCRIPT_CLOCK_PATTERN = "(?:[0-9]{1,2}:)?[0-9]{1,2}:[0-5][0-9]";
 var CLIPBOARD_CLOCK = new RegExp(`^(${TRANSCRIPT_CLOCK_PATTERN})(?=[0-9 \t\u00a0\u202f]|$)`, "u");
 var CLIPBOARD_SPACE = /^[ \t\u00a0\u202f]+/u;
 var NONBREAKING_SPACE = /[\u00a0\u202f]/gu;
-var ATTACHED_CAPTION = /^[\p{L}\p{N}]/u;
+var ATTACHED_CAPTION = /^(?!\p{Ll})[\p{L}\p{N}]/u;
 var SPOKEN_UNITS = [
   [["hour", "hours"], ["minute", "minutes"], ["second", "seconds"]],
   [["Stunde", "Stunden"], ["Minute", "Minuten"], ["Sekunde", "Sekunden"]]
@@ -35,8 +35,8 @@ function readClipboardCue(line, nextLine = "") {
     const label = parts.length ? parts.join(", ") : `0 ${units[2][1]}`;
     if (!labelText.startsWith(label)) continue;
     const caption = cueText.slice(label.length);
-    // A separated duration can be spoken text. Require a glued caption and
-    // preserve ambiguous forms such as a plural word starting with the singular.
+    // A lowercase continuation can be part of a word such as "secondary".
+    // Strip a separated label only when the glued caption starts at a clear boundary.
     if (hasSeparator) {
       if (!ATTACHED_CAPTION.test(caption)) continue;
       if (values[lastUnit] === 1) {
