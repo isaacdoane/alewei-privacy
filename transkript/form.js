@@ -60,6 +60,9 @@ const messages = english ? {
   subtitleFileUnreadable: 'Diese Datei konnte nicht als Text geöffnet werden. Verwende UTF-8 oder UTF-16.',
   subtitleFileEmpty: 'Diese Untertiteldatei ist leer.',
   subtitleFileLoaded: 'Der Untertiteltext ist eingefügt.',
+  officialCaptionsLoading: 'Die Untertitel werden von media.ccc.de geladen.',
+  officialCaptionsUnreadable: 'Die Untertitel konnten nicht geladen werden. Öffne die WebVTT-Datei und wähle sie unten als Untertiteldatei aus.',
+  officialCaptionsLoaded: 'Die Untertitel sind eingefügt.',
   previewHandoff: 'Alewei 1.0.8 schon installiert? Transkript für den Vorabtest kopieren',
   previewInstructions: 'Öffne dasselbe Video im Chrome-Profil mit Alewei 1.0.8. Füge den kopierten Text in Alewei ein und wähle die Ausschnitte lokal aus. Der Test braucht kein KI-Guthaben.',
   previewGuide: '/alewei-privacy/beta/#testaufgabe',
@@ -261,6 +264,49 @@ subtitleFile?.addEventListener('change', async () => {
   clearResult();
   subtitleFileStatus.textContent = messages.subtitleFileLoaded;
 });
+const officialExample = document.querySelector('#transcript-official-example');
+if (officialExample) {
+  const panel = officialExample.closest('details');
+  const message = document.querySelector('#transcript-official-example-status');
+  if (location.hash === '#' + panel.id) panel.open = true;
+  officialExample.hidden = false;
+  officialExample.addEventListener('click', async () => {
+    const read = ++fileRead;
+    const previousVideo = video.value;
+    officialExample.disabled = true;
+    message.textContent = messages.officialCaptionsLoading;
+    try {
+      const response = await fetch(officialExample.dataset.captions, {
+        credentials: 'omit',
+        redirect: 'error',
+        referrerPolicy: 'no-referrer',
+        signal: AbortSignal.timeout(12000),
+      });
+      if (!response.ok) throw new Error('Caption request failed');
+      const text = await response.text();
+      if (text.length > MAX_PASTED_TRANSCRIPT_CHARS || !/^\uFEFF?WEBVTT(?:[ \t\r\n]|$)/u.test(text)) {
+        throw new Error('Unexpected caption format');
+      }
+      if (read !== fileRead || previousVideo !== video.value) {
+        message.textContent = '';
+        return;
+      }
+      video.value = officialExample.dataset.video;
+      input.value = text;
+      message.textContent = messages.officialCaptionsLoaded;
+      form.requestSubmit();
+      if (!chrome.hidden) {
+        chrome.open = true;
+        chromeSummary.focus();
+      }
+    } catch {
+      message.textContent = read === fileRead ? messages.officialCaptionsUnreadable : '';
+    } finally {
+      officialExample.disabled = false;
+    }
+  });
+}
+
 form.addEventListener('submit', event => {
   event.preventDefault();
   clearResult();
