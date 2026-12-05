@@ -143,7 +143,7 @@ function renderChromeHandoff(videoUrl) {
   chromeSummary.textContent = handoff.heading;
   chromeIntro.textContent = handoff.instructions;
   chromeGuide.href = handoff.guide;
-  chromeHint.hidden = localPreview || tooShortForHosted || !needsHostedCoverage;
+  chromeHint.hidden = localPreview || !usePrivatePreview;
 
   target.searchParams.delete('t');
   chromeVideo.href = target.href;
