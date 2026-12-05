@@ -272,6 +272,7 @@ if (officialExample) {
   officialExample.hidden = false;
   officialExample.addEventListener('click', async () => {
     const read = ++fileRead;
+    if (!video.value.trim()) video.value = officialExample.dataset.video;
     const previousVideo = video.value;
     officialExample.disabled = true;
     message.textContent = messages.officialCaptionsLoading;
