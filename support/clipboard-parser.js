@@ -11,6 +11,53 @@ var SPOKEN_UNITS = [
   [["hour", "hours"], ["minute", "minutes"], ["second", "seconds"]],
   [["Stunde", "Stunden"], ["Minute", "Minuten"], ["Sekunde", "Sekunden"]]
 ];
+var LINKED_TIMESTAMP_START = /^\[\d+:\d+(?::\d+)?\]\(/u;
+var LINKED_TIMESTAMP = /^\[([0-9]{1,2}:[0-9]{2}(?::[0-9]{2})?)\]\(([^)\s]+)\)[ \t]+(.+)$/u;
+var YOUTUBE_WATCH_LINK = /^https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})(?:&t=([0-9]{1,4})s?)?$/u;
+
+function linkedTranscriptError(code, line) {
+  return Object.assign(new Error(code), { code, line });
+}
+
+function normalizeLinkedTranscript(input, expectedVideoId = "") {
+  const lines = input.split(/\r\n|[\n\r\u2028\u2029]/u);
+  let videoId = "";
+  let firstLinkedLine = -1;
+  for (const [index, rawLine] of lines.entries()) {
+    const line = rawLine.trim();
+    if (!LINKED_TIMESTAMP_START.test(line)) continue;
+    const match = LINKED_TIMESTAMP.exec(line);
+    if (!match) throw linkedTranscriptError("invalid_linked_timestamp", index + 1);
+    const [, label, url, caption] = match;
+    const source = YOUTUBE_WATCH_LINK.exec(url);
+    const units = label.split(":").map(Number);
+    const seconds = units.reduce((total, unit) => total * 60 + unit, 0);
+    if (!source?.[2] || Number(source[2]) !== seconds ||
+        units.at(-1) >= 60 || (units.length === 3 && units[1] >= 60)) {
+      throw linkedTranscriptError("invalid_linked_timestamp", index + 1);
+    }
+    if (seconds >= 6000) throw linkedTranscriptError("timestamp_out_of_range", index + 1);
+    const currentVideoId = source[1];
+    if ((expectedVideoId && currentVideoId !== expectedVideoId) || (videoId && currentVideoId !== videoId)) {
+      throw linkedTranscriptError("mismatch", index + 1);
+    }
+    if (firstLinkedLine === -1) firstLinkedLine = index;
+    videoId = currentVideoId;
+    lines[index] = "[" + label + "] " + caption;
+  }
+  if (!videoId) return { text: input, videoId };
+
+  // A Joplin note can carry the video in its Source line as well as in every cue.
+  for (let index = 0; index < firstLinkedLine; index += 1) {
+    const line = lines[index].trim();
+    const explicit = /^Video ID:[ \t]*([A-Za-z0-9_-]{11})$/iu.exec(line)?.[1];
+    const source = /^Source:[ \t]+(\S+)$/iu.exec(line)?.[1];
+    const headerId = explicit ?? (source && YOUTUBE_WATCH_LINK.exec(source)?.[1]);
+    if (headerId && headerId !== videoId) throw linkedTranscriptError("mismatch", index + 1);
+  }
+  return { text: lines.join("\n"), videoId };
+}
+
 function isClipboardChapter(line) {
   return /^(?:Chapter|Kapitel)[ \u00a0][0-9]+: /u.test(line);
 }
@@ -118,6 +165,7 @@ export {
   MAX_PASTED_TRANSCRIPT_CHARS,
   TRANSCRIPT_CLOCK_PATTERN,
   isClipboardChapter,
+  normalizeLinkedTranscript,
   preparePastedTranscript,
   readClipboardCue
 };

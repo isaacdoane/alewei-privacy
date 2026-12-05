@@ -2,6 +2,7 @@ import { clockLabel, videoIdPattern } from '../zeitlink/citation.js';
 import {
   MAX_PASTED_TRANSCRIPT_CHARS,
   isClipboardChapter,
+  normalizeLinkedTranscript,
   readClipboardCue,
   TRANSCRIPT_CLOCK_PATTERN,
 } from '../support/clipboard-parser.js';
@@ -142,7 +143,7 @@ function readTimedText(input) {
   return cues;
 }
 
-function parseTranscript(input) {
+function parseTranscript(input, videoId = '') {
   if (typeof input !== 'string') throw transcriptError('invalid_input');
   if (input.length > MAX_PASTED_TRANSCRIPT_CHARS) throw transcriptError('input_too_long');
   if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/u.test(input)) {
@@ -152,7 +153,7 @@ function parseTranscript(input) {
   let cues;
   if (WEBVTT_HEADER.test(input)) cues = parseWebVtt(input);
   else if (SRT_HEADER.test(input)) cues = parseCaptionBlocks(input.split(/\r\n|[\n\r]/u), 0, 'srt');
-  else cues = readTimedText(input);
+  else cues = readTimedText(normalizeLinkedTranscript(input, videoId).text);
   if (!cues.length) throw transcriptError('missing_timestamps');
 
   const spoken = [];
@@ -173,7 +174,7 @@ export function prepareChromeTranscript(input, videoId) {
   if (typeof videoId !== 'string' || !videoIdPattern.test(videoId)) {
     throw transcriptError('invalid_video_id');
   }
-  const cues = parseTranscript(input);
+  const cues = parseTranscript(input, videoId);
   const existingVideoId = /^\uFEFF?Video ID:[ \t]*([A-Za-z0-9_-]{11})[ \t]*$/imu.exec(input)?.[1];
   if (existingVideoId && existingVideoId !== videoId) throw transcriptError('mismatch');
 
@@ -239,8 +240,8 @@ function candidateQuotes(cues) {
  * a one-based `line`. The extractor accepts public short clips and excerpts.
  * It cannot verify the video's duration or identity without a network request.
  */
-export function extractTranscriptHighlights(input) {
-  const quotes = candidateQuotes(parseTranscript(input));
+export function extractTranscriptHighlights(input, videoId) {
+  const quotes = candidateQuotes(parseTranscript(input, videoId));
   const content = quotes.filter(quote => !INTRO_OR_OUTRO.test(quote.text));
   const candidates = content.length > 0 ? content : quotes;
   const frequency = new Map();

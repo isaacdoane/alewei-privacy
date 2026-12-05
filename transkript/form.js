@@ -5,7 +5,8 @@ import { extractTranscriptHighlights, prepareChromeTranscript } from '../tools/t
 const english = document.documentElement.lang === 'en';
 const messages = english ? {
   video: 'Enter a YouTube video link.',
-  mismatch: 'The video ID in the transcript belongs to a different video.',
+  mismatch: 'The transcript refers to a different video.',
+  invalid_linked_timestamp: 'Use a YouTube timestamp link that matches the displayed time.',
   missing_timestamps: 'Paste a transcript with its timestamps.',
   input_too_long: 'Use a transcript with no more than 300,000 characters.',
   timestamp_out_of_range: 'Use timestamps within the first 100 minutes.',
@@ -34,7 +35,8 @@ const messages = english ? {
   previewGuide: '/alewei-privacy/en/beta/#test-steps',
 } : {
   video: 'Füge einen YouTube-Videolink ein.',
-  mismatch: 'Die Video-ID im Transkript gehört zu einem anderen Video.',
+  mismatch: 'Das Transkript verweist auf ein anderes Video.',
+  invalid_linked_timestamp: 'Verwende einen YouTube-Zeitlink, der zur angezeigten Zeit passt.',
   missing_timestamps: 'Füge ein Transkript mit seinen Zeitmarken ein.',
   input_too_long: 'Verwende ein Transkript mit höchstens 300.000 Zeichen.',
   timestamp_out_of_range: 'Verwende Zeitmarken innerhalb der ersten 100 Minuten.',
@@ -268,14 +270,15 @@ form.addEventListener('submit', event => {
     showError(video, messages.video);
     return;
   }
+  const videoId = new URL(cited.url).searchParams.get('v');
   const header = /^Video ID:[ 	]*([A-Za-z0-9_-]{11})[ 	]*$/imu.exec(input.value)?.[1];
-  if (header && header !== new URL(cited.url).searchParams.get('v')) {
+  if (header && header !== videoId) {
     showError(input, messages.mismatch);
     return;
   }
   let highlights;
   try {
-    highlights = extractTranscriptHighlights(input.value);
+    highlights = extractTranscriptHighlights(input.value, videoId);
   } catch (error) {
     const message = messages[error?.code] ?? messages.unknown;
     const hint = Number.isSafeInteger(error?.line)

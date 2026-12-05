@@ -1,8 +1,11 @@
-import { MAX_PASTED_TRANSCRIPT_CHARS, preparePastedTranscript, readClipboardCue, TRANSCRIPT_CLOCK_PATTERN } from './clipboard-parser.js';
+import { MAX_PASTED_TRANSCRIPT_CHARS, normalizeLinkedTranscript, preparePastedTranscript, readClipboardCue, TRANSCRIPT_CLOCK_PATTERN } from './clipboard-parser.js';
 
 const messages = document.documentElement.lang === 'de' ? {
   size: 'Das Transkript darf höchstens 300.000 Zeichen enthalten.',
   regular: 'Der Text enthält bereits erkennbare Zeitmarken. Füge ihn direkt in die Alewei-Seitenleiste ein.',
+  mismatch: 'Die Zeitlinks müssen alle zum selben YouTube-Video gehören.',
+  invalid_linked_timestamp: 'Verwende YouTube-Zeitlinks mit passender Zeitangabe.',
+  timestamp_out_of_range: 'Verwende Zeitmarken innerhalb der ersten 100 Minuten.',
   incomplete: 'Kopiere den gesamten Transkriptbereich mit Zeitmarken aus einem Video von 45 bis 100 Minuten. Die Hilfe erkennt die deutsche und englische Zeitangabe von YouTube.',
   ready: 'Der Text ist bereit. Kopiere ihn und füge ihn im Tab mit demselben Video in Alewei ein.',
   copied: 'Kopiert. Wechsle zum Video und füge den Text in Alewei ein.',
@@ -11,6 +14,9 @@ const messages = document.documentElement.lang === 'de' ? {
 } : {
   size: 'The transcript must be 300,000 characters or fewer.',
   regular: 'This text already has readable timestamps. Paste it directly into the Alewei side panel.',
+  mismatch: 'All timestamp links must point to the same YouTube video.',
+  invalid_linked_timestamp: 'Use YouTube timestamp links with matching times.',
+  timestamp_out_of_range: 'Use timestamps within the first 100 minutes.',
   incomplete: 'Copy the entire timestamped transcript from a 45–100 minute video. This helper recognizes English and German YouTube time labels.',
   ready: 'The text is ready. Copy it and paste it into Alewei in the tab with the same video.',
   copied: 'Copied. Switch to the video and paste the text into Alewei.',
@@ -39,19 +45,27 @@ help.querySelector('[data-format]').addEventListener('click', () => {
     status.textContent = messages.size;
     return;
   }
-  const lines = source.split(/\r?\n/u);
+  let linked;
+  try {
+    linked = normalizeLinkedTranscript(source);
+  } catch (error) {
+    status.textContent = messages[error?.code] ?? messages.incomplete;
+    return;
+  }
+  const lines = linked.text.split(/\r?\n/u);
   const firstCue = lines.findIndex(line => regularClock.test(line.trim()) || readClipboardCue(line.trim()));
   const preamble = firstCue < 0 ? [] : lines.slice(0, firstCue);
   const videoHeader = preamble.map(line => line.trim()).find(line => line.startsWith('Video ID:'));
-  const normalized = preparePastedTranscript(source, videoHeader?.slice(9).trim() ?? '');
+  const normalized = preparePastedTranscript(linked.text, linked.videoId || (videoHeader?.slice(9).trim() ?? ''));
   if (!normalized) {
     status.textContent = messages.incomplete;
     return;
   }
-  if (!lines.some((line, index) => readClipboardCue(line.trim(), lines[index + 1]?.trim()))) {
+  if (!linked.videoId && !lines.some((line, index) => readClipboardCue(line.trim(), lines[index + 1]?.trim()))) {
     status.textContent = messages.regular;
     return;
   }
+  if (linked.videoId && !videoHeader) preamble.unshift('Video ID: ' + linked.videoId);
   // Retain original attribution and video identity in case the source includes them.
   const text = [...preamble, normalized].join('\n');
   if (text.length > MAX_PASTED_TRANSCRIPT_CHARS) {
