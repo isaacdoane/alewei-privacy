@@ -1,5 +1,7 @@
 # Eine Videoaussage am Original prüfen
 
+**[Arbeitsblatt im Browser öffnen](https://isaacdoane.github.io/alewei-privacy/quellencheck-arbeitsblatt/)**
+
 **Arbeitsblatt für Schule, Jugendarbeit oder Selbstlernen.** Acht Minuten zu zweit. Ihr braucht einen Browser und Ton oder das veröffentlichte Transkript.
 
 **Lernziel.** Ihr unterscheidet eine Behauptung, den Originalton und eure eigene Formulierung. Belegt eure Formulierung so, dass andere sie prüfen können.

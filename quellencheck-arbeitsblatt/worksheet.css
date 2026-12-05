@@ -1,0 +1,43 @@
+.worksheet-answers {
+  list-style: none;
+  padding-left: 0;
+}
+
+.worksheet-answers li {
+  border-bottom: 1px solid var(--line);
+  min-height: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.worksheet-teacher summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+@page { margin: 14mm; }
+
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #fff;
+    --fg: #171717;
+    --muted: #3a3a3a;
+    --line: #666;
+  }
+
+  body { padding: 0; font-size: 11pt; line-height: 1.35; }
+  .wrap { max-width: none; }
+  header { padding: 0 0 0.5rem; margin-bottom: 1rem; }
+  footer { margin-top: 1.2rem; padding-top: 0.5rem; }
+  h1 { font-size: 19pt; }
+  h2 { margin-top: 1rem; break-after: avoid; }
+  .lede { margin-bottom: 1rem; }
+
+  nav, .worksheet-extension, .worksheet-download, .worksheet-teacher:not([open]) {
+    display: none;
+  }
+
+  .worksheet-teacher, .worksheet-answers li { break-inside: avoid; }
+  .worksheet-browser-tool { text-decoration: none; }
+  .worksheet-video::after { content: " (" attr(href) ")"; font-size: 9pt; overflow-wrap: anywhere; }
+}
