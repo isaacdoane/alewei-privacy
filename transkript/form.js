@@ -20,6 +20,7 @@ const messages = english ? {
   unknown: 'Alewei could not read this transcript. Check the timestamps and try again.',
   openVideo: 'Open YouTube at ',
   exampleHeading: 'Sample transcript excerpts',
+  exampleChromeHeading: 'Use the sample in the Chrome side panel',
   copied: 'Markdown copied.',
   selected: 'Markdown selected. Use your browser’s copy command.',
   transcriptCopied: 'Transcript copied. Paste it into the Alewei side panel.',
@@ -48,6 +49,7 @@ const messages = english ? {
   unknown: 'Alewei konnte dieses Transkript nicht lesen. Prüfe die Zeitmarken und versuche es erneut.',
   openVideo: 'YouTube öffnen bei ',
   exampleHeading: 'Ausschnitte aus dem Beispiel',
+  exampleChromeHeading: 'Beispiel in der Chrome-Seitenleiste testen',
   copied: 'Markdown kopiert.',
   selected: 'Markdown markiert. Du kannst den Text jetzt kopieren.',
   transcriptCopied: 'Transkript kopiert. Füge es in die Alewei-Seitenleiste ein.',
@@ -128,11 +130,11 @@ function showError(field, message) {
   field.focus();
 }
 
-function renderChromeHandoff(videoUrl) {
+function renderChromeHandoff(videoUrl, transcript) {
   const target = new URL(videoUrl);
   let prepared;
   try {
-    prepared = prepareChromeTranscript(input.value, target.searchParams.get('v'));
+    prepared = prepareChromeTranscript(transcript, target.searchParams.get('v'));
   } catch {
     return;
   }
@@ -183,17 +185,29 @@ function renderSummary(videoUrl, highlights, example = false) {
   if (previewNext) previewNext.hidden = example || localPreview;
   heading.textContent = example ? messages.exampleHeading : ownHeading;
   result.hidden = false;
-  if (!example) renderChromeHandoff(videoUrl);
+  if (!example) renderChromeHandoff(videoUrl, input.value);
   heading.focus();
 }
 
 if (exampleButton && exampleText && exampleSource) {
-  exampleButton.addEventListener('click', () => {
+  const exampleVideo = exampleButton.dataset.video;
+  const exampleTranscript = exampleText.content.textContent;
+  const renderExample = () => {
     fileRead += 1;
     clearResult();
-    renderSummary(exampleButton.dataset.video, extractTranscriptHighlights(exampleText.content.textContent), true);
-  });
+    renderSummary(exampleVideo, extractTranscriptHighlights(exampleTranscript), true);
+  };
+  exampleButton.addEventListener('click', renderExample);
   exampleButton.hidden = false;
+  if (localPreview && location.hash === '#transcript-chrome') {
+    renderExample();
+    renderChromeHandoff(exampleVideo, exampleTranscript);
+    if (!chrome.hidden) {
+      chromeSummary.textContent = messages.exampleChromeHeading;
+      chrome.open = true;
+      window.addEventListener('load', () => chromeSummary.focus(), { once: true });
+    }
+  }
 }
 
 form.addEventListener('input', event => {
