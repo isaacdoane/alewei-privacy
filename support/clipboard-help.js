@@ -48,7 +48,7 @@ help.querySelector('[data-format]').addEventListener('click', () => {
     status.textContent = messages.incomplete;
     return;
   }
-  if (!lines.some(line => readClipboardCue(line.trim()))) {
+  if (!lines.some((line, index) => readClipboardCue(line.trim(), lines[index + 1]?.trim()))) {
     status.textContent = messages.regular;
     return;
   }

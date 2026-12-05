@@ -1,8 +1,12 @@
-// Standalone Alewei transcript parser, source revision 8f3f5ab.
+// Standalone Alewei transcript parser, based on extension revision 8f3f5ab.
+// The website also handles copied labels separated from the clock by a space or line break.
 
 // extension/src/lib/youtube-clipboard.ts
 var TRANSCRIPT_CLOCK_PATTERN = "(?:[0-9]{1,2}:)?[0-9]{1,2}:[0-5][0-9]";
-var CLIPBOARD_CLOCK = new RegExp(`^(${TRANSCRIPT_CLOCK_PATTERN})(?=[0-9])`, "u");
+var CLIPBOARD_CLOCK = new RegExp(`^(${TRANSCRIPT_CLOCK_PATTERN})(?=[0-9 \t\u00a0\u202f]|$)`, "u");
+var CLIPBOARD_SPACE = /^[ \t\u00a0\u202f]+/u;
+var NONBREAKING_SPACE = /[\u00a0\u202f]/gu;
+var ATTACHED_CAPTION = /^[\p{L}\p{N}]/u;
 var SPOKEN_UNITS = [
   [["hour", "hours"], ["minute", "minutes"], ["second", "seconds"]],
   [["Stunde", "Stunden"], ["Minute", "Minuten"], ["Sekunde", "Sekunden"]]
@@ -10,11 +14,18 @@ var SPOKEN_UNITS = [
 function isClipboardChapter(line) {
   return /^(?:Chapter|Kapitel)[ \u00a0][0-9]+: /u.test(line);
 }
-function readClipboardCue(line) {
+function readClipboardCue(line, nextLine = "") {
   const clock = CLIPBOARD_CLOCK.exec(line)?.[1];
   if (!clock) return null;
+  const afterClock = line.slice(clock.length);
+  const consumesNextLine = afterClock === "";
+  const hasSeparator = consumesNextLine || CLIPBOARD_SPACE.test(afterClock);
+  const cueText = consumesNextLine ? nextLine : afterClock.replace(CLIPBOARD_SPACE, "");
+  if (!/^[0-9]/u.test(cueText)) return null;
+  const labelText = cueText.replace(NONBREAKING_SPACE, " ");
   const values = clock.split(":").map(Number);
   if (values.length === 2) values.unshift(0);
+  const lastUnit = values.findLastIndex(value => value > 0);
   for (const units of SPOKEN_UNITS) {
     const parts = [];
     for (const [index, unit] of units.entries()) {
@@ -22,9 +33,19 @@ function readClipboardCue(line) {
       if (value > 0) parts.push(`${value} ${unit[value === 1 ? 0 : 1]}`);
     }
     const label = parts.length ? parts.join(", ") : `0 ${units[2][1]}`;
-    if (line.startsWith(label, clock.length)) {
-      return { clock, text: line.slice(clock.length + label.length).trim() };
+    if (!labelText.startsWith(label)) continue;
+    const caption = cueText.slice(label.length);
+    // A separated duration can be spoken text. Require a glued caption and
+    // preserve ambiguous forms such as a plural word starting with the singular.
+    if (hasSeparator) {
+      if (!ATTACHED_CAPTION.test(caption)) continue;
+      if (values[lastUnit] === 1) {
+        const [singular, plural] = units[lastUnit];
+        const longerLabel = label.slice(0, -singular.length) + plural;
+        if (labelText.startsWith(longerLabel)) continue;
+      }
     }
+    return { clock, text: caption.trim(), consumesNextLine };
   }
   return null;
 }
@@ -61,18 +82,20 @@ function preparePastedTranscript(input, videoId) {
     }
     parts = [];
   }
-  for (const rawLine of input.split(/\r?\n/u)) {
-    const line = rawLine.trim();
+  const lines = input.split(/\r?\n/u);
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index].trim();
     if (line === "") continue;
     if (startSeconds === null && line.startsWith("Video ID:") && line.slice(9).trim() !== videoId) {
       return null;
     }
     const match = TIMED_LINE.exec(line);
-    const copied = match ? null : readClipboardCue(line);
+    const copied = readClipboardCue(line, lines[index + 1]?.trim());
     if (!match && !copied) {
       if (startSeconds !== null && !(clipboardCue && isClipboardChapter(line))) parts.push(line);
       continue;
     }
+    if (copied?.consumesNextLine) index += 1;
     clipboardCue = copied !== null;
     const clock = copied?.clock ?? match?.[1] ?? match?.[2] ?? "";
     const units = clock.split(":").map(Number);
@@ -94,6 +117,7 @@ function preparePastedTranscript(input, videoId) {
 export {
   MAX_PASTED_TRANSCRIPT_CHARS,
   TRANSCRIPT_CLOCK_PATTERN,
+  isClipboardChapter,
   preparePastedTranscript,
   readClipboardCue
 };

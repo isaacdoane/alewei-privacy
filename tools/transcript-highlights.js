@@ -1,6 +1,7 @@
 import { clockLabel, videoIdPattern } from '../zeitlink/citation.js';
 import {
   MAX_PASTED_TRANSCRIPT_CHARS,
+  isClipboardChapter,
   readClipboardCue,
   TRANSCRIPT_CLOCK_PATTERN,
 } from '../support/clipboard-parser.js';
@@ -31,7 +32,6 @@ const WEBVTT_MARKUP = new RegExp(
 );
 const WEBVTT_ENTITIES = { amp: '&', lt: '<', gt: '>', nbsp: ' ', lrm: '\u200E', rlm: '\u200F' };
 const CLOCK_LIKE = /^\[?\d+:\d/u;
-const CLIPBOARD_CHAPTER = /^(?:Chapter|Kapitel)[ \u00a0]\d+: /u;
 const STAGE_DIRECTION = /^\[[^\]\n]+\]$/u;
 const QUESTION = /\?[”’»“«"')\]]*$/u;
 const COMPLETE_SENTENCE = /[.!?…][”’»“«"')\]]*$/u;
@@ -110,23 +110,24 @@ function readTimedText(input) {
   const cues = [];
   let cue;
   const lines = input.split(/\r\n|[\n\r\u2028\u2029]/u);
-  for (const [index, rawLine] of lines.entries()) {
-    const line = rawLine.trim();
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index].trim();
     const lineNumber = index + 1;
     if (line === '') continue;
 
     const written = TIMED_LINE.exec(line);
-    const copied = written ? null : readClipboardCue(line);
+    const copied = readClipboardCue(line, lines[index + 1]?.trim());
     if (!written && !copied) {
       if (CLOCK_LIKE.test(line)) {
         if (/^\[?[1-9]\d{2,}:[0-5]\d(?:\]|\s|$)/u.test(line)) throw transcriptError('timestamp_out_of_range', lineNumber);
         throw transcriptError('invalid_timestamp', lineNumber);
       }
       if (!cue) continue;
-      if (!(cue.copied && CLIPBOARD_CHAPTER.test(line))) cue.parts.push(line);
+      if (!(cue.copied && isClipboardChapter(line))) cue.parts.push(line);
       continue;
     }
 
+    if (copied?.consumesNextLine) index += 1;
     const clock = copied?.clock ?? written?.[1] ?? written?.[2];
     const units = clock.split(':').map(Number);
     if (units.length === 3 && units[1] >= 60) throw transcriptError('invalid_timestamp', lineNumber);
