@@ -8,6 +8,6 @@ Bei 58:30 sagt Persse, dass sein Verdienst für den Flug zurück nach Australien
 - [21:33 · Das Risiko beim Handel](https://www.youtube.com/watch?v=6bCn0RlW7PI&t=1293s)
 - [58:30 · Das Geld für den Rückflug](https://www.youtube.com/watch?v=6bCn0RlW7PI&t=3510s)
 
-Gekürzter, umformulierter Auszug mit redaktionell ergänzten Quellenlinks. Im Markdown-Export stehen die Zeitmarken als Text. Für deine eigene Notiz klickst du in Alewei auf die Zeitmarke und kopierst per Rechtsklick im YouTube-Player die Video-URL an dieser Stelle.
+Gekürzter, umformulierter Auszug aus Alewei 1.0.1 mit redaktionell ergänzten Quellenlinks. In einem Markdown-Export aus Alewei 1.0.6 kannst du auf eine Zeitmarke klicken, um die Stelle im Originalvideo zu öffnen.
 
 Selbst ausprobieren: [Eine Zeitmarke mit Alewei in Chrome am Computer prüfen](https://isaacdoane.github.io/alewei-privacy/#erstes-video).
