@@ -109,6 +109,7 @@ const privateChromeHandoff = {
   guide: messages.previewGuide,
 };
 const hostedMinimumEnd = Number(chrome.dataset.minimumEnd);
+const hostedUntil = Date.parse(chrome.dataset.hostedUntil ?? '');
 const localPreview = new URLSearchParams(location.search).get('mode') === 'local-preview';
 
 function clearResult() {
@@ -145,12 +146,13 @@ function renderChromeHandoff(videoUrl, transcript) {
   }
   const tooShortForHosted = prepared.lastSeconds < hostedMinimumEnd;
   const needsHostedCoverage = hostedMinimumEnd > 0 && !prepared.hasHostedCoverage;
-  const usePrivatePreview = hostedMinimumEnd > 0 && (localPreview || tooShortForHosted || needsHostedCoverage);
+  const hostedClosed = Date.now() >= hostedUntil;
+  const usePrivatePreview = hostedMinimumEnd > 0 && (localPreview || hostedClosed || tooShortForHosted || needsHostedCoverage);
   const handoff = usePrivatePreview ? privateChromeHandoff : currentChromeHandoff;
   chromeSummary.textContent = handoff.heading;
   chromeIntro.textContent = handoff.instructions;
   chromeGuide.href = handoff.guide;
-  chromeHint.hidden = localPreview || !usePrivatePreview;
+  chromeHint.hidden = localPreview || hostedClosed || !usePrivatePreview;
 
   target.searchParams.delete('t');
   chromeVideo.href = target.href;
